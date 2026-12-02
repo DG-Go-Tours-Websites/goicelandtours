@@ -18,6 +18,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Admin login: 5 attempts a minute per email + IP.
+        RateLimiter::for('admin-login', fn (Request $request) => Limit::perMinute(5)->by(strtolower((string) $request->input('email')).'|'.$request->ip()));
+
         // Enquiry form: 6 submissions per minute and 30 per hour per IP.
         RateLimiter::for('enquiries', fn (Request $request) => [
             Limit::perMinute(6)->by($request->ip()),
@@ -36,6 +39,7 @@ class AppServiceProvider extends ServiceProvider
                 'address' => SiteSetting::get('address', ''),
                 'gtm_id' => SiteSetting::get('gtm_id', ''),
                 'footer_text' => SiteSetting::get('footer_text', ''),
+                'logo' => SiteSetting::get('logo_path'),
             ];
             $view->with('site', $site);
         });

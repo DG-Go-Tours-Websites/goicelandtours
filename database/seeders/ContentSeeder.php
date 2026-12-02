@@ -38,6 +38,7 @@ class ContentSeeder extends Seeder
     {
         $company = '[CONFIRM: legal company name]';
         $pages = [
+            ['home', 'Home', 'Home', ''],
             ['about-us', 'About Us', 'About Us',
                 '<p>At Go Iceland Tours, we create unforgettable experiences that highlight Iceland’s beauty, history, and culture. From dramatic coastlines and glacial landscapes to Reykjavik’s vibrant streets, our tours immerse you in the heart of this extraordinary island.</p>'
                 .'<p>We welcome adventurers, families, and history enthusiasts to discover iconic landmarks and hidden gems.</p>'

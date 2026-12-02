@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
+@php $s = fn ($k, $default) => ($homeSections[$k] ?? null) ?: $default; @endphp
 {{-- HERO: message match with the ad, trust badges, quiz card on the right (below text on mobile). --}}
 <section class="relative isolate overflow-hidden bg-brand-navy text-white">
     <x-photo key="hero" alt="" :eager="true" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full" aria-hidden="true" />
@@ -12,8 +13,8 @@
                 <li>149 PRIVATE Tours</li>
                 <li>12 Professional Guides</li>
             </ul>
-            <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-white">Find the Best Value vacation <span class="block text-brand-gold">Trip to Iceland</span></h1>
-            <p class="mt-4 text-lg text-white/90">Complete the Survey Below for Exclusive Access to Our Top Package Deals</p>
+            <h1 class="text-4xl md:text-5xl font-semibold leading-tight text-white">{{ $s('hero_h1', 'Find the Best Value vacation') }} <span class="block text-brand-gold">{{ $s('hero_h1_accent', 'Trip to Iceland') }}</span></h1>
+            <p class="mt-4 text-lg text-white/90">{{ $s('hero_sub', 'Complete the Survey Below for Exclusive Access to Our Top Package Deals') }}</p>
             <ul class="mt-8 grid gap-4 sm:grid-cols-3">
                 <li class="rounded-lg bg-white/10 p-4"><h2 class="text-base font-semibold text-white">Prioritizing Your Safety</h2><p class="mt-1 text-sm text-white/85">Your safety is our top priority. Every tour meets the highest safety standards for your peace of mind.</p></li>
                 <li class="rounded-lg bg-white/10 p-4"><h2 class="text-base font-semibold text-white">Expertly Certified Guides</h2><p class="mt-1 text-sm text-white/85">Our guides are fully trained and certified in first aid and safety protocols for your protection.</p></li>
@@ -29,9 +30,9 @@
 {{-- INTRO / WHY TRAVELLERS CHOOSE US --}}
 <section class="bg-white py-14">
     <div class="mx-auto max-w-3xl px-4 text-center">
-        <h2 class="text-3xl md:text-4xl font-semibold text-brand-navy">Iceland Getaways, Vacation Packages &amp; Tours</h2>
-        <p class="mt-4 text-brand-ink/90">Discover Iceland like a local with Go Iceland Tours! We specialize in personalized travel packages, from budget adventures to luxury escapes, tailored to your style and budget.</p>
-        <p class="mt-3 text-brand-ink/90">Our Icelandic team brings insider knowledge of hidden gems and iconic sites for an unforgettable experience.</p>
+        <h2 class="text-3xl md:text-4xl font-semibold text-brand-navy">{{ $s('intro_title', 'Iceland Getaways, Vacation Packages & Tours') }}</h2>
+        <p class="mt-4 text-brand-ink/90">{{ $s('intro_p1', 'Discover Iceland like a local with Go Iceland Tours! We specialize in personalized travel packages, from budget adventures to luxury escapes, tailored to your style and budget.') }}</p>
+        <p class="mt-3 text-brand-ink/90">{{ $s('intro_p2', 'Our Icelandic team brings insider knowledge of hidden gems and iconic sites for an unforgettable experience.') }}</p>
         <x-button :href="route('pages.show', 'contact-us')" x-data @click.prevent="$dispatch('open-enquiry', { form: 'header_modal' })" class="mt-6">Get Quote Now</x-button>
     </div>
 </section>
@@ -124,8 +125,8 @@
 {{-- FINAL CTA --}}
 <section class="bg-brand-primary py-14 text-center text-white">
     <div class="mx-auto max-w-3xl px-4">
-        <h2 class="text-3xl font-semibold text-white">Embark on Your Next Adventure. Book Your Dream Tour Today!</h2>
-        <p class="mt-3 text-white/90">Our service at Go Iceland Tours offers a truly personalized experience, tailored to your adventure.</p>
+        <h2 class="text-3xl font-semibold text-white">{{ $s('cta_title', 'Embark on Your Next Adventure. Book Your Dream Tour Today!') }}</h2>
+        <p class="mt-3 text-white/90">{{ $s('cta_text', 'Our service at Go Iceland Tours offers a truly personalized experience, tailored to your adventure.') }}</p>
         <div class="mt-6 flex flex-wrap justify-center gap-3">
             <x-button :href="route('pages.show', 'contact-us')" x-data @click.prevent="$dispatch('open-enquiry', { form: 'header_modal' })">Get Free Quote</x-button>
             <x-button :href="'tel:'.$site['phone_href']" variant="light">Call {{ $site['phone'] }}</x-button>

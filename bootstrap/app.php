@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\CaptureTracking;
+use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,7 +14,9 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         // First-touch / last-touch ad tracking on every page view.
-        $middleware->web(append: [CaptureTracking::class]);
+        $middleware->web(append: [CaptureTracking::class, SecurityHeaders::class]);
+        // Unauthenticated visitors to /admin go to the admin login page.
+        $middleware->redirectGuestsTo(fn () => route('admin.login'));
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

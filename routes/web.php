@@ -7,6 +7,8 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\TourTypeController;
 use Illuminate\Support\Facades\Route;
 
+require __DIR__.'/admin.php';
+
 // URLs deliberately match the reference site so existing links and ads keep working.
 Route::get('/', HomeController::class)->name('home');
 
