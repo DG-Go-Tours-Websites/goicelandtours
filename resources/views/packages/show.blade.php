@@ -36,6 +36,7 @@
     </div>
 </section>
 @push('head')
+@include('partials.breadcrumbs', ['crumbs' => [['Home', route('home')], [$package->tourType->name, route('tour-types.show', $package->tourType->slug)], [$package->title, url()->current()]]])
 <script type="application/ld+json">
 {!! json_encode(['@context' => 'https://schema.org', '@type' => 'TouristTrip', 'name' => $package->title, 'description' => $package->summary ?: $package->title, 'touristType' => $package->tourType->name], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
 </script>

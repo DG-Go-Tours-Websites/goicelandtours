@@ -13,14 +13,14 @@
         <div class="mt-auto pt-4">
             @if ($package->price_from)
                 <p class="text-brand-secondary">
-                    @if ($package->price_was)<span class="mr-2 text-sm text-brand-ink/60 line-through">${{ number_format($package->price_was) }}</span>@endif
+                    @if ($package->price_was)<span class="mr-2 text-sm text-brand-ink/80 line-through">${{ number_format($package->price_was) }}</span>@endif
                     <span class="text-xl font-semibold">From ${{ number_format($package->price_from) }}</span>
                 </p>
             @else
                 <p class="text-sm text-brand-ink/70">[CONFIRM: price] Contact us for pricing</p>
             @endif
             <div class="mt-3 flex flex-wrap gap-2">
-                <x-button :href="route('packages.show', $package->slug)" variant="outline" class="!px-3 !py-2">More info</x-button>
+                <x-button :href="route('packages.show', $package->slug)" variant="outline" class="!px-3 !py-2">More info<span class="sr-only"> about {{ $package->title }}</span></x-button>
                 <x-button :href="route('pages.show', 'contact-us')" x-data @click.prevent="$dispatch('open-enquiry', { form: 'package_quote', packageId: {{ $package->id }}, title: 'Get a Quote: {{ addslashes($package->title) }}' })" class="!px-3 !py-2">Get a Quote</x-button>
             </div>
         </div>

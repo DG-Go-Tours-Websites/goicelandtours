@@ -18,4 +18,7 @@
         </div>
     </div>
 </section>
+@push('head')
+@include('partials.breadcrumbs', ['crumbs' => [['Home', route('home')], [$tourType->name, url()->current()]]])
+@endpush
 @endsection

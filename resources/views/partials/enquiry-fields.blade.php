@@ -96,6 +96,6 @@
 
 <p x-show="message" x-text="message" x-cloak class="rounded bg-red-50 p-3 text-sm text-red-800" role="alert"></p>
 
-<button type="submit" :disabled="sending" class="w-full rounded bg-brand-accent px-5 py-3 font-medium text-white hover:brightness-110 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary">
+<button type="submit" :disabled="sending" class="w-full rounded bg-brand-cta px-5 py-3 font-medium text-white hover:brightness-110 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary">
     <span x-show="!sending">Send my enquiry</span><span x-show="sending" x-cloak>Sending…</span>
 </button>

@@ -32,7 +32,14 @@ export default function enquiryForm(config = {}) {
         get progress() { return this.isQuiz ? Math.round((Math.min(this.step, this.steps.length) / this.steps.length) * 100) : 100; },
 
         init() {
-            ensureRecaptcha();
+            // Google's reCAPTCHA script is ~190 KB, so it is fetched on first interaction with a form
+            // (or straight away for the modal, which only exists once someone asked for it).
+            if (config.eager) {
+                ensureRecaptcha();
+            } else {
+                ['focusin', 'pointerdown', 'touchstart'].forEach((ev) =>
+                    this.$el.addEventListener(ev, ensureRecaptcha, { once: true, passive: true }));
+            }
             // Render this form's reCAPTCHA widget (explicit rendering supports several widgets per page).
             const mount = () => {
                 const el = this.$refs.captcha;

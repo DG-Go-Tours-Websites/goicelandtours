@@ -16,4 +16,7 @@
         @endforeach
     </div>
 </section>
+@push('head')
+@include('partials.breadcrumbs', ['crumbs' => [['Home', route('home')], [$page->title, url()->current()]]])
+@endpush
 @endsection

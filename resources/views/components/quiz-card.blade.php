@@ -28,8 +28,8 @@
                 <span x-text="onFinalStep ? 'Last step: your details' : 'Question ' + (step + 1) + ' of ' + steps.length"></span>
                 <span x-text="progress + '%'"></span>
             </div>
-            <div class="h-2 overflow-hidden rounded bg-brand-tint-2" role="progressbar" :aria-valuenow="progress" aria-valuemin="0" aria-valuemax="100">
-                <div class="h-full bg-brand-accent transition-all" :style="'width:' + progress + '%'"></div>
+            <div class="h-2 overflow-hidden rounded bg-brand-tint-2" role="progressbar" aria-label="Quiz progress" :aria-valuenow="progress" aria-valuemin="0" aria-valuemax="100">
+                <div class="h-full bg-brand-cta transition-all" :style="'width:' + progress + '%'"></div>
             </div>
         </div>
 
@@ -44,7 +44,7 @@
                         @foreach ($s->options as $o)<option value="{{ $o->value }}">{{ $o->label }}</option>@endforeach
                     </select>
                     <button type="button" @click="next()" :disabled="!answers['{{ $s->key }}']"
-                            class="mt-3 w-full rounded bg-brand-accent px-5 py-3 font-medium text-white disabled:opacity-50">Next</button>
+                            class="mt-3 w-full rounded bg-brand-cta px-5 py-3 font-medium text-white disabled:opacity-50">Next</button>
                 @else
                     <div class="grid gap-2 {{ $s->options->count() <= 2 ? 'grid-cols-2' : 'sm:grid-cols-2' }}">
                         @foreach ($s->options as $o)

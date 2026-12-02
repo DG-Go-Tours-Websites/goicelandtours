@@ -4,10 +4,14 @@ use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PackageController;
 use App\Http\Controllers\PageController;
+use App\Http\Controllers\SeoController;
 use App\Http\Controllers\TourTypeController;
 use Illuminate\Support\Facades\Route;
 
 require __DIR__.'/admin.php';
+
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
 
 // URLs deliberately match the reference site so existing links and ads keep working.
 Route::get('/', HomeController::class)->name('home');
@@ -27,3 +31,6 @@ Route::get('/{tourType:slug}', [TourTypeController::class, 'show'])
 Route::get('/{page}', [PageController::class, 'show'])
     ->whereIn('page', ['about-us', 'contact-us', 'terms-and-conditions', 'privacy-policy', 'testimonial', 'travel-agents', 'faqs'])
     ->name('pages.show');
+
+// Unknown URLs: handled inside the web middleware stack so the custom 404 page has a session (CSRF token, errors).
+Route::fallback(fn () => abort(404));

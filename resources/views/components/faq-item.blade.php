@@ -4,7 +4,7 @@
         <button type="button" class="flex w-full items-center justify-between gap-4 py-4 text-left font-medium text-brand-navy"
                 @click="open = !open" :aria-expanded="open">
             <span>{{ $question }}</span>
-            <span aria-hidden="true" class="text-brand-accent" x-text="open ? '−' : '+'">+</span>
+            <span aria-hidden="true" class="text-brand-cta" x-text="open ? '−' : '+'">+</span>
         </button>
     </h3>
     {{-- Content stays in the HTML (crawlable); x-cloak hides it only visually. --}}

@@ -13,7 +13,8 @@
     /* Brand colours */
     --color-brand-primary: #01529c;   /* main blue: links, headings, buttons */
     --color-brand-secondary: #dc1f34; /* red: urgency, highlights */
-    --color-brand-accent: #e65c00;    /* orange: main call to action, quiz border */
+    --color-brand-accent: #e65c00;    /* reference orange: borders and decoration only (3.6:1 on white fails AA for text) */
+    --color-brand-cta: #b84700;       /* darker orange for button fills and orange text: 5.3:1 with white, AA */
     --color-brand-navy: #072947;      /* dark sections, footer */
     --color-brand-sky: #046cac;
     --color-brand-gold: #ffb000;      /* star ratings */

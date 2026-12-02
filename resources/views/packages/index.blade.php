@@ -30,4 +30,7 @@
         <div class="mt-8">{{ $packages->links() }}</div>
     </div>
 </section>
+@push('head')
+@include('partials.breadcrumbs', ['crumbs' => [['Home', route('home')], ['Packages', url()->current()]]])
+@endpush
 @endsection

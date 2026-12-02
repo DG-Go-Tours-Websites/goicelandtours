@@ -13,7 +13,7 @@
     $consentCompany = \App\Models\SiteSetting::companyName();
 @endphp
 <form method="POST" action="{{ route('enquiry.store') }}" novalidate class="relative space-y-4"
-      x-data="enquiryForm({ formName: '{{ $formName }}' })" @submit.prevent="submit($event)">
+      x-data="enquiryForm({ formName: '{{ $formName }}', eager: {{ $dynamic ? 'true' : 'false' }} })" @submit.prevent="submit($event)">
     @csrf
     @if ($dynamic)
         <input type="hidden" name="form_name" :value="ctx.form">

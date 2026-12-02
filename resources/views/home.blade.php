@@ -47,11 +47,11 @@
                     <x-photo :key="config('photos.tour_types.'.$type->slug)" sizes="(min-width:768px) 380px, 100vw" class="aspect-[3/2] w-full" />
                     <div class="flex flex-1 flex-col p-6">
                     <h3 class="text-xl font-semibold text-brand-navy">{{ $type->name }}</h3>
-                    <p class="text-sm font-medium text-brand-accent">{{ $type->tagline }}</p>
+                    <p class="text-sm font-medium text-brand-cta">{{ $type->tagline }}</p>
                     @if ($type->review_count)<p class="mt-1 text-xs text-brand-ink/70">{{ $type->review_count }} reviews</p>@endif
                     <p class="mt-3 flex-1 text-sm">{{ $type->summary }}</p>
                     <div class="mt-5 flex flex-wrap gap-2">
-                        <x-button :href="route('tour-types.show', $type->slug)" variant="outline" class="!px-3 !py-2">More Info</x-button>
+                        <x-button :href="route('tour-types.show', $type->slug)" variant="outline" class="!px-3 !py-2">More Info<span class="sr-only"> about {{ $type->name }}</span></x-button>
                         <x-button :href="route('pages.show', 'contact-us')" x-data @click.prevent="$dispatch('open-enquiry', { form: 'header_modal', title: 'Get a Quote: {{ $type->name }}' })" class="!px-3 !py-2">Get a Quote</x-button>
                         <x-button :href="route('pages.show', 'contact-us')" x-data @click.prevent="$dispatch('open-enquiry', { form: 'ask_question', title: 'Ask Us a Question: {{ $type->name }}' })" variant="light" class="!px-3 !py-2 border border-brand-tint-2">Ask Us A Question</x-button>
                     </div>
@@ -83,13 +83,13 @@
         <ol class="grid gap-6 md:grid-cols-3">
             @foreach ([['Tell us your plans', 'Answer a few quick questions about when, how and with whom you want to travel.'], ['Get your tailored quote', 'Our Icelandic team builds a custom itinerary and quote around your style and budget.'], ['Book and enjoy', 'Confirm your trip and travel with 7 days a week customer support.']] as $i => [$t, $d])
                 <li class="rounded-lg bg-white p-6 shadow-sm">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-accent font-semibold text-white" aria-hidden="true">{{ $i + 1 }}</span>
+                    <span class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-cta font-semibold text-white" aria-hidden="true">{{ $i + 1 }}</span>
                     <h3 class="mt-4 text-lg font-semibold text-brand-navy">{{ $t }}</h3>
                     <p class="mt-2 text-sm">{{ $d }}</p>
                 </li>
             @endforeach
         </ol>
-        <p class="mt-4 text-center text-xs text-brand-ink/60">[CONFIRM: step wording]</p>
+        <p class="mt-4 text-center text-xs text-brand-ink/80">[CONFIRM: step wording]</p>
     </div>
 </section>
 
@@ -105,7 +105,7 @@
                 </figure>
             @endforeach
         </div>
-        <p class="mt-4 text-center text-xs text-brand-ink/60">[CONFIRM: reviews are verified and genuine before launch]</p>
+        <p class="mt-4 text-center text-xs text-brand-ink/80">[CONFIRM: reviews are verified and genuine before launch]</p>
     </div>
 </section>
 

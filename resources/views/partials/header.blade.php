@@ -22,7 +22,7 @@
                                 <li><a href="{{ route('packages.show', $p->slug) }}" class="block py-1 text-sm text-brand-navy hover:text-brand-primary">{{ $p->title }}</a></li>
                             @endforeach
                         </ul>
-                        <a href="{{ route('tour-types.show', $type->slug) }}" class="mt-2 inline-block text-sm font-medium text-brand-accent">View More Packages</a>
+                        <a href="{{ route('tour-types.show', $type->slug) }}" class="mt-2 inline-block text-sm font-medium text-brand-cta">View More Packages</a>
                     </div>
                 </div>
             @endforeach
