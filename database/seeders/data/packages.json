@@ -7,7 +7,11 @@
     "price_from": 2795,
     "price_was": 3145,
     "seo_title": "Taste of Iceland - Go Iceland Tours",
-    "meta_description": ""
+    "meta_description": "",
+    "booked_this_month": 93,
+    "review_count": 92,
+    "hours_left": 18,
+    "summary": "Discover the Land of Fire and Ice Dive into one of the world's wildest and most wonderful places on this Iceland tour, which covers the volcanoes, glaciers, hot springs and waterfalls that wow every traveler."
   },
   {
     "slug": "northern-lights-quest-of-iceland",
@@ -17,7 +21,11 @@
     "price_from": 3045,
     "price_was": null,
     "seo_title": "Northern Lights Quest of Iceland - Go Iceland Tours",
-    "meta_description": ""
+    "meta_description": "",
+    "booked_this_month": 99,
+    "review_count": 96,
+    "hours_left": 8,
+    "summary": "Journey on a quest to see the elusive Northern Lights Hunt the horizon for the chance to see the mesmerizing aurora borealis on this Iceland tour. Along the way, explore the breathtaking landscapes of the Land of Fire and Ice, from the Golden Circle to Diamond Beach."
   },
   {
     "slug": "icelandic-explorer",
@@ -27,7 +35,11 @@
     "price_from": 4195,
     "price_was": null,
     "seo_title": "Icelandic Explorer - Go Iceland Tours",
-    "meta_description": ""
+    "meta_description": "",
+    "booked_this_month": 92,
+    "review_count": 87,
+    "hours_left": 2,
+    "summary": "Explore Iceland's incomparable waterfalls, geysers, glaciers and landscapes, but take in so much more as you focus on its fascinating culture and heritage. Discover life in early Viking settlements, the land of the sagas, the distinctive Icelandic horses, and the modern people of Iceland."
   },
   {
     "slug": "new-years-escape",
@@ -37,7 +49,11 @@
     "price_from": 2199,
     "price_was": null,
     "seo_title": "New Year’s Escape - Go Iceland Tours",
-    "meta_description": ""
+    "meta_description": "",
+    "booked_this_month": 101,
+    "review_count": 111,
+    "hours_left": 16,
+    "summary": "Celebrate the New Year with a 6-day winter escape to Iceland! Enjoy a festive dinner, Reykjavík’s spectacular firework display, hunt for the Northern Lights, unwind in the Blue Lagoon, and explore the city’s festive charm."
   },
   {
     "slug": "winter-expedition-beneath-ice-lava",
@@ -47,7 +63,11 @@
     "price_from": 2049,
     "price_was": 2395,
     "seo_title": "Winter Expedition: Beneath Ice & Lava - Go Iceland Tours",
-    "meta_description": ""
+    "meta_description": "",
+    "booked_this_month": 95,
+    "review_count": 92,
+    "hours_left": 5,
+    "summary": "Embark on a thrilling 7-day winter adventure through Iceland, where you'll explore breathtaking ice caves, glide across glaciers on snowmobiles, and chase the Northern Lights. This tour combines the best of Iceland’s natural wonders, from ancient lava tunnels to the pristine beauty of Jökulsárlón Glacier Lagoon. Experience the raw power of volcanoes, glaciers, and waterfalls in a landscape shaped by both fire and ice."
   },
   {
     "slug": "winter-escape-to-the-arctic-sky",
@@ -57,7 +77,11 @@
     "price_from": 1659,
     "price_was": 1845,
     "seo_title": "Winter Escape to the Arctic Sky - Go Iceland Tours",
-    "meta_description": ""
+    "meta_description": "",
+    "booked_this_month": 88,
+    "review_count": 86,
+    "hours_left": 22,
+    "summary": "Spend six unforgettable days based in Reykjavík, joining guided day trips to Iceland’s top winter highlights. Witness geothermal wonders along the Golden Circle, chase the magical Northern Lights, and explore the dramatic waterfalls and black sand beaches of the South Coast—all while returning to the comfort of the capital each night."
   },
   {
     "slug": "winter-tour-through-lava-ice",
@@ -87,7 +111,11 @@
     "price_from": 1000,
     "price_was": 1499,
     "seo_title": "Full Circle Iceland: The Classic Route - Go Iceland Tours",
-    "meta_description": ""
+    "meta_description": "",
+    "booked_this_month": 28,
+    "review_count": null,
+    "hours_left": 23,
+    "summary": "Embark on an unforgettable Icelandic adventure, from the Glacier Lagoon’s icebergs to the Golden Circle’s Gullfoss waterfall and Strokkur geyser. Explore volcanic landscapes around Lake Mývatn, marvel at Seljalandsfoss and Skógafoss waterfalls, and visit national parks like Vatnajökull, Þingvellir, and Snæfellsnes. Discover Akureyri, Reykjavik, and the serene East Fjords."
   },
   {
     "slug": "classic-south-iceland-adventure-copy",
@@ -97,7 +125,11 @@
     "price_from": 699,
     "price_was": 1199,
     "seo_title": "Chauffeured Classic South Iceland Adventure - Go Iceland Tours",
-    "meta_description": ""
+    "meta_description": "",
+    "booked_this_month": 98,
+    "review_count": null,
+    "hours_left": 17,
+    "summary": "Embark on an unforgettable Icelandic adventure, from Glacier Lagoon’s icebergs to chasing the northern lights. Explore the Golden Circle, including Gullfoss waterfall and the Geysir geothermal area. Discover the stunning landscapes of Vatnajökull and Þingvellir National Parks. Marvel at Diamond Beach, Seljalandsfoss, and explore Reykjavik’s iconic landmarks like the Sun Voyager and Hallgrímskirkja."
   },
   {
     "slug": "chauffeured-discover-the-golden-circle-south-coast",
@@ -107,7 +139,11 @@
     "price_from": 499,
     "price_was": 799,
     "seo_title": "Chauffeured Discover the Golden Circle & South Coast - Go Iceland Tours",
-    "meta_description": ""
+    "meta_description": "",
+    "booked_this_month": 41,
+    "review_count": null,
+    "hours_left": 22,
+    "summary": "Embark on an unforgettable Icelandic journey, exploring the Golden Circle, Gullfoss waterfall, and Strokkur geysers. Capture the beauty of basalt columns, black sand beaches, and waterfalls like Seljalandsfoss and Skógafoss. Discover Þingvellir National Park, relax in the Blue Lagoon, and explore Reykjavik’s landmarks, including the Sun Voyager and Hallgrímskirkja."
   },
   {
     "slug": "chauffeured-south-iceland-glacier-adventure",
@@ -117,7 +153,11 @@
     "price_from": 849,
     "price_was": 1399,
     "seo_title": "South Iceland & Glacier Adventure - Go Iceland Tours",
-    "meta_description": ""
+    "meta_description": "",
+    "booked_this_month": 59,
+    "review_count": null,
+    "hours_left": 15,
+    "summary": "Embark on an unforgettable Icelandic adventure, exploring the Golden Circle, including Gullfoss and Strokkur geyser. Discover a glacier tunnel, capture stunning photos of basalt columns, black sand beaches, and waterfalls, and search for the northern lights. Explore Reykjavik’s landmarks, Þingvellir National Park, and the volcanic Reykjanes Peninsula."
   },
   {
     "slug": "chauffeured-exploring-south-west-iceland-at-leisure",
@@ -127,7 +167,11 @@
     "price_from": 1399,
     "price_was": 2400,
     "seo_title": "Chauffeured Exploring South & West Iceland at Leisure - Go Iceland Tours",
-    "meta_description": ""
+    "meta_description": "",
+    "booked_this_month": 45,
+    "review_count": null,
+    "hours_left": 17,
+    "summary": "Embark on a breathtaking Icelandic adventure through Glacier Lagoon, the Golden Circle, and Snæfellsnes Peninsula. Marvel at basalt columns, black sand beaches, and drifting ice on Diamond Beach. Witness Gullfoss, Seljalandsfoss, and Skógafoss waterfalls, explore Reykjanes and Geysir, and chase the northern lights across serene winter landscapes and charming coastal villages."
   },
   {
     "slug": "chauffeured-iceland-in-comfort-full-circle-journey",
@@ -137,7 +181,11 @@
     "price_from": 1999,
     "price_was": 3999,
     "seo_title": "Iceland in Comfort: Full Circle Journey - Go Iceland Tours",
-    "meta_description": ""
+    "meta_description": "",
+    "booked_this_month": 75,
+    "review_count": null,
+    "hours_left": 11,
+    "summary": "Experience Iceland’s top wonders—from Glacier Lagoon’s icebergs and Diamond Beach’s glittering shores to the Golden Circle and volcanic Lake Mývatn. Discover Seljalandsfoss and Skógafoss waterfalls, basalt cliffs, and black sand beaches. Explore Vatnajökull, Þingvellir, and Snæfellsnes, stroll through Akureyri and Reykjavík, and chase the magical northern lights in winter’s calm."
   },
   {
     "slug": "chauffeured-northern-lights-glacier-lagoon-adventure",
@@ -187,7 +235,11 @@
     "price_from": 1000,
     "price_was": 1499,
     "seo_title": "Iceland Grand Loop - Go Iceland Tours",
-    "meta_description": ""
+    "meta_description": "",
+    "booked_this_month": 79,
+    "review_count": null,
+    "hours_left": 4,
+    "summary": "Embark on an unforgettable Icelandic adventure, from the Glacier Lagoon’s icebergs to the Golden Circle’s Gullfoss waterfall and Strokkur geyser. Explore volcanic landscapes around Lake Mývatn, marvel at Seljalandsfoss and Skógafoss waterfalls, and visit national parks like Vatnajökull, Þingvellir, and Snæfellsnes. Discover Akureyri, Reykjavik, and the serene East Fjords."
   },
   {
     "slug": "waterfalls-volcanoes-coastal-wonders",
@@ -197,7 +249,11 @@
     "price_from": 699,
     "price_was": 1199,
     "seo_title": "Waterfalls, Volcanoes & Coastal Wonders - Go Iceland Tours",
-    "meta_description": ""
+    "meta_description": "",
+    "booked_this_month": 63,
+    "review_count": null,
+    "hours_left": 2,
+    "summary": "Embark on an unforgettable Icelandic adventure, from Glacier Lagoon’s icebergs to chasing the northern lights. Explore the Golden Circle, including Gullfoss waterfall and the Geysir geothermal area. Discover the stunning landscapes of Vatnajökull and Þingvellir National Parks. Marvel at Diamond Beach, Seljalandsfoss, and explore Reykjavik’s iconic landmarks like the Sun Voyager and Hallgrímskirkja."
   },
   {
     "slug": "golden-circle-southern-shores-explorer",
@@ -207,7 +263,11 @@
     "price_from": 499,
     "price_was": 799,
     "seo_title": "Golden Circle & Southern Shores Explorer - Go Iceland Tours",
-    "meta_description": ""
+    "meta_description": "",
+    "booked_this_month": 69,
+    "review_count": null,
+    "hours_left": 5,
+    "summary": "Embark on an unforgettable Icelandic journey, exploring the Golden Circle, Gullfoss waterfall, and Strokkur geysers. Capture the beauty of basalt columns, black sand beaches, and waterfalls like Seljalandsfoss and Skógafoss. Discover Þingvellir National Park, relax in the Blue Lagoon, and explore Reykjavik’s landmarks, including the Sun Voyager and Hallgrímskirkja."
   },
   {
     "slug": "glaciers-ice-lagoons-black-sand-beaches",
@@ -217,7 +277,11 @@
     "price_from": 849,
     "price_was": 1399,
     "seo_title": "Glaciers, Ice Lagoons & Black Sand Beaches - Go Iceland Tours",
-    "meta_description": ""
+    "meta_description": "",
+    "booked_this_month": 98,
+    "review_count": null,
+    "hours_left": 23,
+    "summary": "Embark on an unforgettable Icelandic adventure, exploring the Golden Circle, including Gullfoss and Strokkur geyser. Discover a glacier tunnel, capture stunning photos of basalt columns, black sand beaches, and waterfalls, and search for the northern lights. Explore Reykjavik’s landmarks, Þingvellir National Park, and the volcanic Reykjanes Peninsula."
   },
   {
     "slug": "south-and-west-iceland-a-relaxed-9-night-escape",
@@ -227,7 +291,11 @@
     "price_from": 1399,
     "price_was": 2400,
     "seo_title": "South and West Iceland: A Relaxed 9-Night Escape - Go Iceland Tours",
-    "meta_description": ""
+    "meta_description": "",
+    "booked_this_month": 74,
+    "review_count": null,
+    "hours_left": 4,
+    "summary": "Embark on an unforgettable Icelandic adventure, from Glacier Lagoon’s icebergs to the Golden Circle. Capture Diamond Beach, basalt columns, and black sand beaches while searching for the northern lights. Explore Seljalandsfoss and Skógafoss waterfalls, Gullfoss, erupting geysers, the Reykjanes Peninsula’s volcanic landscapes, and Snæfellsnes’ charming fishing villages."
   },
   {
     "slug": "scenic-ring-road-full-circle-tour",
@@ -237,7 +305,11 @@
     "price_from": 1999,
     "price_was": 3999,
     "seo_title": "Scenic Ring Road: Full Circle Tour - Go Iceland Tours",
-    "meta_description": ""
+    "meta_description": "",
+    "booked_this_month": 74,
+    "review_count": null,
+    "hours_left": 1,
+    "summary": "Experience Iceland’s natural wonders, from Glacier Lagoon’s icebergs to the Golden Circle. Explore Diamond Beach, Seljalandsfoss and Skógafoss waterfalls, and volcanic landscapes around Lake Mývatn. Visit Þingvellir, Vatnajökull, and Snæfellsnes National Parks, wander Akureyri, and discover Reykjavik’s landmarks, including the Sun Voyager and Hallgrímskirkja, while searching for the northern lights."
   },
   {
     "slug": "glacier-lagoon-northern-lights",

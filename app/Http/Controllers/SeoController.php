@@ -14,6 +14,7 @@ class SeoController extends Controller
         $urls = [
             ['loc' => route('home'), 'lastmod' => null, 'priority' => '1.0'],
             ['loc' => route('packages.index'), 'lastmod' => null, 'priority' => '0.8'],
+            ['loc' => route('blog.index'), 'lastmod' => null, 'priority' => '0.6'],
         ];
         foreach (TourType::active()->get() as $type) {
             $urls[] = ['loc' => route('tour-types.show', $type->slug), 'lastmod' => $type->updated_at, 'priority' => '0.8'];
@@ -22,7 +23,8 @@ class SeoController extends Controller
             $urls[] = ['loc' => route('packages.show', $package->slug), 'lastmod' => $package->updated_at, 'priority' => '0.7'];
         }
         foreach (Page::where('noindex', false)->where('slug', '!=', 'home')->get() as $page) {
-            $urls[] = ['loc' => route('pages.show', $page->slug), 'lastmod' => $page->updated_at, 'priority' => '0.5'];
+            $loc = str_starts_with($page->slug, 'blog/') ? route('blog.show', substr($page->slug, 5)) : route('pages.show', $page->slug);
+            $urls[] = ['loc' => $loc, 'lastmod' => $page->updated_at, 'priority' => '0.5'];
         }
 
         return response()->view('sitemap', ['urls' => $urls])->header('Content-Type', 'application/xml; charset=UTF-8');

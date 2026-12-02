@@ -72,13 +72,17 @@ class DatabaseSeeder extends Seeder
 
         $rows = json_decode(file_get_contents(database_path('seeders/data/packages.json')), true);
         foreach ($rows as $i => $row) {
-            Package::firstOrCreate(['slug' => $row['slug']], [
+            Package::updateOrCreate(['slug' => $row['slug']], [
                 'tour_type_id' => TourType::where('slug', $row['tour_type'])->value('id'),
                 'destination_id' => $destination->id,
                 'title' => $row['title'],
                 'nights' => $row['nights'],
                 'price_from' => $row['price_from'],
                 'price_was' => $row['price_was'],
+                'summary' => $row['summary'] ?? null,
+                'review_count' => $row['review_count'] ?? null,
+                'booked_this_month' => $row['booked_this_month'] ?? null,
+                'hours_left' => $row['hours_left'] ?? null,
                 'currency' => 'USD',
                 'seo_title' => $row['seo_title'] ?: null,
                 'meta_description' => $row['meta_description'] ?: null,
@@ -94,9 +98,10 @@ class DatabaseSeeder extends Seeder
         if (QuizStep::exists()) {
             return;
         }
+        // Icon names come from resources/views/components/icon.blade.php
+        $icons = ['Spring' => 'flower', 'Summer' => 'sun', 'Autumn' => 'leaf', 'Winter' => 'snowflake', 'By coach with other travellers' => 'bus', 'Driving yourself' => 'car', 'With a tour guide driving' => 'guide', "Don't know" => 'help'];
         $steps = [
-            ['area', 'Which part of Iceland interests you most?', 'tiles', ['South Coast', 'Golden Circle', 'Ring Road (full circle)', 'Not sure yet']],
-            ['season', 'What time of year do you want to travel?', 'tiles', ['Spring', 'Summer', 'Autumn', 'Winter']],
+            ['season', 'Which season will you visit Iceland?', 'tiles', ['Spring', 'Summer', 'Autumn', 'Winter']],
             ['style', 'What is your favourite way to see a new country?', 'tiles', ['By coach with other travellers', 'Driving yourself', 'With a tour guide driving', "Don't know"]],
             ['group_size', 'How many people are in your group?', 'select', ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10+']],
             ['nights', 'How many nights?', 'select', ['3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14+']],
@@ -107,7 +112,7 @@ class DatabaseSeeder extends Seeder
         foreach ($steps as $i => [$key, $question, $type, $options]) {
             $step = QuizStep::create(['key' => $key, 'question' => $question, 'type' => $type, 'sort_order' => $i]);
             foreach ($options as $j => $label) {
-                QuizOption::create(['quiz_step_id' => $step->id, 'label' => $label, 'value' => $label, 'sort_order' => $j]);
+                QuizOption::create(['quiz_step_id' => $step->id, 'label' => $label, 'value' => $label, 'icon' => $icons[$label] ?? null, 'sort_order' => $j]);
             }
         }
     }

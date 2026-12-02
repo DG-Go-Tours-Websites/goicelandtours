@@ -20,6 +20,19 @@ class ContentSeeder extends Seeder
         $this->pages();
         $this->faqs();
         $this->testimonials();
+        $this->articles();
+    }
+
+    /** Blog posts copied from the reference site (stored as pages with slugs "blog/..."). */
+    private function articles(): void
+    {
+        foreach (json_decode(file_get_contents(database_path('seeders/data/articles.json')), true) as $a) {
+            $page = Page::updateOrCreate(['slug' => 'blog/'.$a['slug']], [
+                'title' => $a['title'], 'h1' => $a['title'], 'body' => \App\Support\Html::clean($a['html']),
+                'meta_description' => $a['description'] ?: null,
+            ]);
+            $page->forceFill(['created_at' => $a['date'].' 09:00:00'])->save();
+        }
     }
 
     private function tourTypes(): void

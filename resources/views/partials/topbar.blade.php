@@ -1,6 +1,6 @@
-{{-- Top bar: email, tap-to-call phone, instant quote link and the enquiry modal trigger. --}}
-<div class="bg-brand-navy text-white text-sm">
-    <div class="mx-auto max-w-site px-4 py-2 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+{{-- Top bar: email, tap-to-call phone, instant quote link and the enquiry modal trigger (Google Ads landing-page best practice). --}}
+<div class="relative z-50 bg-brand-navy text-[13px] text-white">
+    <div class="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-1.5 lg:px-14">
         <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
             <a href="mailto:{{ $site['email'] }}" class="hover:underline">{{ $site['email'] }}</a>
             <a href="tel:{{ $site['phone_href'] }}" class="font-medium hover:underline">{{ $site['phone'] }}</a>
