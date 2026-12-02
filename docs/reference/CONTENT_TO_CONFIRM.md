@@ -2,6 +2,9 @@
 
 Nothing below was invented, but **most of it was copied from the reference site** (goicelandtours.com) at the owner's request. It has not been verified. Google Ads and consumer-protection rules require claims to be true. Anything shown on the site as `[CONFIRM: ...]` is a placeholder.
 
+## Inner pages (new)
+The category pages, package pages, About, Team, Testimonials, FAQs, Contact and Blogs follow the reference layout. Their wording is **placeholder `[CONFIRM: ...]` text until you import your WordPress export** (see IMPORT_WORDPRESS.md). Reference-page claims such as ratings, review counts, "up to X% off" and "happy drivers" counts were **not** carried over; supply and verify them yourself. Prices on the reference's category pages are shown in euros while the rest of the site uses dollars: confirm the currency.
+
 ## Business details
 | Item | Where | Status |
 |---|---|---|

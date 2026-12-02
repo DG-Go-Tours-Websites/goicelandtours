@@ -6,15 +6,15 @@
     $overlay = trim($__env->yieldContent('overlay')) === '1';
     $navTypes = \App\Models\TourType::active()->with(['packages' => fn ($q) => $q->published()->limit(10)])->get();
     $logo = $site['logo'] ? asset('storage/'.$site['logo']) : asset('images/brand/logo.webp');
-    $linkBase = 'inline-flex items-center gap-1 px-3 py-2 text-[15px] font-medium uppercase tracking-wide transition-colors';
-    $linkSolid = 'text-brand-navy hover:text-brand-primary';
+    $linkBase = 'inline-flex items-center gap-1 px-3 py-2 text-[14px] font-medium uppercase transition-colors';
+    $linkSolid = 'text-brand-primary hover:text-brand-navy';
     $linkAlpine = "scrolled ? 'text-brand-navy hover:text-brand-primary' : 'text-white hover:text-white/80'";
 @endphp
 <div x-data="{ open: false, scrolled: false }" @scroll.window.passive="scrolled = window.scrollY > 60"
      @if ($overlay)
          :class="scrolled ? 'fixed inset-x-0 top-0 z-40 bg-white shadow-md' : 'absolute inset-x-0 top-9 z-40'"
      @else
-         class="sticky top-0 z-40 bg-white shadow-sm"
+         class="sticky top-0 z-40 bg-brand-tint-2 shadow-sm"
      @endif>
     <header class="mx-auto flex max-w-[1280px] items-center justify-between gap-4 px-4 lg:px-14 {{ $overlay ? '' : 'h-20' }}"
             @if ($overlay) :class="scrolled ? 'h-16' : 'h-24'" @endif>
@@ -57,6 +57,9 @@
             </div>
         </nav>
 
+        @unless ($overlay)
+            <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="$dispatch('open-enquiry', { form: 'header_modal' })" class="hidden rounded-full bg-brand-cta px-7 py-2.5 text-[15px] font-semibold uppercase text-white hover:brightness-110 lg:inline-block">Enquire</a>
+        @endunless
         <button type="button" class="p-2 lg:hidden {{ $overlay ? '' : 'text-brand-navy' }}" @click="open = !open" :aria-expanded="open" aria-controls="mobile-nav" aria-label="Toggle menu"
                 @if ($overlay) :class="scrolled ? 'text-brand-navy' : 'text-white'" @endif>
             <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>

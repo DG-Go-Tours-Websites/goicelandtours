@@ -30,6 +30,7 @@ Full steps and troubleshooting: `docs/reference/LOCAL_XAMPP.md`. Tests: `php art
 | `config/goiceland.php` | Terms version, reCAPTCHA keys, GHL env mapping |
 | `config/photos.php` | Photo keys, sizes, alt text, credits, keyword-to-photo rules |
 | `config/admin_crud.php` | Definitions for the simple admin lists |
+| `app/Console/Commands/ImportWordpress.php`, `app/Support/Import/` | `import:wordpress`: loads the owner's WordPress export (text only); see `docs/reference/IMPORT_WORDPRESS.md` |
 | `database/seeders/` | `DatabaseSeeder`, `ContentSeeder`, JSON data in `data/` (packages, FAQs, articles) |
 | `docs/reference/` | The documentation set (see below) |
 
@@ -62,6 +63,8 @@ Full steps and troubleshooting: `docs/reference/LOCAL_XAMPP.md`. Tests: `php art
 - Keep JavaScript small. Add icons to `components/icon.blade.php`.
 - Write files without a UTF-8 BOM (Windows PowerShell 5.1 `Set-Content -Encoding utf8` adds one and breaks PHP).
 
+- **Inner-page copy**: layouts follow the reference; wording is `[CONFIRM]` placeholder until the owner's WordPress export is imported. Do not paste text scraped from the live site: use the export.
+
 ## Gotchas
 - XAMPP MySQL must be started from the Control Panel (it does not auto-start).
 - `route:cache`/`config:cache` are used for performance checks; run `php artisan config:clear` before tests or they read cached values.
@@ -70,5 +73,5 @@ Full steps and troubleshooting: `docs/reference/LOCAL_XAMPP.md`. Tests: `php art
 - The home header is transparent over the hero via `@section('overlay', '1')`.
 
 ## Docs
-`docs/reference/`: LOCAL_XAMPP, DEPLOYMENT (Hostinger), ADMIN_GUIDE, FORMS_AND_TRACKING, GHL_INTEGRATION, SEO_CHECKLIST,
+`docs/reference/`: IMPORT_WORDPRESS, LOCAL_XAMPP, DEPLOYMENT (Hostinger), ADMIN_GUIDE, FORMS_AND_TRACKING, GHL_INTEGRATION, SEO_CHECKLIST,
 IMAGE_CREDITS, CONTENT_TO_CONFIRM, DESIGN_SYSTEM.

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Page;
+use App\Models\QuizStep;
 use Illuminate\Support\Str;
 
 /** Blog articles are stored as editable pages with slugs like "blog/my-article". */
@@ -11,6 +12,7 @@ class BlogController extends Controller
     public function index()
     {
         return view('blog.index', [
+            'quizSteps' => QuizStep::active()->with('options')->get(),
             'articles' => Page::where('slug', 'like', 'blog/%')->orderByDesc('created_at')->get(),
             'seo' => [
                 'title' => 'Iceland Travel Blog | Go Iceland Tours',

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Tiny synthetic WordPress export used only by the importer tests. All text here is invented test data. -->
+<rss version="2.0" xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:wp="http://wordpress.org/export/1.2/">
+<channel>
+  <title>Sample</title>
+  <item>
+    <title>About Sample</title>
+    <wp:post_name>about-us</wp:post_name><wp:post_type>page</wp:post_type><wp:status>publish</wp:status><wp:post_date>2025-01-01 10:00:00</wp:post_date>
+    <content:encoded><![CDATA[]]></content:encoded>
+    <wp:postmeta><wp:meta_key>_elementor_data</wp:meta_key><wp:meta_value><![CDATA[[{"elType":"container","elements":[{"elType":"widget","widgetType":"heading","settings":{"title":"Test heading","header_size":"h2"}},{"elType":"widget","widgetType":"text-editor","settings":{"editor":"<p>Test paragraph <script>alert(1)</script>one.</p>"}},{"elType":"widget","widgetType":"icon-list","settings":{"icon_list":[{"text":"First point"},{"text":"Second point"}]}}]}]]]></wp:meta_value></wp:postmeta>
+  </item>
+  <item>
+    <title>Sample FAQ page</title>
+    <wp:post_name>faqs</wp:post_name><wp:post_type>page</wp:post_type><wp:status>publish</wp:status><wp:post_date>2025-01-01 10:00:00</wp:post_date>
+    <content:encoded><![CDATA[]]></content:encoded>
+    <wp:postmeta><wp:meta_key>_elementor_data</wp:meta_key><wp:meta_value><![CDATA[[{"elType":"widget","widgetType":"text-editor","settings":{"editor":"<p>Intro to the questions.</p>"}},{"elType":"widget","widgetType":"accordion","settings":{"tabs":[{"tab_title":"Is this a test?","tab_content":"<p>Yes it is.</p>"},{"tab_title":"Second question?","tab_content":"<p>Second answer.</p>"}]}}]]]></wp:meta_value></wp:postmeta>
+  </item>
+  <item>
+    <title>Sample article</title>
+    <wp:post_name>sample-article</wp:post_name><wp:post_type>post</wp:post_type><wp:status>publish</wp:status><wp:post_date>2025-03-05 09:30:00</wp:post_date>
+    <content:encoded><![CDATA[First classic paragraph.
+
+Second classic paragraph.]]></content:encoded>
+  </item>
+  <item>
+    <title>Sample Tour</title>
+    <wp:post_name>sample-tour</wp:post_name><wp:post_type>package</wp:post_type><wp:status>publish</wp:status><wp:post_date>2025-01-01 10:00:00</wp:post_date>
+    <content:encoded><![CDATA[]]></content:encoded>
+    <wp:postmeta><wp:meta_key>_elementor_data</wp:meta_key><wp:meta_value><![CDATA[[{"elType":"widget","widgetType":"text-editor","settings":{"editor":"<p>A short sample summary.</p>"}},{"elType":"widget","widgetType":"heading","settings":{"title":"Package Includes"}},{"elType":"widget","widgetType":"icon-list","settings":{"icon_list":[{"text":"Hotel"},{"text":"Breakfast"}]}},{"elType":"widget","widgetType":"heading","settings":{"title":"Day 1: Arrival"}},{"elType":"widget","widgetType":"text-editor","settings":{"editor":"<p>Arrive and settle in.</p>"}},{"elType":"widget","widgetType":"heading","settings":{"title":"Day 2: Explore"}},{"elType":"widget","widgetType":"text-editor","settings":{"editor":"<p>See the sights.</p>"}}]]]></wp:meta_value></wp:postmeta>
+  </item>
+  <item>
+    <title>Draft page</title>
+    <wp:post_name>draft-page</wp:post_name><wp:post_type>page</wp:post_type><wp:status>draft</wp:status><wp:post_date>2025-01-01 10:00:00</wp:post_date>
+    <content:encoded><![CDATA[Not published.]]></content:encoded>
+  </item>
+</channel>
+</rss>

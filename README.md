@@ -21,6 +21,7 @@ Admin: http://127.0.0.1:8000/admin
 ## Docs
 
 Start with [CLAUDE.md](CLAUDE.md) (map of the project), then `docs/reference/`:
+[IMPORT_WORDPRESS](docs/reference/IMPORT_WORDPRESS.md) ·
 [LOCAL_XAMPP](docs/reference/LOCAL_XAMPP.md) ·
 [DEPLOYMENT](docs/reference/DEPLOYMENT.md) ·
 [ADMIN_GUIDE](docs/reference/ADMIN_GUIDE.md) ·

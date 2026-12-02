@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class TourType extends Model
 {
     protected $guarded = [];
-    protected $casts = ['is_active' => 'boolean'];
+    protected $casts = ['is_active' => 'boolean', 'content' => 'array'];
 
     public function packages() { return $this->hasMany(Package::class); }
     public function scopeActive($q) { return $q->where('is_active', true)->orderBy('sort_order'); }

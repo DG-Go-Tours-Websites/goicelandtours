@@ -1,9 +1,8 @@
 @extends('layouts.app')
 @section('content')
-<section class="bg-brand-grey py-10">
-    <div class="mx-auto max-w-[1280px] px-4 lg:px-[60px]"><h1 class="text-4xl sm:text-5xl">Blogs</h1></div>
-</section>
-<section class="py-12">
+<x-page-hero title="Blogs" variant="find" photo="skogafoss" :quiz-steps="$quizSteps" />
+<x-trust-band />
+<section class="bg-white py-14">
     <div class="mx-auto grid max-w-[1280px] gap-8 px-4 md:grid-cols-3 lg:px-[60px]">
         @forelse ($articles as $a)
             <article class="overflow-hidden rounded-lg bg-white shadow-md">

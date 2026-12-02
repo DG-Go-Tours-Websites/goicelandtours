@@ -1,0 +1,37 @@
+# Importing your site's text from WordPress
+
+The inner pages are built to the reference site's layout, but their **wording is neutral placeholder text (`[CONFIRM: ...]`)** until you load your own. The owner supplies a WordPress export and `import:wordpress` loads exactly that text. Nothing is scraped from the live site, and only text is imported (never images or styling).
+
+## 1. Export from WordPress
+On the live WordPress site: **Tools → Export → All content → Download Export File**. (Elementor page text is included in the export.) Save the `.xml` into the project, for example `storage/app/import/export.xml` (this folder is not committed).
+If the file is very large, export **Pages**, **Posts** and **Packages** separately and import each file.
+
+## 2. Preview, then import
+```bash
+php artisan import:wordpress storage/app/import/export.xml --dry-run    # shows what would be imported, saves nothing
+php artisan import:wordpress storage/app/import/export.xml              # imports
+```
+Back up the database first (`mysqldump`), because pages, FAQs and packages are overwritten.
+
+## What it imports
+| WordPress content | Where it goes |
+|---|---|
+| Pages `about-us`, `contact-us`, `terms-and-conditions`, `privacy-policy`, `testimonial` | The matching page body (Admin → Pages). Changed Terms/Privacy text records a new terms version. |
+| Page `travel-agents` | Page body, and each "heading + paragraphs" becomes a team member card |
+| Page `faqs` (accordion) | Replaces the FAQs (use `--keep-faqs` to keep the existing ones); intro text goes to the FAQs page |
+| Pages `self-drive`, `private-escorted`, `coach-tours` | `tour_types.content`: the first heading becomes the hero H1, the first paragraph the intro, and every text block is kept in `content.blocks` for placing |
+| Posts | Blog articles (`/blog/<slug>`) with their original dates |
+| `package` custom posts that already exist here (matched by slug) | Summary (first paragraph), inclusions, exclusions, highlights (lists under headings containing "include", "not included"/"exclude", "highlight") and the itinerary (headings starting "Day N") |
+| Drafts, media, menus, templates | Ignored |
+
+## What still needs a person
+- The category pages have many bespoke sections (stat band, benefit row, three steps...). The importer keeps all their text in `tour_types.content.blocks`; after the first import the remaining strings are placed into the sections (tell Claude to map them, or edit the `content` keys listed in `resources/views/tour-types/show.blade.php`).
+- Home page sections, prices, review counts and testimonials are not in the export in a reliable form: set them in Admin.
+- Photos are not imported. Supply your own (see IMAGE_CREDITS.md).
+- Copy that no longer has `[CONFIRM: ...]` is considered approved by you; the claims inside it must still be true (see CONTENT_TO_CONFIRM.md).
+
+## Replacing text copied earlier
+The home page sections, 19 FAQ answers and 3 blog articles were copied before the import existed. After importing, the FAQs and articles are replaced by what your export contains; the home-page wording is edited in Admin → Pages → Home.
+
+## Tests
+`php artisan test --filter=ImportWordpress` runs the importer against a small synthetic export (`tests/fixtures/wp-export-sample.xml`, invented test text).
