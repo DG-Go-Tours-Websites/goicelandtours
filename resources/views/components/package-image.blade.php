@@ -3,7 +3,7 @@
     srcset; falls back to the keyword-matched stand-in photo from config/photos.php when the package has none.
 --}}
 @props(['package', 'sizes' => '100vw', 'eager' => false, 'alt' => null])
-@php $img = $package->images->first(); @endphp
+@php $img = $package->cover; @endphp
 @if ($img)
     <img src="{{ asset('storage/'.$img->src(800)) }}" srcset="{{ $img->srcset() }}" sizes="{{ $sizes }}"
          width="{{ $img->width ?: 1600 }}" height="{{ $img->height ?: 1000 }}" alt="{{ $alt ?? $img->alt }}"

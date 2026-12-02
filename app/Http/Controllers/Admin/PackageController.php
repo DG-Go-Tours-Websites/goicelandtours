@@ -84,10 +84,11 @@ class PackageController extends Controller
         $request->validate([
             'image' => ['required', ...MediaService::RULES],
             'alt' => ['required', 'string', 'max:200'], // alt text is mandatory
+            'kind' => ['nullable', 'in:photo,map'],
         ]);
         $stored = $media->storeImage($request->file('image'), 'packages');
         $package->images()->create([
-            'path' => $stored['path'], 'alt' => $request->input('alt'),
+            'path' => $stored['path'], 'alt' => $request->input('alt'), 'kind' => $request->input('kind', 'photo'),
             'width' => $stored['width'] > 1600 ? 1600 : $stored['width'],
             'height' => (int) round(($stored['width'] > 1600 ? 1600 : $stored['width']) * $stored['height'] / $stored['width']),
             'sort_order' => ($package->images()->max('sort_order') ?? -1) + 1,

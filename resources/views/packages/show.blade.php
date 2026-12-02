@@ -98,12 +98,13 @@
 
         {{-- HIGHLIGHTS / EXCLUSIONS / FAQS: blue accordions --}}
         <section class="space-y-2 rounded-2xl bg-white p-6 sm:p-8">
-            @foreach ([['Tour Highlights', $package->highlights ?: [], 'list'], ['Not Included', $package->exclusions ?: [], 'list'], ['Package FAQs', $package->faqs ?: [], 'faq']] as [$label, $items, $kind])
+            @foreach ([['Tour Highlights', $package->highlights ?: [], 'list'], ['Map', $package->maps->all(), 'map'], ['Not Included', $package->exclusions ?: [], 'list'], ['Package FAQs', $package->faqs ?: [], 'faq']] as [$label, $items, $kind])
                 @continue(empty($items))
                 <div x-data="{ open: false }" class="overflow-hidden rounded-xl bg-brand-primary text-white">
                     <h3><button type="button" @click="open = !open" :aria-expanded="open" class="flex w-full items-center justify-between px-5 py-4 text-left text-lg font-semibold !text-white"><span>{{ $label }}</span><span class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-brand-primary"><x-icon name="arrow-right" class="h-4 w-4 transition" x-bind:class="open ? 'rotate-90' : ''" /></span></button></h3>
                     <div x-show="open" x-cloak class="bg-white px-5 py-4 text-sm text-brand-ink">
-                        @if ($kind === 'list')<ul class="list-disc space-y-1 pl-5">@foreach ($items as $it)<li>{{ $it }}</li>@endforeach</ul>
+                        @if ($kind === 'map')@foreach ($items as $m)<img src="{{ asset('storage/'.$m->src(1600)) }}" srcset="{{ $m->srcset() }}" sizes="(min-width:1024px) 900px, 100vw" width="{{ $m->width }}" height="{{ $m->height }}" alt="{{ $m->alt }}" loading="lazy" class="mx-auto mb-3 h-auto w-full max-w-xl rounded">@endforeach
+                        @elseif ($kind === 'list')<ul class="list-disc space-y-1 pl-5">@foreach ($items as $it)<li>{{ $it }}</li>@endforeach</ul>
                         @else @foreach ($items as $f)<p class="mb-2"><strong>{{ $f['question'] }}</strong><br>{{ $f['answer'] }}</p>@endforeach @endif
                     </div>
                 </div>

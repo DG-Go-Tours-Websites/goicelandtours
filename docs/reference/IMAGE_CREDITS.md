@@ -43,3 +43,6 @@ Blog cards reuse the Skógafoss and Ring Road photos (no article-specific images
 
 ## Not used on purpose
 The reference site's own photos, profile pictures, partner logos and the Google logo were **not** copied (not free to reuse). Partner slots show `[CONFIRM: partner logo]` placeholders; testimonial avatars are initials.
+
+## Owner-supplied images (imported from the WordPress export)
+23 itinerary route maps (simple red-pin maps and illustrated maps, several named `Gemini_Generated_Image_*`, i.e. generated with an AI tool) and 7 library images (hero/route/northern-lights artwork) were downloaded from the media listed in the owner's export. They are the owner's own site assets; confirm you hold the rights to the generated artwork before launch. They are stored under `storage/app/public/packages` and `library`; the route maps appear in each package's Map panel. Source list: `storage/app/import/export-media.xml`.

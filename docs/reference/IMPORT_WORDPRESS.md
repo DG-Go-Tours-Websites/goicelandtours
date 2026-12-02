@@ -48,3 +48,14 @@ php artisan import:images "C:\path\to\uploads"
 What it does: every JPG/PNG/WebP is re-encoded to responsive WebP (480/800/1600 px). Files whose name contains a package slug (e.g. `iceland-grand-loop-2.jpg`) are added to that package's gallery (the first image becomes its cover on cards and pages; the alt text defaults to the package name, so refine it in Admin → Packages). Other photos go to the media library. It ignores WordPress thumbnails (`-300x200`), files narrower than `--min-width` (default 700), and names containing logo, icon, favicon, google, partner, avatar or profile. Re-running skips files already imported (`storage/app/import/images-imported.json`).
 3. Record where each image came from in `IMAGE_CREDITS.md`.
 Packages without a gallery photo keep the free-licence stand-in photos.
+
+## Media listed in an export: `import:export-media`
+A WordPress export lists every media-library file with its URL and the page it belongs to. This command downloads **only the files listed in the export you supply, from the site named in it**, and attaches package images by the package slug in each entry's link:
+```bash
+php artisan import:export-media storage/app/import/export-media.xml --dry-run
+php artisan import:export-media storage/app/import/export-media.xml --package-images=map
+```
+- `--package-images=photo` (default) makes them cover photos; `--package-images=map` marks them as **itinerary route maps**, shown in the package page's **Map** panel and never used as a cover. The images in the first export supplied were all route maps, so they were imported with `--package-images=map`.
+- Skipped: other hosts, logos/icons/avatars, and images narrower than `--min-width` (default 700, which drops small profile pictures).
+- Re-running skips what is already imported. Alt text defaults to "<package> route map"; refine it in Admin → Packages.
+- The first two export files supplied contained **no page, post or package text** (one was media only, the other empty). Re-export with **Tools → Export → All content** (or Pages, Posts and Packages) so the text commands in this guide have something to import.

@@ -19,6 +19,17 @@ class Package extends Model
 
     public function tourType() { return $this->belongsTo(TourType::class); }
     public function destination() { return $this->belongsTo(Destination::class); }
+    /** First gallery photo (never an itinerary map): used as the card and hero cover. */
+    public function getCoverAttribute(): ?PackageImage
+    {
+        return $this->images->firstWhere('kind', 'photo');
+    }
+
+    public function getMapsAttribute()
+    {
+        return $this->images->where('kind', 'map')->values();
+    }
+
     public function images() { return $this->hasMany(PackageImage::class)->orderBy('sort_order'); }
     public function scopePublished($q) { return $q->where('is_published', true)->orderBy('sort_order'); }
     public function getRouteKeyName(): string { return 'slug'; }

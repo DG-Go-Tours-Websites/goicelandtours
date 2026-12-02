@@ -30,6 +30,7 @@ Full steps and troubleshooting: `docs/reference/LOCAL_XAMPP.md`. Tests: `php art
 | `config/goiceland.php` | Terms version, reCAPTCHA keys, GHL env mapping |
 | `config/photos.php` | Photo keys, sizes, alt text, credits, keyword-to-photo rules |
 | `config/admin_crud.php` | Definitions for the simple admin lists |
+| `app/Console/Commands/ImportExportMedia.php` | `import:export-media`: downloads the media listed in your export (maps vs photos per package) |
 | `app/Console/Commands/ImportImages.php` | `import:images`: imports owner-supplied photos (WebP, attached to packages by file name) |
 | `app/Console/Commands/ImportWordpress.php`, `app/Support/Import/` | `import:wordpress`: loads the owner's WordPress export (text only); see `docs/reference/IMPORT_WORDPRESS.md` |
 | `database/seeders/` | `DatabaseSeeder`, `ContentSeeder`, JSON data in `data/` (packages, FAQs, articles) |

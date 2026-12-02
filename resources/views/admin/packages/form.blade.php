@@ -76,6 +76,7 @@
         @csrf
         <div><label class="a-label" for="image">New image</label><input class="a-input" type="file" id="image" name="image" accept="image/jpeg,image/png,image/webp" required></div>
         <div><label class="a-label" for="alt">Alt text *</label><input class="a-input" id="alt" name="alt" required maxlength="200"></div>
+        <div><label class="a-label" for="kind">Type</label><select class="a-input" id="kind" name="kind"><option value="photo">Photo (can be the cover)</option><option value="map">Itinerary route map</option></select></div>
         <div class="flex items-end"><button class="a-btn">Upload image</button></div>
     </form>
 </section>
