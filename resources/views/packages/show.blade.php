@@ -29,7 +29,8 @@
                 <p class="text-sm text-brand-ink/70">From</p>
                 <p class="text-3xl font-semibold text-brand-secondary">${{ number_format($package->price_from) }}</p>
             @else<p class="text-sm">[CONFIRM: price]</p>@endif
-            <x-button :href="route('pages.show', 'contact-us').'?package='.$package->slug" class="mt-4 w-full">Get a Quote</x-button>
+            <x-button :href="route('pages.show', 'contact-us')" x-data @click.prevent="$dispatch('open-enquiry', { form: 'package_quote', packageId: {{ $package->id }}, title: 'Get a Quote: {{ addslashes($package->title) }}' })" class="mt-4 w-full">Get a Quote</x-button>
+            <x-button :href="route('pages.show', 'contact-us')" x-data @click.prevent="$dispatch('open-enquiry', { form: 'ask_question', packageId: {{ $package->id }}, title: 'Ask Us a Question: {{ addslashes($package->title) }}' })" variant="light" class="mt-3 w-full border border-brand-tint-2">Ask Us a Question</x-button>
             <x-button :href="'tel:'.$site['phone_href']" variant="outline" class="mt-3 w-full">Call {{ $site['phone'] }}</x-button>
         </aside>
     </div>

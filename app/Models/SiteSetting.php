@@ -15,6 +15,12 @@ class SiteSetting extends Model
         return $all[$key] ?? $default;
     }
 
+    /** Legal company name used in the consent text. Falls back to the brand name, then a constant, so it is never empty. */
+    public static function companyName(): string
+    {
+        return static::get('company_name') ?: (static::get('brand_name') ?: 'Go Iceland Tours');
+    }
+
     public static function put(string $key, mixed $value): void
     {
         static::updateOrCreate(['key' => $key], ['value' => $value]);

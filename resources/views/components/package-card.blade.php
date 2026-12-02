@@ -21,7 +21,7 @@
             @endif
             <div class="mt-3 flex flex-wrap gap-2">
                 <x-button :href="route('packages.show', $package->slug)" variant="outline" class="!px-3 !py-2">More info</x-button>
-                <x-button :href="route('pages.show', 'contact-us')" class="!px-3 !py-2">Get a Quote</x-button>
+                <x-button :href="route('pages.show', 'contact-us')" x-data @click.prevent="$dispatch('open-enquiry', { form: 'package_quote', packageId: {{ $package->id }}, title: 'Get a Quote: {{ addslashes($package->title) }}' })" class="!px-3 !py-2">Get a Quote</x-button>
             </div>
         </div>
     </div>

@@ -12,6 +12,7 @@ class HomeController extends Controller
     public function __invoke()
     {
         return view('home', [
+            'quizSteps' => \App\Models\QuizStep::active()->with('options')->get(),
             'tourTypes' => TourType::active()->get(),
             'featured' => Package::published()->with('tourType')->where('is_featured', true)->take(6)->get(),
             'testimonials' => Testimonial::active()->get(),

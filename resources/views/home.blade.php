@@ -22,16 +22,7 @@
             <p class="mt-6 inline-block rounded bg-white/15 px-3 py-1 text-sm">Google Excellent • 192+ reviews</p>
         </div>
 
-        {{-- QUIZ CARD: the multi-step quiz replaces this block in Phase 3. --}}
-        <div class="rounded-xl border-4 border-brand-accent bg-white p-6 text-brand-ink shadow-xl" id="quiz">
-            <h2 class="text-center text-xl font-bold uppercase tracking-wide text-brand-navy">Start Your Adventure</h2>
-            <p class="mt-3 text-center text-sm">The enquiry quiz is added in the next build phase. Until then, speak to us directly:</p>
-            <div class="mt-5 flex flex-col gap-3">
-                <x-button :href="'tel:'.$site['phone_href']">Call {{ $site['phone'] }}</x-button>
-                <x-button :href="route('pages.show', 'contact-us')" variant="outline">Get a Quote</x-button>
-            </div>
-            <p class="mt-4 text-center text-xs text-brand-ink/70">Takes less than 30 seconds</p>
-        </div>
+        <x-quiz-card :steps="$quizSteps" />
     </div>
 </section>
 
@@ -41,7 +32,7 @@
         <h2 class="text-3xl md:text-4xl font-semibold text-brand-navy">Iceland Getaways, Vacation Packages &amp; Tours</h2>
         <p class="mt-4 text-brand-ink/90">Discover Iceland like a local with Go Iceland Tours! We specialize in personalized travel packages, from budget adventures to luxury escapes, tailored to your style and budget.</p>
         <p class="mt-3 text-brand-ink/90">Our Icelandic team brings insider knowledge of hidden gems and iconic sites for an unforgettable experience.</p>
-        <x-button :href="route('pages.show', 'contact-us')" class="mt-6">Get Quote Now</x-button>
+        <x-button :href="route('pages.show', 'contact-us')" x-data @click.prevent="$dispatch('open-enquiry', { form: 'header_modal' })" class="mt-6">Get Quote Now</x-button>
     </div>
 </section>
 
@@ -60,8 +51,8 @@
                     <p class="mt-3 flex-1 text-sm">{{ $type->summary }}</p>
                     <div class="mt-5 flex flex-wrap gap-2">
                         <x-button :href="route('tour-types.show', $type->slug)" variant="outline" class="!px-3 !py-2">More Info</x-button>
-                        <x-button :href="route('pages.show', 'contact-us').'?type='.$type->slug" class="!px-3 !py-2">Get a Quote</x-button>
-                        <x-button :href="route('pages.show', 'contact-us').'?ask=1'" variant="light" class="!px-3 !py-2 border border-brand-tint-2">Ask Us A Question</x-button>
+                        <x-button :href="route('pages.show', 'contact-us')" x-data @click.prevent="$dispatch('open-enquiry', { form: 'header_modal', title: 'Get a Quote: {{ $type->name }}' })" class="!px-3 !py-2">Get a Quote</x-button>
+                        <x-button :href="route('pages.show', 'contact-us')" x-data @click.prevent="$dispatch('open-enquiry', { form: 'ask_question', title: 'Ask Us a Question: {{ $type->name }}' })" variant="light" class="!px-3 !py-2 border border-brand-tint-2">Ask Us A Question</x-button>
                     </div>
                     </div>
                 </article>
@@ -136,7 +127,7 @@
         <h2 class="text-3xl font-semibold text-white">Embark on Your Next Adventure. Book Your Dream Tour Today!</h2>
         <p class="mt-3 text-white/90">Our service at Go Iceland Tours offers a truly personalized experience, tailored to your adventure.</p>
         <div class="mt-6 flex flex-wrap justify-center gap-3">
-            <x-button :href="route('pages.show', 'contact-us')">Get Free Quote</x-button>
+            <x-button :href="route('pages.show', 'contact-us')" x-data @click.prevent="$dispatch('open-enquiry', { form: 'header_modal' })">Get Free Quote</x-button>
             <x-button :href="'tel:'.$site['phone_href']" variant="light">Call {{ $site['phone'] }}</x-button>
         </div>
     </div>

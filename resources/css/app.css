@@ -43,3 +43,9 @@
 
 /* Alpine: hide elements until it has initialised, avoiding a flash of open menus/answers. */
 [x-cloak] { display: none !important; }
+
+/*
+ * Quiz final step: always visible without JavaScript (plain form fallback).
+ * With JS (<html class="js">) it stays hidden until the quiz reaches the last step (Alpine adds .is-visible).
+ */
+.js .quiz-fields:not(.is-visible) { display: none; }

@@ -43,7 +43,7 @@ class ContentSeeder extends Seeder
                 .'<p>We welcome adventurers, families, and history enthusiasts to discover iconic landmarks and hidden gems.</p>'
                 .'<h2>Why Choose Go Iceland Tours?</h2><ul><li><strong>Local Expertise:</strong> our guides share Iceland’s history, folklore, and hidden treasures.</li><li><strong>Customizable Itineraries:</strong> design your journey around your interests.</li><li><strong>Sustainable Tourism:</strong> we prioritize preserving nature and supporting local communities.</li><li><strong>7 Days Support:</strong> assistance for a smooth, worry-free trip.</li><li><strong>Safety First:</strong> strict safety standards on every tour.</li></ul>'],
             ['contact-us', 'Contact Us', 'Contact Us',
-                '<p>Tell us about your trip and our team will be in touch with a tailored quote.</p><p>The enquiry form is added in the next build phase.</p>'],
+                '<p>Tell us about your trip and our team will be in touch with a tailored quote.</p>'],
             ['testimonial', 'Testimonial', 'Testimonial', '<p>Hear from travellers who explored Iceland with us.</p>'],
             ['travel-agents', 'Meet The Team', 'Meet The Team',
                 '<p>Meet the passionate travel experts behind Go Iceland Tours.</p><p>[CONFIRM: team member names, roles and bios]</p>'],

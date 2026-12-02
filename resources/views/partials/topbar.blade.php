@@ -6,8 +6,8 @@
             <a href="tel:{{ $site['phone_href'] }}" class="font-medium hover:underline">{{ $site['phone'] }}</a>
         </div>
         <div class="flex items-center gap-4">
-            <a href="{{ route('pages.show', 'contact-us') }}" class="hover:underline">Get Instant Quote</a>
-            <a href="{{ route('pages.show', 'contact-us') }}"
+            <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="$dispatch('open-enquiry', { form: 'header_modal', title: 'Get an Instant Quote' })" class="hover:underline">Get Instant Quote</a>
+            <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="$dispatch('open-enquiry', { form: 'header_modal' })"
                class="rounded bg-brand-accent px-3 py-1 font-medium text-white hover:brightness-110">Start Your Adventure</a>
         </div>
     </div>

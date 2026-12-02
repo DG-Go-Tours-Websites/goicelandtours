@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\CaptureTracking;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -11,7 +12,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        //
+        // First-touch / last-touch ad tracking on every page view.
+        $middleware->web(append: [CaptureTracking::class]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

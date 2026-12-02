@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PackageController;
 use App\Http\Controllers\PageController;
@@ -8,6 +9,10 @@ use Illuminate\Support\Facades\Route;
 
 // URLs deliberately match the reference site so existing links and ads keep working.
 Route::get('/', HomeController::class)->name('home');
+
+// Every form posts here (one controller/service, identical behaviour). Rate limited per IP.
+Route::post('/enquiry', [EnquiryController::class, 'store'])->middleware('throttle:enquiries')->name('enquiry.store');
+Route::get('/thank-you', [EnquiryController::class, 'thanks'])->name('thank-you');
 
 Route::get('/packages', [PackageController::class, 'index'])->name('packages.index');
 Route::get('/package/{package:slug}', [PackageController::class, 'show'])->name('packages.show');

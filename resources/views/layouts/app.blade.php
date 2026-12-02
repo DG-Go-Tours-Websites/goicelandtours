@@ -20,6 +20,7 @@
     @if (! empty($seo['image']))<meta property="og:image" content="{{ asset('storage/'.$seo['image']) }}">@endif
     <meta name="twitter:card" content="summary_large_image">
 
+    <script>document.documentElement.classList.add("js")</script>
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/brand/favicon-32.png') }}">
     <link rel="apple-touch-icon" href="{{ asset('images/brand/apple-touch-icon.png') }}">
     @stack('head')
@@ -44,6 +45,7 @@
     </main>
 
     @include('partials.footer')
+    <x-enquiry-modal />
     @stack('scripts')
 </body>
 </html>
