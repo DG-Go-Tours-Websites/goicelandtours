@@ -1,0 +1,282 @@
+[
+  {
+    "slug": "taste-of-iceland",
+    "title": "Taste of Iceland",
+    "tour_type": "coach-tours",
+    "nights": 5,
+    "price_from": 2795,
+    "price_was": 3145,
+    "seo_title": "Taste of Iceland - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "northern-lights-quest-of-iceland",
+    "title": "Northern Lights Quest of Iceland",
+    "tour_type": "coach-tours",
+    "nights": 5,
+    "price_from": 3045,
+    "price_was": null,
+    "seo_title": "Northern Lights Quest of Iceland - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "icelandic-explorer",
+    "title": "Icelandic Explorer",
+    "tour_type": "coach-tours",
+    "nights": 9,
+    "price_from": 4195,
+    "price_was": null,
+    "seo_title": "Icelandic Explorer - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "new-years-escape",
+    "title": "New Year’s Escape",
+    "tour_type": "coach-tours",
+    "nights": 7,
+    "price_from": 2199,
+    "price_was": null,
+    "seo_title": "New Year’s Escape - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "winter-expedition-beneath-ice-lava",
+    "title": "Winter Expedition: Beneath Ice & Lava",
+    "tour_type": "coach-tours",
+    "nights": 6,
+    "price_from": 2049,
+    "price_was": 2395,
+    "seo_title": "Winter Expedition: Beneath Ice & Lava - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "winter-escape-to-the-arctic-sky",
+    "title": "Winter Escape to the Arctic Sky",
+    "tour_type": "coach-tours",
+    "nights": 5,
+    "price_from": 1659,
+    "price_was": 1845,
+    "seo_title": "Winter Escape to the Arctic Sky - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "winter-tour-through-lava-ice",
+    "title": "Winter Tour Through Lava & Ice",
+    "tour_type": "coach-tours",
+    "nights": null,
+    "price_from": null,
+    "price_was": null,
+    "seo_title": "Winter Tour Through Lava & Ice - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "beneath-the-northern-sky",
+    "title": "Beneath the Northern Sky",
+    "tour_type": "coach-tours",
+    "nights": null,
+    "price_from": null,
+    "price_was": null,
+    "seo_title": "Beneath the Northern Sky - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "chauffeured-full-circle-iceland-the-classic-route",
+    "title": "Full Circle Iceland: The Classic Route",
+    "tour_type": "private-escorted",
+    "nights": 9,
+    "price_from": 1000,
+    "price_was": 1499,
+    "seo_title": "Full Circle Iceland: The Classic Route - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "classic-south-iceland-adventure-copy",
+    "title": "Chauffeured Classic South Iceland Adventure",
+    "tour_type": "private-escorted",
+    "nights": 4,
+    "price_from": 699,
+    "price_was": 1199,
+    "seo_title": "Chauffeured Classic South Iceland Adventure - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "chauffeured-discover-the-golden-circle-south-coast",
+    "title": "Chauffeured Discover the Golden Circle & South Coast",
+    "tour_type": "private-escorted",
+    "nights": 3,
+    "price_from": 499,
+    "price_was": 799,
+    "seo_title": "Chauffeured Discover the Golden Circle & South Coast - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "chauffeured-south-iceland-glacier-adventure",
+    "title": "South Iceland & Glacier Adventure",
+    "tour_type": "private-escorted",
+    "nights": 5,
+    "price_from": 849,
+    "price_was": 1399,
+    "seo_title": "South Iceland & Glacier Adventure - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "chauffeured-exploring-south-west-iceland-at-leisure",
+    "title": "Chauffeured Exploring South & West Iceland at Leisure",
+    "tour_type": "private-escorted",
+    "nights": 9,
+    "price_from": 1399,
+    "price_was": 2400,
+    "seo_title": "Chauffeured Exploring South & West Iceland at Leisure - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "chauffeured-iceland-in-comfort-full-circle-journey",
+    "title": "Iceland in Comfort: Full Circle Journey",
+    "tour_type": "private-escorted",
+    "nights": 13,
+    "price_from": 1999,
+    "price_was": 3999,
+    "seo_title": "Iceland in Comfort: Full Circle Journey - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "chauffeured-northern-lights-glacier-lagoon-adventure",
+    "title": "Northern Lights & Glacier Lagoon Adventure",
+    "tour_type": "private-escorted",
+    "nights": null,
+    "price_from": null,
+    "price_was": null,
+    "seo_title": "Northern Lights & Glacier Lagoon Adventure - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "chauffeured-classic-journey-through-south-west-iceland",
+    "title": "Chauffeured Classic Journey Through South & West Iceland",
+    "tour_type": "private-escorted",
+    "nights": null,
+    "price_from": null,
+    "price_was": null,
+    "seo_title": "Chauffeured Classic Journey Through South & West Iceland - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "chauffeured-discover-south-iceland",
+    "title": "Chauffeured Discover South Iceland",
+    "tour_type": "private-escorted",
+    "nights": null,
+    "price_from": null,
+    "price_was": null,
+    "seo_title": "Chauffeured Discover South Iceland - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "chauffeured-around-iceland-the-classic-route",
+    "title": "Around Iceland: The Classic Route",
+    "tour_type": "private-escorted",
+    "nights": null,
+    "price_from": null,
+    "price_was": null,
+    "seo_title": "Around Iceland: The Classic Route - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "iceland-grand-loop",
+    "title": "Iceland Grand Loop",
+    "tour_type": "self-drive",
+    "nights": 9,
+    "price_from": 1000,
+    "price_was": 1499,
+    "seo_title": "Iceland Grand Loop - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "waterfalls-volcanoes-coastal-wonders",
+    "title": "Waterfalls, Volcanoes & Coastal Wonders",
+    "tour_type": "self-drive",
+    "nights": 4,
+    "price_from": 699,
+    "price_was": 1199,
+    "seo_title": "Waterfalls, Volcanoes & Coastal Wonders - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "golden-circle-southern-shores-explorer",
+    "title": "Golden Circle & Southern Shores Explorer",
+    "tour_type": "self-drive",
+    "nights": 3,
+    "price_from": 499,
+    "price_was": 799,
+    "seo_title": "Golden Circle & Southern Shores Explorer - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "glaciers-ice-lagoons-black-sand-beaches",
+    "title": "Glaciers, Ice Lagoons & Black Sand Beaches",
+    "tour_type": "self-drive",
+    "nights": 5,
+    "price_from": 849,
+    "price_was": 1399,
+    "seo_title": "Glaciers, Ice Lagoons & Black Sand Beaches - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "south-and-west-iceland-a-relaxed-9-night-escape",
+    "title": "South and West Iceland: A Relaxed 9-Night Escape",
+    "tour_type": "self-drive",
+    "nights": 9,
+    "price_from": 1399,
+    "price_was": 2400,
+    "seo_title": "South and West Iceland: A Relaxed 9-Night Escape - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "scenic-ring-road-full-circle-tour",
+    "title": "Scenic Ring Road: Full Circle Tour",
+    "tour_type": "self-drive",
+    "nights": 13,
+    "price_from": 1999,
+    "price_was": 3999,
+    "seo_title": "Scenic Ring Road: Full Circle Tour - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "glacier-lagoon-northern-lights",
+    "title": "Northern Lights & Glacier Lagoon Adventure",
+    "tour_type": "self-drive",
+    "nights": null,
+    "price_from": null,
+    "price_was": null,
+    "seo_title": "Northern Lights & Glacier Lagoon Adventure - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "icelands-winter-horizons-south-west-coast-adventure",
+    "title": "Iceland’s Winter Horizons: South & West Coast Adventure",
+    "tour_type": "self-drive",
+    "nights": null,
+    "price_from": null,
+    "price_was": null,
+    "seo_title": "Iceland's Winter Horizons: South & West Coast Adventure - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "south-iceland-winter-wonders-glaciers-waterfalls-northern-lights",
+    "title": "South Iceland Winter Wonders: Glaciers, Waterfalls & Northern Lights",
+    "tour_type": "self-drive",
+    "nights": null,
+    "price_from": null,
+    "price_was": null,
+    "seo_title": "South Iceland Winter Wonders: Glaciers, Waterfalls & Northern Lights - Go Iceland Tours",
+    "meta_description": ""
+  },
+  {
+    "slug": "discover-iceland-in-winter",
+    "title": "Discover Iceland in Winter",
+    "tour_type": "self-drive",
+    "nights": null,
+    "price_from": null,
+    "price_was": null,
+    "seo_title": "Discover Iceland in Winter - Go Iceland Tours",
+    "meta_description": ""
+  }
+]
