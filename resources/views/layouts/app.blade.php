@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    @php
+        $seoTitle = $seo['title'] ?? $site['brand'];
+        $seoDesc = $seo['description'] ?? '';
+    @endphp
+    <title>{{ $seoTitle }}</title>
+    @if ($seoDesc)<meta name="description" content="{{ $seoDesc }}">@endif
+    <link rel="canonical" href="{{ url()->current() }}">
+    @if (! empty($seo['noindex']))<meta name="robots" content="noindex, follow">@endif
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ $site['brand'] }}">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDesc }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    @if (! empty($seo['image']))<meta property="og:image" content="{{ asset('storage/'.$seo['image']) }}">@endif
+    <meta name="twitter:card" content="summary_large_image">
+
+    @stack('head')
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
+    @if ($site['gtm_id'])
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','{{ $site['gtm_id'] }}');</script>
+    @endif
+</head>
+<body class="min-h-screen flex flex-col bg-white">
+    @if ($site['gtm_id'])
+        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $site['gtm_id'] }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    @endif
+
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
+
+    @include('partials.topbar')
+    @include('partials.header')
+
+    <main id="main" class="flex-1">
+        @yield('content')
+    </main>
+
+    @include('partials.footer')
+    @stack('scripts')
+</body>
+</html>

@@ -40,3 +40,6 @@
         *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
     }
 }
+
+/* Alpine: hide elements until it has initialised, avoiding a flash of open menus/answers. */
+[x-cloak] { display: none !important; }

@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
         $this->settings();
         $this->tourTypesAndPackages();
         $this->quiz();
+        $this->call(ContentSeeder::class);
     }
 
     /** Admin account comes from .env, never hard-coded. */
