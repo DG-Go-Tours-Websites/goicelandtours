@@ -4,10 +4,12 @@ namespace App\Services;
 
 use App\Http\Middleware\CaptureTracking;
 use App\Http\Requests\EnquiryRequest;
+use App\Jobs\SyncEnquiryToGhl;
 use App\Mail\NewEnquiry;
 use App\Models\Enquiry;
 use App\Models\Package;
 use App\Models\SiteSetting;
+use App\Services\Ghl\GhlClient;
 use App\Support\Consent;
 use App\Support\Phone;
 use Illuminate\Support\Facades\Log;
@@ -57,12 +59,26 @@ class EnquiryService
 
             'tracking_first' => json_decode((string) $request->cookie(CaptureTracking::COOKIE), true) ?: null,
             'tracking_last' => $request->session()->get('tracking_last'),
-            'ghl_status' => 'off', // Phase 5 switches this to "pending" when GHL is configured
+            'ghl_status' => GhlClient::enabled() ? 'pending' : 'off',
         ]);
 
         $this->notifyStaff($enquiry);
+        $this->syncToGhl($enquiry);
 
         return $enquiry;
+    }
+
+    /** Queue the CRM sync. Off when the token/location are empty; never allowed to fail the enquiry. */
+    private function syncToGhl(Enquiry $enquiry): void
+    {
+        if (! GhlClient::enabled()) {
+            return;
+        }
+        try {
+            SyncEnquiryToGhl::dispatch($enquiry);
+        } catch (\Throwable $e) {
+            Log::error('Could not queue GHL sync: '.$e->getMessage(), ['enquiry_id' => $enquiry->id]);
+        }
     }
 
     /** Email staff. A mail failure must never lose or fail the enquiry (it is already saved). */

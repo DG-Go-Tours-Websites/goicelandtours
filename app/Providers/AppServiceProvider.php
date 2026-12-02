@@ -28,20 +28,18 @@ class AppServiceProvider extends ServiceProvider
         ]);
 
         // Every view gets $site: brand and contact settings editable in the admin.
-        View::composer('*', function ($view) {
-            static $site = null;
-            $site ??= [
-                'brand' => SiteSetting::get('brand_name', 'Go Iceland Tours'),
-                'company' => SiteSetting::get('company_name', ''),
-                'phone' => SiteSetting::get('phone', ''),
-                'phone_href' => SiteSetting::get('phone_href', ''),
-                'email' => SiteSetting::get('email', ''),
-                'address' => SiteSetting::get('address', ''),
-                'gtm_id' => SiteSetting::get('gtm_id', ''),
-                'footer_text' => SiteSetting::get('footer_text', ''),
-                'logo' => SiteSetting::get('logo_path'),
-            ];
-            $view->with('site', $site);
-        });
+        // Built once per request (scoped), never shared between requests.
+        $this->app->scoped('site.settings', fn () => [
+            'brand' => SiteSetting::get('brand_name', 'Go Iceland Tours'),
+            'company' => SiteSetting::get('company_name', ''),
+            'phone' => SiteSetting::get('phone', ''),
+            'phone_href' => SiteSetting::get('phone_href', ''),
+            'email' => SiteSetting::get('email', ''),
+            'address' => SiteSetting::get('address', ''),
+            'gtm_id' => SiteSetting::get('gtm_id', ''),
+            'footer_text' => SiteSetting::get('footer_text', ''),
+            'logo' => SiteSetting::get('logo_path'),
+        ]);
+        View::composer('*', fn ($view) => $view->with('site', $this->app->make('site.settings')));
     }
 }

@@ -59,7 +59,9 @@
             <p>Status: <strong>{{ $enquiry->ghl_status }}</strong></p>
             @if ($enquiry->ghl_contact_id)<p class="break-all">Contact ID: {{ $enquiry->ghl_contact_id }}</p>@endif
             @if ($enquiry->ghl_error)<p class="text-red-700">{{ $enquiry->ghl_error }}</p>@endif
-            <p class="mt-2 text-gray-600">Retry arrives with the GoHighLevel integration phase.</p>
+            @if ()<p class="text-gray-600">Last synced {{ ->format('d M Y H:i') }}</p>@endif
+            @if ($enquiry->ghl_synced_at)<p class="text-gray-600">Last synced {{ $enquiry->ghl_synced_at->format('d M Y H:i') }}</p>@endif
+            <form method="POST" action="{{ route('admin.enquiries.ghl-retry', $enquiry) }}" class="mt-3">@csrf<button class="a-btn-ghost w-full">Retry sync</button></form>
         </section>
         <form method="POST" action="{{ route('admin.enquiries.destroy', $enquiry) }}" onsubmit="return confirm('Delete this enquiry permanently?')">
             @csrf @method('DELETE')<button class="a-btn-danger w-full">Delete enquiry</button>

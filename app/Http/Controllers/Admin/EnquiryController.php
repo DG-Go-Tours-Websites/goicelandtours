@@ -49,6 +49,18 @@ class EnquiryController extends Controller
         return back()->with('status', 'Enquiry updated.');
     }
 
+    /** Re-queue the GoHighLevel sync for one enquiry. */
+    public function retryGhl(Enquiry $enquiry)
+    {
+        if (! \App\Services\Ghl\GhlClient::enabled()) {
+            return back()->withErrors(['ghl' => 'GoHighLevel is off: set GHL_API_TOKEN and GHL_LOCATION_ID in .env first.']);
+        }
+        $enquiry->update(['ghl_status' => 'pending', 'ghl_error' => null]);
+        \App\Jobs\SyncEnquiryToGhl::dispatch($enquiry);
+
+        return back()->with('status', 'GoHighLevel sync queued again. Refresh to see the result.');
+    }
+
     public function destroy(Enquiry $enquiry)
     {
         $enquiry->delete();
