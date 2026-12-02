@@ -50,7 +50,7 @@ class GhlFields
     public const CONSENT_VERSION = 'Consent Text Version';
 
     /** Default quiz step keys, so fields exist even before the quiz is read from the database. */
-    private const DEFAULT_QUIZ_KEYS = ['area', 'season', 'style', 'group_size', 'nights', 'flights_booked', 'budget', 'likelihood', 'time_of_year'];
+    private const DEFAULT_QUIZ_KEYS = ['season', 'style', 'group_size', 'nights', 'flights_booked', 'budget', 'likelihood', 'time_of_year'];
 
     public static function trackingName(string $key, string $touch): string
     {

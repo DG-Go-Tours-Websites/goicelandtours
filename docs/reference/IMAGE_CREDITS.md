@@ -27,3 +27,19 @@ The reference site also contains a "Go Irish Tours" logo. It belongs to a differ
 
 - No photos of people, accommodation or specific tours are included. Supply your own or add more free-licence images.
 - Per-package gallery images can be uploaded in the admin once it exists (alt text required).
+
+## Where each photo appears (home page, current design)
+
+| Key | Home page use |
+|---|---|
+| aurora | Hero background; Northern Lights tile; Northern Lights packages |
+| gullfoss | First intro image; Chauffeur Driven card and banner; Golden Circle packages; mosaic |
+| hero (Jökulsárlón) | Second intro image; glacier packages; mosaic |
+| skogafoss | Coach Tours card and banner; waterfall packages; blog cards; mosaic |
+| ringroad | Self Drive card and banner; counters background; default package image; blog cards |
+| reynisfjara | Black-sand and south-coast packages; mosaic |
+
+Blog cards reuse the Skógafoss and Ring Road photos (no article-specific images were available under a free licence).
+
+## Not used on purpose
+The reference site's own photos, profile pictures, partner logos and the Google logo were **not** copied (not free to reuse). Partner slots show `[CONFIRM: partner logo]` placeholders; testimonial avatars are initials.
