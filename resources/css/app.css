@@ -22,22 +22,29 @@
     --color-brand-gold: #ffb000;      /* star ratings */
     --color-brand-tint: #f1f8ff;      /* light section background */
     --color-brand-tint-2: #e0f0ff;
+    --color-brand-tint-3: #c8e4ff;    /* mega menu cards */
+    --color-brand-blush: #ffeff1;     /* mega menu card hover */
     --color-brand-text: #7a7a7a;      /* body text from the reference theme */
     --color-brand-ink: #1f2937;       /* darker body text where AA contrast needs it */
 
     /* Typography */
-    --font-sans: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;           /* headings, body, navigation, buttons */
+    --font-lead: 'Inter Tight', 'Inter', ui-sans-serif, sans-serif;       /* light introduction paragraphs, footer links */
+    --font-panel: 'Montserrat', 'Inter', sans-serif;                      /* comparison panels */
+    --font-guide: 'Poppins', 'Inter', sans-serif;                        /* "Explore Our Travel Guide" block */
+    --font-alt: 'Roboto', 'Inter', sans-serif;                            /* intro bullet lists, quotes */
+    --font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; /* quiz, package lists, itinerary days */
     --font-serif: 'Roboto Slab', ui-serif, Georgia, serif;
-    --font-display: 'Inter Tight', 'Roboto', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
 
     /* Layout */
-    --container-site: 1200px;
+    --container-site: 1390px;   /* every page section: use max-w-site */
 }
 
 @layer base {
     html { scroll-behavior: smooth; }
     body { @apply font-sans text-brand-ink antialiased; }
-    h1, h2, h3, h4 { @apply font-display font-bold text-brand-navy; }
+    h1, h2, h3, h4 { @apply font-display font-bold leading-tight text-brand-navy; }
     @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
@@ -52,6 +59,26 @@
  * With JS (<html class="js">) it stays hidden until the quiz reaches the last step (Alpine adds .is-visible).
  */
 .js .quiz-fields:not(.is-visible) { display: none; }
+
+/*
+ * Text roles measured on the reference site (mobile first, desktop from lg). Don't add size, weight or
+ * line-height utilities next to these: utilities would override them.
+ */
+@layer components {
+    .t-h2    { @apply font-sans font-bold text-[25px] leading-[35px] lg:text-[44px] lg:leading-[53px]; }
+    .t-h2-sm { @apply font-sans font-bold text-[25px] leading-[35px] lg:text-[37px] lg:leading-[44px]; }
+    .t-h2-md { @apply font-sans font-bold text-[25px] leading-[35px] lg:text-[40px] lg:leading-[48px]; }
+    .t-h2-lg { @apply font-sans font-bold text-[25px] leading-[35px] lg:text-[52px] lg:leading-[56px]; }
+    .t-h2-48 { @apply font-sans font-bold text-[25px] leading-[30px] lg:text-[48px] lg:leading-[54px]; }
+    .t-h2-42 { @apply font-sans font-bold text-[25px] leading-[35px] lg:text-[42px] lg:leading-[46px]; }
+    /* light introduction paragraphs */
+    .t-lead  { @apply font-lead font-light text-[14px] leading-[25px] tracking-[0.8px] text-[#333] lg:text-[18px] lg:leading-[22px]; }
+    /* centred line under a section heading */
+    .t-sub   { @apply font-lead font-light text-[16px] leading-[22px] lg:text-[20px] lg:leading-[26px]; }
+    .t-intro { @apply font-sans font-light text-[14px] leading-[21px] lg:text-[18px] lg:leading-[27px]; }
+    /* the wide red "Get Quote Now" button */
+    .btn-ref { @apply inline-block min-w-[275px] rounded-[3px] bg-brand-cta p-5 text-center font-sans text-[18px] font-bold leading-[18px] text-white hover:brightness-110; }
+}
 
 /* Admin UI building blocks (kept tiny and in one place). */
 @layer components {
@@ -69,6 +96,15 @@
 /* Home page helpers */
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Partner logos: one full set scrolls past, then repeats without a seam. */
+.partners-track { animation: marquee 32s linear infinite; }
+.partners:hover .partners-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+    .partners-track { animation: none; width: 100%; }
+    .partners-set { flex-wrap: wrap; justify-content: center; flex-shrink: 1; }
+    .partners-set[aria-hidden] { display: none; }
+}
 
 /* Hero ticker: slow right-to-left loop, switched off for visitors who prefer reduced motion. */
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }

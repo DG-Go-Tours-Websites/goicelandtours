@@ -28,9 +28,13 @@ class EnquiryService
 
         // Quiz-style answers; extra select fields from the modal/package forms are stored the same way.
         $answers = $request->cleanAnswers();
-        foreach (['time_of_year' => 'Time of year', 'group_size' => 'Group size', 'nights' => 'Nights'] as $field => $label) {
+        // The tour type is stored under the quiz's "style" key, so it lands in the same CRM field.
+        foreach ([
+            'tour_type' => ['style', 'Tour type'], 'days' => ['days', 'Days'], 'time_of_year' => ['time_of_year', 'Time of year'],
+            'group_size' => ['group_size', 'Group size'], 'nights' => ['nights', 'Nights'],
+        ] as $field => [$key, $label]) {
             if ($request->filled($field)) {
-                $answers[$field] = ['question' => $label, 'answer' => strip_tags($request->input($field))];
+                $answers[$key] = ['question' => $label, 'answer' => strip_tags($request->input($field))];
             }
         }
 

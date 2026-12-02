@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
         $this->settings();
         $this->tourTypesAndPackages();
         $this->quiz();
-        $this->call(ContentSeeder::class);
+        $this->call([ContentSeeder::class, ReferenceSeeder::class]);
     }
 
     /** Admin account comes from .env, never hard-coded. */
@@ -35,16 +35,16 @@ class DatabaseSeeder extends Seeder
         AdminUser::updateOrCreate(['email' => $email], ['name' => 'Administrator', 'password' => Hash::make($password)]);
     }
 
-    /** Defaults extracted from the reference site. Anything unconfirmed is marked [CONFIRM]. */
+    /** Defaults extracted from the reference site. */
     private function settings(): void
     {
         $defaults = [
             'brand_name' => 'Go Iceland Tours',
-            'company_name' => '[CONFIRM: legal company name]',
+            'company_name' => 'Go Iceland Tours',
             'phone' => '1800 686 5645',
             'phone_href' => '18006865645',
             'email' => 'info@goicelandtours.com',
-            'address' => '[CONFIRM: address]',
+            'address' => 'Kilroys House, Patrick Street, Mullingar, Co. Westmeath, N91 N6CW',
             'notification_emails' => 'info@goicelandtours.com',
             'gtm_id' => '',
             'footer_text' => '',

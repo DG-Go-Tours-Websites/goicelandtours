@@ -5,23 +5,24 @@
       plain   : photo with just the title (Contact, legal pages)
     Text is passed in so it can come from the database / import.
 --}}
-@props(['title', 'variant' => 'title', 'photo' => 'ringroad', 'banner' => 'Complete the survey below for exclusive access to our top package deals', 'tagline' => 'Custom Tours, Great Deals, No Hidden Costs', 'subtitle' => null, 'quizSteps' => null])
+@props(['title', 'variant' => 'title', 'photo' => 'ringroad', 'banner' => 'Complete the survey below for exclusive access to our top package deals', 'tagline' => 'Custom Tours, Great Deals, No Hidden Costs', 'subtitle' => null, 'quizSteps' => null, 'image' => null])
 <section class="relative isolate overflow-hidden bg-brand-navy text-center text-white">
-    <x-photo :key="$photo" alt="" :eager="true" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full" aria-hidden="true" />
+    @if ($image)<x-ref-image :path="$image" :eager="true" class="absolute inset-0 -z-20 h-full w-full" aria-hidden="true" />
+    @else<x-photo :key="$photo" alt="" :eager="true" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full" aria-hidden="true" />@endif
     <div class="absolute inset-0 -z-10 bg-brand-navy/{{ $variant === 'plain' ? '45' : '35' }}"></div>
-    <div class="mx-auto max-w-[1280px] px-4 {{ $variant === 'plain' ? 'py-20 lg:py-24' : 'pb-10 pt-12 lg:px-14 lg:pt-16' }}">
+    <div class="mx-auto max-w-site px-4 {{ $variant === 'plain' ? 'py-20 lg:py-24' : 'pb-10 pt-12 lg:px-14 lg:pt-16' }}">
         @if ($variant === 'find')
             <p class="font-display text-3xl font-bold uppercase leading-tight !text-white sm:text-5xl">Find the best value vacation<span class="block text-brand-cta">Trip to Iceland</span></p>
             <h1 class="mx-auto mt-6 max-w-3xl font-display text-xl font-semibold !text-white sm:text-3xl">{{ $title }}</h1>
             @if ($tagline)<p class="mt-2 font-display text-lg font-semibold">{{ $tagline }}</p>@endif
         @else
-            <h1 class="font-display text-4xl font-bold uppercase leading-tight !text-white sm:text-5xl">{{ $title }}</h1>
+            <h1 class="text-[32px] font-bold uppercase leading-[40px] !text-white lg:text-[65px] lg:leading-[78px]">{{ $title }}</h1>
             @if ($subtitle)<p class="mt-2 text-lg">{{ $subtitle }}</p>@endif
-            @if ($variant === 'title')<p class="mx-auto mt-5 inline-block max-w-xl bg-brand-cta px-6 py-3 text-base font-medium uppercase leading-snug sm:text-lg">{{ $banner }}</p>@endif
+            @if ($variant === 'title')<p class="mx-auto mt-5 inline-block max-w-xl bg-brand-cta px-6 py-3 text-[16px] font-medium uppercase leading-6 lg:text-[20px] lg:leading-[30px]">{{ $banner }}</p>@endif
         @endif
         @if ($variant !== 'plain' && $quizSteps)
             <div class="mt-6"><x-quiz-card :steps="$quizSteps" /></div>
-            @if ($variant === 'title')<p class="mt-8 font-display text-3xl font-bold uppercase !text-white sm:text-4xl">Search 100s of deals now</p>@endif
+            @if ($variant === 'title')<p class="mt-8 text-[26px] font-bold uppercase leading-9 text-white lg:text-[40px] lg:leading-[65px]">Search 100s of deals now</p>@endif
         @endif
     </div>
 </section>

@@ -2,6 +2,7 @@
 
 namespace App\Services\Ghl;
 
+use App\Models\SiteSetting;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Cache;
@@ -21,18 +22,29 @@ class GhlClient
 
     public static function enabled(): bool
     {
-        return filled(config('goiceland.ghl.token')) && filled(config('goiceland.ghl.location_id'));
+        return filled(self::token()) && filled(self::location());
+    }
+
+    /** Admin → Site settings → Integrations wins; the .env value is the fallback. */
+    public static function token(): string
+    {
+        return SiteSetting::secret('ghl_api_token') ?: (string) config('goiceland.ghl.token');
+    }
+
+    public static function location(): string
+    {
+        return (string) (SiteSetting::get('ghl_location_id') ?: config('goiceland.ghl.location_id'));
     }
 
     public function locationId(): string
     {
-        return (string) config('goiceland.ghl.location_id');
+        return self::location();
     }
 
     private function http(): PendingRequest
     {
         return Http::baseUrl(self::BASE)
-            ->withToken((string) config('goiceland.ghl.token'))
+            ->withToken(self::token())
             ->withHeaders(['Version' => self::VERSION, 'Accept' => 'application/json'])
             ->acceptJson()->asJson()->timeout(20);
     }
@@ -50,7 +62,7 @@ class GhlClient
 
     public function redact(string $text): string
     {
-        $token = (string) config('goiceland.ghl.token');
+        $token = self::token();
 
         return $token !== '' ? str_replace($token, '[token]', $text) : $text;
     }

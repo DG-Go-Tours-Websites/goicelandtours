@@ -9,7 +9,7 @@ return [
     'admin_seed_password' => env('ADMIN_SEED_PASSWORD'),
 
     // Bump this whenever the Terms or Privacy text changes. Stored with each enquiry as evidence.
-    'terms_version' => '2026-01-starter',
+    'terms_version' => '2025-11-10',
 
     'recaptcha' => [
         'site_key' => env('RECAPTCHA_SITE_KEY'),

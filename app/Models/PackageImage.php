@@ -22,14 +22,28 @@ class PackageImage extends Model
         return preg_replace('/-\d+\.webp$/', "-{$width}.webp", $this->path);
     }
 
+    /** Pictures that ship with the code live under public/images; uploads live on the public disk. */
+    public static function url(string $path): string
+    {
+        return asset(str_starts_with($path, 'images/') ? $path : 'storage/'.$path);
+    }
+
     /** srcset attribute value listing the sizes that exist on disk. */
     public function srcset(): string
     {
-        $disk = \Illuminate\Support\Facades\Storage::disk('public');
+        $exists = fn (string $path) => str_starts_with($path, 'images/')
+            ? is_file(public_path($path))
+            : \Illuminate\Support\Facades\Storage::disk('public')->exists($path);
 
         return collect(self::WIDTHS)
-            ->filter(fn ($w) => $disk->exists($this->src($w)))
-            ->map(fn ($w) => asset('storage/'.$this->src($w))." {$w}w")
+            ->filter(fn ($w) => $exists($this->src($w)))
+            ->map(fn ($w) => self::url($this->src($w))." {$w}w")
             ->implode(', ');
+    }
+
+    /** Largest stored file, for places that need a single URL. */
+    public function getFullUrlAttribute(): string
+    {
+        return self::url($this->path);
     }
 }

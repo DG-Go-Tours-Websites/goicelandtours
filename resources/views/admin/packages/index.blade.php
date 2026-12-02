@@ -17,7 +17,7 @@
                     <td><a class="font-medium text-brand-primary underline" href="{{ route('admin.packages.edit', $p) }}">{{ $p->title }}</a></td>
                     <td>{{ $p->tourType->name }}</td>
                     <td>{{ $p->nights ?? 'n/a' }}</td>
-                    <td>{{ $p->price_from ? '$'.number_format($p->price_from) : '[CONFIRM]' }}</td>
+                    <td>{{ $p->price_from ? '$'.number_format($p->price_from) : '—' }}</td>
                     <td><button class="a-btn-ghost !py-1" form="t-{{ $p->id }}-is_published">{{ $p->is_published ? 'Published' : 'Draft' }}</button></td>
                     <td><button class="a-btn-ghost !py-1" form="t-{{ $p->id }}-is_featured">{{ $p->is_featured ? 'Featured' : 'No' }}</button></td>
                     <td class="whitespace-nowrap">

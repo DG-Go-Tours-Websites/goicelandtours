@@ -2,7 +2,7 @@
 @php
     $isNew = ! $package->exists;
     $lines = fn ($arr) => collect($arr ?? [])->implode("\n");
-    $itin = collect($package->itinerary ?? [])->map(fn ($d) => ($d['title'] ?? '').' | '.($d['body'] ?? ''))->implode("\n");
+    $itin = collect($package->itinerary ?? [])->map(fn ($d) => ($d['title'] ?? '').' | '.str_replace(["\r", "\n\n", "\n"], ['', ' // ', ' '], $d['body'] ?? ''))->implode("\n");
     $faqs = collect($package->faqs ?? [])->map(fn ($f) => ($f['question'] ?? '').' | '.($f['answer'] ?? ''))->implode("\n");
 @endphp
 @section('title', $isNew ? 'New package' : 'Edit package')
@@ -38,7 +38,7 @@
             <p class="mt-1 text-xs text-gray-600">Basic HTML allowed: &lt;p&gt; &lt;strong&gt; &lt;em&gt; &lt;ul&gt;&lt;li&gt; &lt;h2&gt; &lt;h3&gt; &lt;a href&gt;. Anything else is removed when saved.</p></div>
         <div class="grid gap-4 md:grid-cols-2">
             <div><label class="a-label" for="highlights">Highlights (one per line)</label><textarea class="a-input" id="highlights" name="highlights" rows="6">{{ old('highlights', $lines($package->highlights)) }}</textarea></div>
-            <div><label class="a-label" for="itinerary">Day-by-day itinerary (one day per line: <em>Title | Description</em>)</label><textarea class="a-input" id="itinerary" name="itinerary" rows="6">{{ old('itinerary', $itin) }}</textarea></div>
+            <div><label class="a-label" for="itinerary">Day-by-day itinerary (one day per line: <em>Title | Description</em>, with // between paragraphs)</label><textarea class="a-input" id="itinerary" name="itinerary" rows="6">{{ old('itinerary', $itin) }}</textarea></div>
             <div><label class="a-label" for="inclusions">Inclusions (one per line)</label><textarea class="a-input" id="inclusions" name="inclusions" rows="5">{{ old('inclusions', $lines($package->inclusions)) }}</textarea></div>
             <div><label class="a-label" for="exclusions">Exclusions (one per line)</label><textarea class="a-input" id="exclusions" name="exclusions" rows="5">{{ old('exclusions', $lines($package->exclusions)) }}</textarea></div>
             <div class="md:col-span-2"><label class="a-label" for="faqs">Package FAQs (one per line: <em>Question | Answer</em>)</label><textarea class="a-input" id="faqs" name="faqs" rows="5">{{ old('faqs', $faqs) }}</textarea></div>
@@ -61,7 +61,7 @@
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         @foreach ($package->images as $img)
             <div class="rounded border p-3">
-                <img src="{{ asset('storage/'.$img->path) }}" alt="{{ $img->alt }}" class="mb-2 aspect-video w-full rounded object-cover" loading="lazy">
+                <img src="{{ $img->full_url }}" alt="{{ $img->alt }}" class="mb-2 aspect-video w-full rounded object-cover" loading="lazy">
                 <form method="POST" action="{{ route('admin.packages.images.update', [$package, $img]) }}" class="space-y-2">
                     @csrf @method('PUT')
                     <label class="a-label" for="alt-{{ $img->id }}">Alt text</label><input class="a-input" id="alt-{{ $img->id }}" name="alt" value="{{ $img->alt }}" required>

@@ -56,3 +56,6 @@ Add people, change a password (leave the box empty to keep the current one), rem
 - Check **Enquiries** daily; follow up anything marked *New* for over a day.
 - After editing prices or text, view the page on a phone.
 - Never put a statistic, review or award on the site unless it is true and provable.
+
+## Site settings tabs
+**General**: brand, contact details, social links, tracking, SEO and logo. **Integrations**: reCAPTCHA keys and GoHighLevel token and location ID. Secret boxes are write-only: leave empty to keep the stored value, or tick "Remove the saved value".

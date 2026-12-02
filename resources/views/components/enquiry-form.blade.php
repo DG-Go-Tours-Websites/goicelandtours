@@ -6,13 +6,13 @@
       extras    show time of year / group size / nights
       dynamic   modal mode: form_name and package_id come from the parent Alpine `ctx`
 --}}
-@props(['formName' => 'contact', 'package' => null, 'extras' => false, 'dynamic' => false])
+@props(['formName' => 'contact', 'package' => null, 'extras' => false, 'dynamic' => false, 'layout' => 'standard'])
 @php
     $uid = 'f'.\Illuminate\Support\Str::lower(\Illuminate\Support\Str::random(5));
     $siteKey = \App\Services\Recaptcha::siteKey();
     $consentCompany = \App\Models\SiteSetting::companyName();
 @endphp
-<form method="POST" action="{{ route('enquiry.store') }}" novalidate class="relative space-y-4"
+<form method="POST" action="{{ route('enquiry.store') }}" novalidate class="relative {{ $layout === 'quote' ? 'space-y-2' : 'space-y-4' }}"
       x-data="enquiryForm({ formName: '{{ $formName }}', eager: {{ $dynamic ? 'true' : 'false' }} })" @submit.prevent="submit($event)">
     @csrf
     @if ($dynamic)
@@ -26,7 +26,7 @@
     <div x-show="done" x-cloak class="rounded bg-green-50 p-4 text-green-900" role="status">
         <strong>Thank you!</strong> Your enquiry has been sent. Taking you to the confirmation page…
     </div>
-    <div x-show="!done" class="space-y-4">
-        @include('partials.enquiry-fields', compact('uid', 'extras', 'dynamic', 'siteKey', 'consentCompany'))
+    <div x-show="!done" class="{{ $layout === 'quote' ? 'space-y-2' : 'space-y-4' }}">
+        @include($layout === 'quote' ? 'partials.quote-fields' : 'partials.enquiry-fields', compact('uid', 'extras', 'dynamic', 'siteKey', 'consentCompany'))
     </div>
 </form>

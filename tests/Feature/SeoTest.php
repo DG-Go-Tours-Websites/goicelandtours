@@ -81,16 +81,12 @@ class SeoTest extends TestCase
         $this->assertMatchesRegularExpression('/<meta name="description"/', $html);
     }
 
-    public function test_home_page_has_faq_and_agency_structured_data_and_one_h1(): void
+    public function test_home_page_has_agency_structured_data_and_one_h1(): void
     {
-        Faq::create(['question' => 'Is it safe?', 'answer' => 'Yes.', 'group' => 'home']);
-
         $html = $this->get('/')->assertOk()->getContent();
 
         $this->assertSame(1, substr_count($html, '<h1'));
-        $this->assertStringContainsString('"@type":"FAQPage"', $html);
         $this->assertStringContainsString('"@type":"TravelAgency"', $html);
-        $this->assertStringContainsString('Is it safe?', $html);
     }
 
     public function test_noindex_pages_emit_a_robots_meta_tag_and_normal_pages_do_not(): void

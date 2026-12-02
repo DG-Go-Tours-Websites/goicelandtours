@@ -10,7 +10,8 @@ Your first `ghl:test` / `ghl:setup` will confirm the live API details. If GHL re
    - **Contacts** (`contacts.readonly`, `contacts.write`)
    - **Custom Fields** (`locations/customFields.readonly`, `locations/customFields.write`)
 3. Copy the token (shown once). Find the sub-account **Location ID** (Settings → Business Profile, or in the URL after `/location/`).
-4. In `.env` (never in code or git):
+4. Enter both in **Admin → Site settings → Integrations** (the token is stored encrypted and never shown again).
+   Or put them in `.env` (never in code or git); a value saved in the admin wins:
 ```
 GHL_API_TOKEN=pit-xxxxxxxx
 GHL_LOCATION_ID=xxxxxxxxxxxx

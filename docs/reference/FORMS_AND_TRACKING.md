@@ -4,13 +4,13 @@
 | Form | Where | `form_name` |
 |---|---|---|
 | Hero quiz (8 questions + contact step) | Home page hero | `hero_quiz` |
-| Header modal | "Start Your Adventure", "Get Instant Quote", "Get Quote Now"... (anywhere) | `header_modal` |
+| Header modal ("Start Your Iceland Tour Quote" pop-up) | "Start Your Adventure", "Get Instant Quote", "Get Quote Now"... (anywhere) | `header_modal` |
 | Package quote | "Get a Quote" on a package card/page | `package_quote` (sends the package id and name) |
 | Ask us a question | "Ask us a Question" buttons | `ask_question` |
 | Contact page | `/contact-us` | `contact` |
 
 All five post to **`POST /enquiry`** (`EnquiryController` → `EnquiryService`), so behaviour is identical.
-Fields: first name*, last name*, email*, country code* + phone* (stored as E.164, e.g. `+14155550123`), preferred travel date (approx.), "second quote from a partner?" (Yes/No/Maybe, *[CONFIRM wording]*), special request, and (modal/package/contact) time of year, group size, nights.
+Fields: first name*, last name*, email*, country code* + phone* (stored as E.164, e.g. `+14155550123`), preferred travel date (approx.), "second quote from a partner?" (Yes/No/Maybe, *(to check: wording)*), special request, and (modal/package/contact) time of year, group size, nights.
 The quiz steps and options come from the database and are editable in Admin → Quiz; answers are stored as JSON with the enquiry.
 
 ## Rules enforced on every form

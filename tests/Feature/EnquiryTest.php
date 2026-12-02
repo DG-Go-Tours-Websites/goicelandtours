@@ -42,6 +42,21 @@ class EnquiryTest extends TestCase
         return $this->postJson(route('enquiry.store'), $this->payload($override));
     }
 
+    public function test_the_quote_popup_with_one_phone_box_is_stored(): void
+    {
+        $this->googleSays(true);
+
+        $payload = $this->payload(['form_name' => 'header_modal', 'phone' => '+353 87 123 4567', 'tour_type' => 'Self drive', 'days' => '7', 'group_size' => '15+']);
+        unset($payload['country_code']);
+        $this->postJson(route('enquiry.store'), $payload)->assertOk();
+
+        $enquiry = Enquiry::sole();
+        $this->assertSame('+353871234567', $enquiry->phone_e164);
+        $this->assertSame('Self drive', $enquiry->quiz_answers['style']['answer']);
+        $this->assertSame('7', $enquiry->quiz_answers['days']['answer']);
+        $this->assertSame('15+', $enquiry->quiz_answers['group_size']['answer']);
+    }
+
     public function test_enquiry_fails_without_consent(): void
     {
         $this->googleSays(true);

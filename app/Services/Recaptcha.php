@@ -16,7 +16,7 @@ class Recaptcha
 
     private static function secret(): ?string
     {
-        return SiteSetting::get('recaptcha_secret_key') ?: config('goiceland.recaptcha.secret_key');
+        return SiteSetting::secret('recaptcha_secret_key') ?: config('goiceland.recaptcha.secret_key');
     }
 
     public static function verify(?string $token, ?string $ip = null): bool

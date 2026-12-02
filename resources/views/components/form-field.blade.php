@@ -2,10 +2,10 @@
     Labelled form control with inline errors from BOTH the server (no-JS / redirect back) and Alpine (`errors`).
     Default control is an <input>; pass a slot to use a select/textarea instead (give it id="{{ $id }}").
 --}}
-@props(['name', 'label', 'uid', 'type' => 'text', 'required' => false, 'autocomplete' => null, 'placeholder' => null])
+@props(['name', 'label', 'uid', 'type' => 'text', 'required' => false, 'autocomplete' => null, 'placeholder' => null, 'labelClass' => 'mb-1 block text-sm font-medium text-brand-navy'])
 @php $id = $uid.'-'.$name; @endphp
 <div {{ $attributes->only('class') }}>
-    <label for="{{ $id }}" class="mb-1 block text-sm font-medium text-brand-navy">{{ $label }}@if ($required) <span class="text-brand-secondary" aria-hidden="true">*</span>@endif</label>
+    <label for="{{ $id }}" class="{{ $labelClass }}">{{ $label }}@if ($required) <span class="text-brand-secondary" aria-hidden="true">*</span>@endif</label>
     @if ($slot->isEmpty())
         <input id="{{ $id }}" name="{{ $name }}" type="{{ $type }}" value="{{ old($name) }}" @required($required)
                @if ($autocomplete) autocomplete="{{ $autocomplete }}" @endif @if ($placeholder) placeholder="{{ $placeholder }}" @endif

@@ -20,7 +20,7 @@ return [
             'slug' => ['URL slug (matches the website URL; change with care)', 'text', 'required|alpha_dash|max:100'],
             'tagline' => ['Tagline', 'text', 'nullable|string|max:150'],
             'summary' => ['Summary', 'textarea', 'nullable|string|max:800'],
-            'review_count' => ['Review count shown on the card [CONFIRM it is real]', 'number', 'nullable|integer|min:0'],
+            'review_count' => ['Review count shown on the card', 'number', 'nullable|integer|min:0'],
             'seo_title' => ['SEO title', 'text', 'nullable|string|max:70'],
             'meta_description' => ['Meta description', 'text', 'nullable|string|max:170'],
             'sort_order' => ['Order (lowest first)', 'number', 'nullable|integer|min:0'],

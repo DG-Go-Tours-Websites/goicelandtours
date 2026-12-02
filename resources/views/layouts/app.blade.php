@@ -37,7 +37,9 @@
 
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
 
-    @include('partials.topbar')
+    @if (trim($__env->yieldContent('overlay')) !== '1')
+        @include('partials.topbar')
+    @endif
     @include('partials.header')
 
     <main id="main" class="flex-1">
@@ -48,5 +50,6 @@
     <x-consult-bar />
     <x-enquiry-modal />
     @stack('scripts')
+    @include('partials.chat-widget')
 </body>
 </html>

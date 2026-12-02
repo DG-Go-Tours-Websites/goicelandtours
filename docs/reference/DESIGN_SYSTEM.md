@@ -9,10 +9,11 @@ Everything visual is controlled from **`resources/css/app.css`** (the `@theme` b
 | `brand-secondary` | `#DC1F34` | Red: highlights (same as the CTA red) |
 | `brand-cta` | `#DC1F34` | Main call-to-action buttons and the price ribbon (white text 4.9:1, passes AA) |
 | `brand-accent` | `#E65C00` | Reference orange, decoration only (3.6:1 with white fails AA for text) |
-| `brand-navy` | `#072947` | Headings, top bar, footer, dark overlays |
+| `brand-navy` | `#072947` | Headings, footer, dark overlays |
 | `brand-ice` | `#85B9F2` | Quiz card top/bottom border |
 | `brand-grey` | `#F4F4F4` | Light grey section background |
 | `brand-tint`, `brand-tint-2` | `#F1F8FF`, `#E0F0FF` | Soft blue backgrounds |
+| `brand-tint-3`, `brand-blush` | `#C8E4FF`, `#FFEFF1` | Mega menu cards and their hover |
 | `brand-gold` | `#FFB000` | "Hours left" badge, stars |
 | `brand-sky` | `#046CAC` | Spare blue |
 | `brand-ink` | `#1F2937` | Body text (the reference's `#7A7A7A` is too light for AA) |
@@ -20,12 +21,11 @@ Everything visual is controlled from **`resources/css/app.css`** (the `@theme` b
 Use them as Tailwind classes: `bg-brand-primary`, `text-brand-navy`, `border-brand-ice`, with opacity (`bg-brand-navy/70`).
 
 ## Typography
-- **Inter Tight** (`font-display`): headings (weight 700), intro paragraphs (300), hero text. **Roboto** (`font-sans`): body, buttons, cards. **Roboto Slab** (`font-serif`): only the "Google" wordmark text.
-- Self-hosted through Fontsource, Latin subsets only (see `resources/js/app.js` imports). To change fonts: `npm install @fontsource/<font>`, import the weights in `app.js`, set `--font-*` in `app.css`.
-- Headings `h1`–`h4` default to `font-display font-bold text-brand-navy` (base layer in `app.css`).
+Measured from the reference site (1440px and 390px). **Inter** (`font-sans` / `font-display`): headings, body, navigation, buttons. **Inter Tight** (`font-lead`): light introduction paragraphs, trust rows, footer links. **Montserrat** (`font-panel`): comparison panels. **Roboto** (`font-alt`): intro bullet lists and quotes. System stack (`font-system`): quiz, package inclusions, itinerary days. Self-hosted through Fontsource, Latin subsets only (`resources/js/app.js`).
+Shared roles live in `app.css`: `t-h2`, `t-h2-sm`, `t-h2-md`, `t-h2-lg`, `t-h2-48`, `t-h2-42`, `t-lead`, `t-sub`, `t-intro`, `btn-ref`. Don't add size or weight utilities next to a role (utilities win).
 
 ## Layout
-Content width is `max-w-[1280px]` with `px-4` (mobile) / `lg:px-14` or `lg:px-[60px]`. Section padding is `py-14 lg:py-20`. Alternate white and `brand-grey` sections. Mobile first; breakpoints: `sm` 640, `md` 768, `lg` 1024.
+Content width is 1390px (`max-w-site`, token `--container-site`) with `px-4` (mobile) / `lg:px-14` or `lg:px-[60px]`. Section padding is `py-[50px] lg:py-[90px]`. Alternate white and `brand-grey` sections. Mobile first; breakpoints: `sm` 640, `md` 768, `lg` 1024.
 
 ## Components (`resources/views/components/`)
 | Component | Purpose |
@@ -43,8 +43,11 @@ Content width is `max-w-[1280px]` with `px-4` (mobile) / `lg:px-14` or `lg:px-[6
 
 Admin UI classes (`a-input`, `a-btn`, `a-card`, `a-table`...) are defined in `app.css` under `@layer components`.
 
+## Home package carousels
+Six cards per tour type, two in view, looping; Alpine `carousel` in `app.js` (5s autoplay while on screen, paused on hover/focus, stopped after a click or touch, off for reduced motion). The bars under each carousel are buttons.
+
 ## Header behaviour
-Home: transparent over the hero with white text, solid white after scrolling (`@section('overlay', '1')`). Other pages: sticky white bar. Dropdowns list each tour type's packages.
+Home: transparent over the hero with white text, solid white after scrolling (`@section('overlay', '1')`). Other pages: sticky white bar. On desktop (`lg`+) each nav item opens a full-width mega menu on hover or keyboard focus: picture and intro on the left, the type's published packages (max 10) in two columns on the right; About shows four page cards. Wording, labels and link-text rules are in `config/megamenu.php`; pictures are `public/images/menu/{slug}.webp`. Mobile keeps the simple list.
 
 ## How to re-skin for a new brand
 1. Change the colour tokens and fonts above.
@@ -52,3 +55,6 @@ Home: transparent over the hero with white text, solid white after scrolling (`@
 3. Replace photos in `public/images/photos/` (`{key}-480|800|1600.webp`), update `config/photos.php` (dimensions, alt, credit, keyword rules), and `IMAGE_CREDITS.md`.
 4. Edit copy in Admin and the seeders (`database/seeders/`), the consent company name, and the tour types/destinations.
 5. Review `config/goiceland.php`, the quiz steps, and CONTENT_TO_CONFIRM.md.
+
+## Home page (matches the reference section for section)
+Hero and quiz, trust row, intro, category cards, second intro, package carousels, review carousel, counters, staggered photo grid, payment-benefit carousel, partner logo strip (CSS marquee), articles; then the footer's promise strip and columns. The earlier "How It Works" and FAQ blocks and the FAQ structured data were removed because the reference home does not have them (FAQs remain on `/faqs`). Section pictures and icons are in `public/images/ref/home/`.

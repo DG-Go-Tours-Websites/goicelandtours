@@ -4,12 +4,13 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
+use App\Services\Ghl\GhlClient;
 use App\Services\MediaService;
 use Illuminate\Http\Request;
 
 class SettingsController extends Controller
 {
-    /** key => [label, hint, rules]. GHL is deliberately NOT here: it lives in .env only. */
+    /** General tab: key => [label, hint, rules]. Keys and tokens are on the Integrations tab. */
     public const FIELDS = [
         'brand_name' => ['Brand name', '', 'required|string|max:100'],
         'company_name' => ['Legal company name', 'Used in the consent text on every form and in the footer.', 'required|string|max:150'],
@@ -22,8 +23,6 @@ class SettingsController extends Controller
         'social_instagram' => ['Instagram URL', '', 'nullable|url|max:300'],
         'footer_text' => ['Extra footer text', '', 'nullable|string|max:500'],
         'gtm_id' => ['Google Tag Manager ID', 'Looks like GTM-XXXXXXX. Leave empty to switch GTM off.', ['nullable', 'regex:/^GTM-[A-Z0-9]{4,10}$/']],
-        'recaptcha_site_key' => ['reCAPTCHA site key', 'Overrides the .env value when set.', 'nullable|string|max:100'],
-        'recaptcha_secret_key' => ['reCAPTCHA secret key', 'Overrides the .env value when set. Stored in the database.', 'nullable|string|max:100'],
         'default_seo_title' => ['Default SEO title', '', 'nullable|string|max:70'],
         'default_meta_description' => ['Default meta description', '', 'nullable|string|max:170'],
     ];
@@ -33,7 +32,6 @@ class SettingsController extends Controller
         return view('admin.settings', [
             'fields' => self::FIELDS,
             'values' => collect(array_keys(self::FIELDS))->mapWithKeys(fn ($k) => [$k => SiteSetting::get($k)])->all(),
-            'ghl' => ['token' => (bool) config('goiceland.ghl.token'), 'location' => (bool) config('goiceland.ghl.location_id')],
             'logo' => SiteSetting::get('logo_path'),
         ]);
     }
@@ -56,5 +54,50 @@ class SettingsController extends Controller
         }
 
         return back()->with('status', 'Settings saved.');
+    }
+
+    /** reCAPTCHA and GoHighLevel. Secrets are write-only: stored encrypted and never sent back to the browser. */
+    public function integrations()
+    {
+        return view('admin.integrations', [
+            'values' => ['recaptcha_site_key' => SiteSetting::get('recaptcha_site_key'), 'ghl_location_id' => SiteSetting::get('ghl_location_id'), 'chat_widget_id' => SiteSetting::get('chat_widget_id')],
+            'secrets' => [
+                'recaptcha_secret_key' => $this->source(SiteSetting::secret('recaptcha_secret_key'), config('goiceland.recaptcha.secret_key')),
+                'ghl_api_token' => $this->source(SiteSetting::secret('ghl_api_token'), config('goiceland.ghl.token')),
+            ],
+            'ghlOn' => GhlClient::enabled(),
+        ]);
+    }
+
+    public function updateIntegrations(Request $request, GhlClient $ghl)
+    {
+        $data = $request->validate([
+            'recaptcha_site_key' => ['nullable', 'string', 'max:100'],
+            'recaptcha_secret_key' => ['nullable', 'string', 'max:100'],
+            'ghl_api_token' => ['nullable', 'string', 'max:500'],
+            'ghl_location_id' => ['nullable', 'alpha_num', 'max:100'],
+            'chat_widget_id' => ['nullable', 'alpha_num', 'max:60'],
+            'remove' => ['nullable', 'array'],
+            'remove.*' => ['in:recaptcha_secret_key,ghl_api_token'],
+        ]);
+
+        SiteSetting::put('recaptcha_site_key', trim((string) ($data['recaptcha_site_key'] ?? '')) ?: null);
+        SiteSetting::put('ghl_location_id', trim((string) ($data['ghl_location_id'] ?? '')) ?: null);
+        SiteSetting::put('chat_widget_id', (string) ($data['chat_widget_id'] ?? '')); // empty switches the chat off
+        foreach (['recaptcha_secret_key', 'ghl_api_token'] as $key) {
+            if (in_array($key, $data['remove'] ?? [], true)) {
+                SiteSetting::putSecret($key, null);
+            } elseif (filled($data[$key] ?? null)) {
+                SiteSetting::putSecret($key, trim($data[$key]));
+            }
+        }
+        $ghl->forgetFieldCache(); // another account has other custom field ids
+
+        return back()->with('status', 'Integration settings saved.');
+    }
+
+    private function source(?string $saved, ?string $env): string
+    {
+        return filled($saved) ? 'saved here' : (filled($env) ? 'set in .env' : 'not set');
     }
 }

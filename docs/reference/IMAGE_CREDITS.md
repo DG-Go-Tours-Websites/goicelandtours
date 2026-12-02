@@ -17,7 +17,7 @@ All photos are from Wikimedia Commons. The licence for each file was read from t
 
 | File | Source | Notes |
 |---|---|---|
-| `public/images/brand/logo.webp` | Existing Go Iceland Tours logo, copied from the reference site (owner's own brand) | Only a 160x66 version exists on the reference site. **[CONFIRM: supply a high-resolution original]** |
+| `public/images/brand/logo.webp` | Existing Go Iceland Tours logo, copied from the reference site (owner's own brand) | Only a 160x66 version exists on the reference site. **(to check: supply a high-resolution original)** |
 | `public/images/brand/logo-white.webp` | Same brand, white-text variant, resized to 480px | Used on the dark footer |
 | `favicon-32.png`, `apple-touch-icon.png` | Round mark from the same logo | |
 
@@ -42,7 +42,13 @@ The reference site also contains a "Go Irish Tours" logo. It belongs to a differ
 Blog cards reuse the Skógafoss and Ring Road photos (no article-specific images were available under a free licence).
 
 ## Not used on purpose
-The reference site's own photos, profile pictures, partner logos and the Google logo were **not** copied (not free to reuse). Partner slots show `[CONFIRM: partner logo]` placeholders; testimonial avatars are initials.
+The reference site's own photos, profile pictures, partner logos and the Google logo were **not** copied (not free to reuse). Partner slots show (to check: partner logo) placeholders; testimonial avatars are initials.
 
 ## Owner-supplied images (imported from the WordPress export)
 23 itinerary route maps (simple red-pin maps and illustrated maps, several named `Gemini_Generated_Image_*`, i.e. generated with an AI tool) and 7 library images (hero/route/northern-lights artwork) were downloaded from the media listed in the owner's export. They are the owner's own site assets; the owner confirmed (2 Dec 2026) that the Gemini-generated artwork may be used. The illustrated maps are listed first in each package's Map panel, ahead of the simple pin maps. They are stored under `storage/app/public/packages` and `library`; the route maps appear in each package's Map panel. Source list: `storage/app/import/export-media.xml`.
+
+## Mega menu pictures (copied from the reference site)
+`public/images/menu/{self-drive,private-escorted,coach-tours,about-us,testimonial,travel-agents,terms-and-conditions}.webp` were downloaded from `goicelandtours.com/wp-content/uploads/` on 2 Dec 2026 (cropped to 600x338) so the menu matches the live site. Their original source and licence are not verified.
+
+## Pictures copied from the reference site
+On 2 Dec 2026 the owner asked for the whole reference site to be copied. `public/images/ref/` holds its package, itinerary, page, team, reviewer, article and partner-logo pictures (resized WebP, listed in `database/seeders/data/reference.json`). This replaces the "Not used on purpose" note above. Source and licence of each picture are not verified; the owner is responsible for the rights.

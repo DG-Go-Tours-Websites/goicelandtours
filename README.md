@@ -18,6 +18,11 @@ Open http://127.0.0.1:8000. For live editing run `npm run dev` in a second termi
 Before seeding, set `ADMIN_SEED_EMAIL` and `ADMIN_SEED_PASSWORD` in `.env` (the admin login is created from them).
 Admin: http://127.0.0.1:8000/admin
 
+## Content
+
+Text and pictures copied from goicelandtours.com are loaded by `php artisan migrate --seed`. On an existing database run
+`php artisan migrate && php artisan db:seed --class=ReferenceSeeder` (this overwrites pages, FAQs, testimonials and package text).
+
 ## Docs
 
 Start with [CLAUDE.md](CLAUDE.md) (map of the project), then `docs/reference/`:

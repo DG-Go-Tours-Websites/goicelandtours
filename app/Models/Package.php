@@ -12,7 +12,7 @@ class Package extends Model
     protected $with = ['images'];
     protected $casts = [
         'highlights' => 'array', 'itinerary' => 'array', 'inclusions' => 'array',
-        'exclusions' => 'array', 'faqs' => 'array',
+        'exclusions' => 'array', 'faqs' => 'array', 'extra_sections' => 'array',
         'is_published' => 'boolean', 'is_featured' => 'boolean', 'noindex' => 'boolean',
         'price_from' => 'float', 'price_was' => 'float',
     ];

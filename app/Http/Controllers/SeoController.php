@@ -23,7 +23,11 @@ class SeoController extends Controller
             $urls[] = ['loc' => route('packages.show', $package->slug), 'lastmod' => $package->updated_at, 'priority' => '0.7'];
         }
         foreach (Page::where('noindex', false)->where('slug', '!=', 'home')->get() as $page) {
-            $loc = str_starts_with($page->slug, 'blog/') ? route('blog.show', substr($page->slug, 5)) : route('pages.show', $page->slug);
+            $loc = match (true) {
+                str_starts_with($page->slug, 'blog/') => route('blog.show', substr($page->slug, 5)),
+                str_starts_with($page->slug, 'travel-guide/') => route('guides.show', substr($page->slug, 13)),
+                default => route('pages.show', $page->slug),
+            };
             $urls[] = ['loc' => $loc, 'lastmod' => $page->updated_at, 'priority' => '0.5'];
         }
 

@@ -12,9 +12,8 @@
     $consentCompany = \App\Models\SiteSetting::companyName();
     $keys = $steps->pluck('key')->values();
 @endphp
-<div class="mx-auto w-full max-w-[780px] border-y-[10px] border-brand-ice bg-white p-5 text-brand-ink shadow-xl sm:p-7" id="quiz">
+<div class="mx-auto w-full max-w-[780px] border-y-[10px] border-brand-ice bg-white p-5 text-brand-ink shadow-xl sm:p-7 lg:pb-[60px]" id="quiz">
     <h2 class="sr-only">Start Your Adventure</h2>
-    <p class="mb-3 text-center text-xs font-bold uppercase tracking-[0.2em] text-brand-primary" aria-hidden="true">Start Your Adventure</p>
 
     <form method="POST" action="{{ route('enquiry.store') }}" novalidate class="relative"
           x-data="enquiryForm({ formName: 'hero_quiz', steps: @js($keys) })" @submit.prevent="submit($event)">
@@ -38,7 +37,7 @@
         {{-- Question panels (hidden until Alpine runs, so no-JS visitors see the plain form) --}}
         @foreach ($steps as $i => $s)
             <fieldset x-cloak x-show="step === {{ $i }} && !done" class="min-w-0">
-                <legend class="mb-4 w-full text-center text-lg font-semibold text-brand-navy">{{ $s->question }}</legend>
+                <legend class="mb-4 w-full text-center font-system text-[18px] font-bold leading-[27px] text-[#333]">{{ $s->question }}</legend>
                 @if ($s->type === 'select')
                     <label for="{{ $uid }}-{{ $s->key }}" class="sr-only">{{ $s->question }}</label>
                     <select id="{{ $uid }}-{{ $s->key }}" x-model="answers['{{ $s->key }}']" class="w-full rounded border border-gray-400 bg-white px-3 py-3">
@@ -52,8 +51,11 @@
                         @foreach ($s->options as $o)
                             <button type="button" @click="pick('{{ $s->key }}', @js($o->value))"
                                     :class="answers['{{ $s->key }}'] === @js($o->value) ? 'border-brand-primary bg-brand-tint' : 'border-gray-300 bg-white'"
-                                    class="flex min-h-[7.5rem] flex-col items-center justify-center gap-2 border px-2 py-3 text-center text-[15px] text-brand-navy transition hover:border-brand-primary focus-visible:outline-2 focus-visible:outline-brand-primary">
-                                @if ($o->icon)
+                                    class="flex min-h-[7.5rem] flex-col items-center justify-center gap-2 border px-2 py-3 text-center font-system text-[18px] leading-5 text-[#333] transition hover:border-brand-primary focus-visible:outline-2 focus-visible:outline-brand-primary">
+                                @php $picture = 'images/ref/home/quiz-'.\Illuminate\Support\Str::slug($o->value).'.webp'; @endphp
+                                @if (is_file(public_path($picture)))
+                                    <img src="{{ asset($picture) }}" alt="" width="50" height="50" class="h-[50px] w-[50px]">
+                                @elseif ($o->icon)
                                     @if (view()->exists('components.icon') && in_array($o->icon, ['pin','route','users','flower','sun','leaf','snowflake','bus','car','steering','guide','help','shield','badge','coin','calendar','check','clock','group']))
                                         <x-icon :name="$o->icon" class="h-11 w-11 text-brand-navy" />
                                     @else
@@ -88,8 +90,4 @@
         </div>
     </form>
 
-    <p class="mt-4 flex items-center justify-center gap-1 text-xs text-brand-ink/80">
-        <x-icon name="lock" class="h-3.5 w-3.5" />
-        Takes less than 30 seconds
-    </p>
 </div>

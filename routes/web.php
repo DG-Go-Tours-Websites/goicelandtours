@@ -28,6 +28,9 @@ foreach ([
     'chauffeur-vs-self-drive-which-iceland-tour-style-suits-you-best',
     'what-to-expect-from-a-private-chauffeur-tour-in-iceland',
     'winter-wonders-why-iceland-is-the-ultimate-cold-weather-destination',
+    'winter-wonders-why-iceland-is-the-ultimate-cold-weather-destination-2',
+    'discovering-icelands-hidden-gems-beyond-the-tourist-trails',
+    'top-10-must-see-destinations-in-iceland-for-first-time-travelers',
 ] as $old) {
     Route::redirect('/'.$old, '/blog/'.$old, 301);
 }
@@ -39,9 +42,11 @@ Route::get('/{tourType:slug}', [TourTypeController::class, 'show'])
     ->whereIn('tourType', ['self-drive', 'private-escorted', 'coach-tours'])
     ->name('tour-types.show');
 
+Route::get('/travel-guide/{slug}', [PageController::class, 'guide'])->name('guides.show');
+
 // Editable content pages (stored in the `pages` table).
 Route::get('/{page}', [PageController::class, 'show'])
-    ->whereIn('page', ['about-us', 'contact-us', 'terms-and-conditions', 'privacy-policy', 'testimonial', 'travel-agents', 'faqs'])
+    ->whereIn('page', ['about-us', 'contact-us', 'terms-and-conditions', 'privacy-policy', 'testimonial', 'travel-agents', 'faqs', 'travel-guide', ...array_keys(\App\Support\Reference::LANDING)])
     ->name('pages.show');
 
 // Unknown URLs: handled inside the web middleware stack so the custom 404 page has a session (CSRF token, errors).

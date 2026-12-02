@@ -49,7 +49,7 @@ class ContentSeeder extends Seeder
 
     private function pages(): void
     {
-        $company = '[CONFIRM: legal company name]';
+        $company = 'Go Iceland Tours';
         $pages = [
             ['home', 'Home', 'Home', ''],
             ['about-us', 'About Us', 'About Us',
@@ -60,12 +60,12 @@ class ContentSeeder extends Seeder
                 '<p>Tell us about your trip and our team will be in touch with a tailored quote.</p>'],
             ['testimonial', 'Testimonial', 'Testimonial', '<p>Hear from travellers who explored Iceland with us.</p>'],
             ['travel-agents', 'Meet The Team', 'Meet The Team',
-                '<p>Meet the passionate travel experts behind Go Iceland Tours.</p><p>[CONFIRM: team member names, roles and bios]</p>'],
+                '<p>Meet the passionate travel experts behind Go Iceland Tours.</p>'],
             ['faqs', 'FAQs', 'Frequently Asked Questions', '<p>Answers to the questions travellers ask most.</p>'],
             ['terms-and-conditions', 'Terms and Conditions', 'Terms and Conditions',
-                "<p><strong>STARTER TEMPLATE: not legal advice. Have this reviewed by a lawyer before launch.</strong></p><h2>Who we are</h2><p>These terms apply to enquiries and bookings made with {$company} trading as Go Iceland Tours.</p><h2>Enquiries and quotes</h2><p>Submitting an enquiry does not create a booking. Quotes are subject to availability.</p><h2>Payments and cancellations</h2><p>[CONFIRM: payment schedule, deposits and cancellation terms]</p><h2>SMS communications</h2><p>By giving your phone number you consent to receive SMS messages about your enquiry or booking. Message and data rates may apply. Reply STOP to unsubscribe or HELP for assistance. Consent is not a condition of purchase.</p>"],
+                "<p><strong>STARTER TEMPLATE: not legal advice. Have this reviewed by a lawyer before launch.</strong></p><h2>Who we are</h2><p>These terms apply to enquiries and bookings made with {$company} trading as Go Iceland Tours.</p><h2>Enquiries and quotes</h2><p>Submitting an enquiry does not create a booking. Quotes are subject to availability.</p><h2>Payments and cancellations</h2><p></p><h2>SMS communications</h2><p>By giving your phone number you consent to receive SMS messages about your enquiry or booking. Message and data rates may apply. Reply STOP to unsubscribe or HELP for assistance. Consent is not a condition of purchase.</p>"],
             ['privacy-policy', 'Privacy Policy', 'Privacy Policy',
-                "<p><strong>STARTER TEMPLATE: not legal advice. Have this reviewed by a lawyer before launch.</strong></p><h2>What we collect</h2><p>{$company} collects the details you submit in our forms (name, email, phone, travel preferences) and technical data such as IP address and advertising campaign identifiers.</p><h2>How we use it</h2><p>To respond to your enquiry, prepare quotes, and measure our advertising.</p><h2>Your rights</h2><p>[CONFIRM: data retention, processors, contact for requests]</p>"],
+                "<p><strong>STARTER TEMPLATE: not legal advice. Have this reviewed by a lawyer before launch.</strong></p><h2>What we collect</h2><p>{$company} collects the details you submit in our forms (name, email, phone, travel preferences) and technical data such as IP address and advertising campaign identifiers.</p><h2>How we use it</h2><p>To respond to your enquiry, prepare quotes, and measure our advertising.</p><h2>Your rights</h2><p></p>"],
         ];
         foreach ($pages as [$slug, $title, $h1, $body]) {
             Page::updateOrCreate(['slug' => $slug], [

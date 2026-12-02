@@ -64,7 +64,7 @@ class ImportWordpress extends Command
         }
         $this->newLine();
         $this->table(['Imported', 'Count'], collect($this->report)->map(fn ($n, $k) => [$k, $n])->values()->all());
-        $this->line('Review the result in the admin and on the site. Anything not imported keeps its [CONFIRM] placeholder.');
+        $this->line('Review the result in the admin and on the site. Anything not imported keeps its current text.');
 
         return self::SUCCESS;
     }

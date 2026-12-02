@@ -142,10 +142,10 @@ class PackageController extends Controller
             'price_from' => ['nullable', 'numeric', 'min:0'],
             'price_was' => ['nullable', 'numeric', 'min:0'],
             'currency' => ['required', 'size:3'],
-            'summary' => ['nullable', 'string', 'max:600'],
+            'summary' => ['nullable', 'string', 'max:1000'],
             'description' => ['nullable', 'string', 'max:50000'],
             'highlights' => ['nullable', 'string', 'max:5000'],
-            'itinerary' => ['nullable', 'string', 'max:20000'],
+            'itinerary' => ['nullable', 'string', 'max:60000'],
             'inclusions' => ['nullable', 'string', 'max:5000'],
             'exclusions' => ['nullable', 'string', 'max:5000'],
             'faqs' => ['nullable', 'string', 'max:10000'],
@@ -160,10 +160,13 @@ class PackageController extends Controller
         $data['inclusions'] = Html::lines($data['inclusions'] ?? '');
         $data['exclusions'] = Html::lines($data['exclusions'] ?? '');
         // "Title | Description" per line
-        $data['itinerary'] = collect(Html::lines($data['itinerary'] ?? ''))->map(function ($line, $i) {
+        $old = collect($package?->itinerary ?? [])->keyBy('title'); // pictures and day labels are not in the textarea
+        $data['itinerary'] = collect(Html::lines($data['itinerary'] ?? ''))->map(function ($line, $i) use ($old) {
             [$title, $body] = array_pad(explode('|', $line, 2), 2, '');
 
-            return ['day' => $i + 1, 'title' => trim($title), 'body' => trim($body)];
+            $was = $old->get(trim($title), []);
+
+            return ['day' => $was['day'] ?? $i + 1, 'title' => trim($title), 'body' => preg_replace('#\s+//\s+#', "\n\n", trim($body)), 'images' => $was['images'] ?? []];
         })->all();
         // "Question | Answer" per line
         $data['faqs'] = collect(Html::lines($data['faqs'] ?? ''))->map(function ($line) {

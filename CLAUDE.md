@@ -24,10 +24,11 @@ Full steps and troubleshooting: `docs/reference/LOCAL_XAMPP.md`. Tests: `php art
 | `app/Jobs/SyncEnquiryToGhl.php` | Queued CRM upsert; never blocks the enquiry |
 | `app/Support/Consent.php` | The exact consent wording |
 | `app/Http/Middleware/CaptureTracking.php` | First/last-touch UTM + ad-id capture; `SecurityHeaders.php` |
-| `resources/views/` | `layouts/`, `partials/` (header, footer, topbar, enquiry fields), `components/`, `admin/` |
+| `resources/views/` | `layouts/`, `partials/` (header, footer, enquiry fields), `components/`, `admin/` |
 | `resources/js/enquiry.js` | Alpine handler shared by quiz and forms; `app.js` registers Alpine + fonts |
 | `resources/css/app.css` | Tailwind v4 theme: **design tokens live here** |
 | `config/goiceland.php` | Terms version, reCAPTCHA keys, GHL env mapping |
+| `config/megamenu.php` | Header mega menu wording, nav labels and link-text rules (pictures in `public/images/menu/`) |
 | `config/photos.php` | Photo keys, sizes, alt text, credits, keyword-to-photo rules |
 | `config/admin_crud.php` | Definitions for the simple admin lists |
 | `app/Console/Commands/ImportExportMedia.php` | `import:export-media`: downloads the media listed in your export (maps vs photos per package) |
@@ -50,22 +51,22 @@ Full steps and troubleshooting: `docs/reference/LOCAL_XAMPP.md`. Tests: `php art
   (`.js .quiz-fields` in app.css) and a `<noscript>` reCAPTCHA fallback is rendered.
 - **Tracking**: first touch = 30-day cookie `git_first_touch`; last touch = session. Both stored on the enquiry.
   GTM only renders when the GTM ID setting is set. dataLayer events: `enquiry_submit` (form) and `enquiry_thank_you` (Thank You page).
-- **GHL is OFF** whenever `GHL_API_TOKEN` or `GHL_LOCATION_ID` is empty (`GhlClient::enabled()`); the token lives only in `.env`.
+- **GHL is OFF** whenever `GHL_API_TOKEN` or `GHL_LOCATION_ID` is empty (`GhlClient::enabled()`); token and location come from Admin → Site settings → Integrations (token stored encrypted, write-only) with `.env` as the fallback.
   Fields are matched by exact name: change a name in GHL and in `GhlFields` together. First-touch fields are written only when the
   contact has none. Tests must never reach the CRM (phpunit.xml blanks the env and tests use `Http::fake`).
 - **Admin**: separate `admin_users` table and `admin` guard; seeded from `ADMIN_SEED_EMAIL`/`ADMIN_SEED_PASSWORD`. Cannot delete yourself or the last admin.
-- **Content honesty**: do not invent facts. Anything unverified is shown as `[CONFIRM: ...]` and listed in `docs/reference/CONTENT_TO_CONFIRM.md`.
-  Legal pages are starter templates only.
-- **Images**: free-licence only, stored locally, never hotlinked; every image is in `docs/reference/IMAGE_CREDITS.md`.
+- **Content**: text and pictures are copied from the reference site (owner's request, 2 Dec 2026): `database/seeders/data/reference.json` + `public/images/ref/`, loaded by `ReferenceSeeder` (re-running it overwrites pages, FAQs, testimonials and package text). Do not invent new facts or show placeholders on the site; note doubtful claims in `docs/reference/CONTENT_TO_CONFIRM.md`.
+ 
+- **Images**: free-licence only, stored locally, never hotlinked; every image is in `docs/reference/IMAGE_CREDITS.md`. Exception: pictures copied from the live site at the owner's request (`public/images/menu/`, `public/images/ref/`).
 
 ## Conventions
 - Blade components for repeated UI (`x-button`, `x-photo`, `x-package-card`, `x-faq-item`, `x-form-field`, `x-icon`, `x-quiz-card`, `x-enquiry-form`, `x-enquiry-modal`).
-- Colours, fonts and layout width come from the `@theme` block in `resources/css/app.css`; do not hard-code hex values in views.
+- Colours, fonts, text roles and layout width come from the `@theme` block in `resources/css/app.css`; do not hard-code hex values in views.
 - Open the enquiry modal from anywhere with `x-data @click.prevent="$dispatch('open-enquiry', { form, packageId, title })"` (keep the `href` as the no-JS fallback).
 - Keep JavaScript small. Add icons to `components/icon.blade.php`.
 - Write files without a UTF-8 BOM (Windows PowerShell 5.1 `Set-Content -Encoding utf8` adds one and breaks PHP).
 
-- **Inner-page copy**: layouts follow the reference; wording is `[CONFIRM]` placeholder until the owner's WordPress export is imported. Do not paste text scraped from the live site: use the export.
+- **Landing pages** (`App\Support\Reference::LANDING`) are `pages` rows with `sections.layout = landing`, rendered by the category template. Travel guides are `travel-guide/...` page rows.
 
 ## Gotchas
 - XAMPP MySQL must be started from the Control Panel (it does not auto-start).

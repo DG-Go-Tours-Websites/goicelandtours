@@ -12,98 +12,108 @@
 @endphp
 
 {{-- HERO --}}
-<section class="relative isolate overflow-hidden bg-brand-navy pb-24 pt-14 text-center text-white">
+<section class="relative isolate overflow-hidden bg-brand-navy pb-[110px] pt-14 text-center text-white lg:pt-[170px]">
     <x-package-image :package="$package" alt="" :eager="true" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full" aria-hidden="true" />
     <div class="absolute inset-0 -z-10 bg-brand-navy/45"></div>
-    <div class="mx-auto max-w-4xl px-4">
-        <nav aria-label="Breadcrumb" class="mb-3 text-xs text-white/80"><a href="{{ route('home') }}" class="underline">Home</a> / <a href="{{ route('tour-types.show', $package->tourType->slug) }}" class="underline">{{ $package->tourType->name }}</a></nav>
-        <h1 class="font-display text-4xl font-semibold !text-white sm:text-5xl">{{ $package->title }}</h1>
-        <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="{{ $quote }}" class="mt-5 inline-block rounded-full bg-brand-cta px-10 py-3 text-lg font-medium text-white hover:brightness-110">Get a Quote</a>
-        @if ($package->nights)<p class="mt-5 inline-flex items-center gap-2 text-xl font-semibold text-brand-gold"><x-icon name="pin" class="h-5 w-5" />{{ $package->nights }} Nights Trip</p>@endif
+    <div class="mx-auto max-w-site px-4 lg:px-[60px]">
+        <nav aria-label="Breadcrumb" class="sr-only"><a href="{{ route('home') }}" class="underline">Home</a> / <a href="{{ route('tour-types.show', $package->tourType->slug) }}" class="underline">{{ $package->tourType->name }}</a></nav>
+        <h1 class="text-[40px] font-semibold leading-[52px] !text-white lg:text-[55px] lg:leading-[72px]">{{ $package->title }}</h1>
+        <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="{{ $quote }}" class="mt-9 inline-block rounded-[32px] bg-brand-cta px-[60px] py-[15px] text-[20px] font-medium leading-[30px] text-white lg:text-[24px] hover:brightness-110">Get a Quote</a>
+        @if ($package->nights)<p class="mt-9 flex items-center justify-center gap-2 text-[25px] font-semibold leading-[38px] text-[#fbbc05]"><x-icon name="pin" class="h-5 w-5" />{{ $package->nights }} Nights Trip</p>@endif
         @if ($package->review_count)
-            <div class="mx-auto mt-4 w-fit rounded bg-white px-8 py-3 text-brand-navy shadow">
+            <div class="mx-auto mt-4 w-fit rounded-md bg-brand-tint px-8 py-3 text-brand-navy shadow">
                 <span class="flex justify-center text-brand-gold" role="img" aria-label="5 out of 5 stars">@for ($i = 0; $i < 5; $i++)<x-icon name="star" class="h-3 w-3" />@endfor</span>
-                <p class="text-sm font-medium">Excellent • {{ $package->review_count }} Reviews</p>
+                <img src="{{ asset('images/ref/home/google-word.webp') }}" alt="Google" width="96" height="33" class="mx-auto my-1 h-8 w-auto">
+                <p class="font-panel text-[19px] font-semibold leading-7">Excellent • {{ $package->review_count }}+ Reviews</p>
             </div>
         @endif
     </div>
 </section>
 
 <div class="bg-brand-navy pb-16">
-    <div class="relative z-10 mx-auto -mt-14 max-w-[1000px] space-y-4 px-3">
+    <div class="relative z-10 mx-auto -mt-14 max-w-site space-y-4 px-3">
 
         {{-- PACKAGE INCLUDES + SPECIAL OFFER --}}
         <section class="rounded-2xl bg-white p-6 sm:p-10">
-            <h2 class="text-center text-2xl uppercase text-brand-ink sm:text-3xl">Package Includes</h2>
+            <h2 class="text-center text-[30px] font-semibold uppercase leading-9 !text-black lg:text-[35px]">Package Includes</h2>
             @if ($includes)
-                <ul class="mt-6 grid gap-x-10 gap-y-3 text-sm sm:grid-cols-2">@foreach ($includes as $inc)<li class="flex items-start gap-3"><x-icon name="check" class="mt-0.5 h-5 w-5 shrink-0 rounded-full bg-brand-primary p-1 text-white" />{{ $inc }}</li>@endforeach</ul>
+                <ul class="mt-6 grid gap-x-10 gap-y-[15px] font-system text-[16px] font-semibold leading-[21px] text-[#011221] sm:grid-cols-2">@foreach ($includes as $inc)<li class="flex items-start gap-3"><x-icon name="check" class="mt-0.5 h-5 w-5 shrink-0 rounded-full bg-brand-primary p-1 text-white" />{{ $inc }}</li>@endforeach</ul>
             @else
-                <p class="mt-6 rounded bg-brand-tint p-4 text-sm">[CONFIRM: add the inclusions in Admin → Packages, or run the WordPress import.]</p>
+                <p class="mt-6 text-center text-sm">Ask us for the full list of what is included.</p>
             @endif
 
-            <div class="mt-8 grid items-center gap-6 rounded-xl border border-brand-primary/40 bg-brand-tint p-6 sm:grid-cols-2">
+            <div class="mt-8 grid items-center gap-6 rounded-xl border border-brand-primary/60 bg-brand-tint p-6 sm:grid-cols-2">
+                <p class="flex items-center justify-center gap-1 text-[28px] font-bold leading-[46px] text-brand-primary sm:col-span-2"><img src="{{ asset('images/ref/home/package-fire.webp') }}" alt="" class="h-7 w-auto">SPECIAL OFFER<img src="{{ asset('images/ref/home/package-bolt.webp') }}" alt="" class="h-7 w-auto"></p>
                 <div>
-                    <p class="text-center text-xl font-bold text-brand-primary sm:text-left">SPECIAL OFFER</p>
-                    <h3 class="mt-3 text-2xl text-brand-ink">Book with Confidence</h3>
-                    <ul class="mt-4 space-y-3 text-[17px] text-brand-navy">
-                        @foreach ([['map', 'Local Guides'], ['star', '[CONFIRM: rating] Star Rated on Google'], ['bus', 'Guaranteed Departures [CONFIRM]'], ['badge', 'Expertly Designed Itineraries']] as [$ic, $lb])
-                            <li class="flex items-center gap-3"><x-icon :name="$ic" class="h-6 w-6 text-brand-primary" />{{ $lb }}</li>
+                    <h3 class="mt-5 text-[30px] leading-[44px] !text-black lg:text-[34px] lg:leading-[54px]">Book with Confidence</h3>
+                    <ul class="mt-5 text-[22px] font-medium leading-[29px] text-brand-navy lg:leading-[54px]">
+                        @foreach ([['map', 'Local Guides'], ['star', '4.8 Star Rated on Google'], ['bus', 'Guaranteed Departures'], ['badge', 'Expertly Designed Itineraries']] as [$ic, $lb])
+                            <li class="flex items-center gap-3"><x-icon :name="$ic" class="h-6 w-6 text-brand-primary [stroke-width:2.4]" />{{ $lb }}</li>
                         @endforeach
                     </ul>
                 </div>
                 <div class="text-center">
                     @if ($package->price_from)
-                        <div class="relative mx-auto h-[190px] w-[170px] text-white" aria-label="From ${{ number_format($package->price_from) }}">
-                            <div class="absolute bottom-0 left-4 h-16 w-12 rotate-[18deg] bg-brand-cta [clip-path:polygon(0_0,100%_0,100%_100%,50%_75%,0_100%)]"></div>
-                            <div class="absolute bottom-0 right-4 h-16 w-12 -rotate-[18deg] bg-brand-cta [clip-path:polygon(0_0,100%_0,100%_100%,50%_75%,0_100%)]"></div>
-                            <div class="absolute inset-x-0 top-0 flex h-[160px] flex-col items-center justify-center bg-brand-cta leading-tight [clip-path:polygon(25%_0,75%_0,100%_50%,75%_100%,25%_100%,0_50%)]">
-                                @if ($package->price_was)<span class="text-sm line-through">${{ number_format($package->price_was) }}</span>@endif
-                                <span class="text-xl font-semibold">From</span><span class="text-3xl font-bold">${{ number_format($package->price_from) }}</span>
-                            </div>
+                        {{-- Price ribbon: the reference's artwork --}}
+                        <div class="mx-auto flex h-[246px] w-[200px] flex-col items-center bg-contain bg-center bg-no-repeat pt-[55px] text-white" style="background-image:url('{{ asset('images/ref/home/ribbon-package.webp') }}')" aria-label="From ${{ number_format($package->price_from) }}">
+                            @if ($package->price_was)<span class="text-[20px] font-medium leading-[27px] line-through">Slash ${{ (int) $package->price_was }}</span>@else<span class="h-[14px]" aria-hidden="true"></span>@endif
+                            <span class="text-[24px] font-bold leading-[37px]">From</span>
+                            <span class="text-[34px] font-bold leading-[37px]">${{ (int) $package->price_from }}</span>
                         </div>
                     @else
-                        <p class="text-sm">[CONFIRM: price]</p>
+                        <p class="text-sm">Contact us for pricing</p>
                     @endif
-                    <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="{{ $quote }}" class="mt-2 inline-block rounded-lg bg-brand-primary px-8 py-3 text-lg font-semibold text-white hover:brightness-110">Check Availability</a>
+                    <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="{{ $quote }}" class="mt-2 inline-block rounded-2xl bg-brand-primary px-6 py-3 text-[18px] font-medium leading-6 text-white lg:text-[24px] hover:brightness-110">Check Availability</a>
                 </div>
             </div>
         </section>
 
         {{-- DETAILED ITINERARY --}}
         <section class="rounded-2xl bg-white p-6 sm:p-10">
-            <h2 class="text-center text-2xl text-brand-ink sm:text-3xl">Detailed Itinerary</h2>
-            @if ($package->summary)<p class="mt-5 leading-relaxed text-brand-ink">{{ $package->summary }}</p>@endif
+            <h2 class="text-center text-[30px] leading-[45px] !text-black lg:text-[40px] lg:leading-[60px]">Detailed Itinerary</h2>
+            @if ($package->summary)<p class="mt-5 text-[18px] font-medium leading-[23px] text-[#05140b] lg:text-[20px] lg:leading-8">{{ $package->summary }}</p>@endif
             @if ($package->description)<div class="prose-content mt-4 space-y-3 leading-relaxed text-brand-ink [&_h2]:text-2xl [&_h3]:text-xl [&_ul]:list-disc [&_ul]:pl-6">{!! $package->description !!}</div>@endif
             <div class="relative mt-5 overflow-hidden rounded-3xl">
-                <x-package-image :package="$package" sizes="(min-width:1024px) 900px, 100vw" class="aspect-[2/1] w-full" />
+                @if ($package->banner_image)<x-ref-image :path="$package->banner_image" :alt="$package->title" sizes="(min-width:1024px) 1200px, 100vw" class="aspect-[2/1] w-full" />
+                @else<x-package-image :package="$package" sizes="(min-width:1024px) 1200px, 100vw" class="aspect-[2/1] w-full" />@endif
                 <div class="absolute inset-x-0 bottom-0 flex items-center gap-3 bg-gradient-to-t from-black/70 to-transparent p-6 text-white">
-                    <x-icon name="pin" class="h-9 w-9" /><div><p class="text-xl font-semibold">{{ $package->title }}</p>@if ($package->nights)<p class="font-semibold">({{ $package->nights }} Nights Tour)</p>@endif</div>
+                    <x-icon name="pin" class="h-9 w-9" /><div><p class="text-[20px] font-semibold leading-7 lg:text-[25px] lg:leading-[38px]">{{ $package->title }}</p>@if ($package->nights)<p class="text-[18px] font-bold leading-[27px] lg:text-[25px] lg:leading-[38px]">({{ $package->nights }} Nights Tour)</p>@endif</div>
                 </div>
             </div>
             @if ($package->price_from)
-                <p class="mt-5 flex items-center gap-3"><x-icon name="coin" class="h-9 w-9 text-brand-cta" /><span><span class="block text-xs text-gray-600">From</span><span class="font-display text-3xl font-bold text-brand-ink">${{ number_format($package->price_from) }}</span></span></p>
+                <p class="mt-5 flex items-center gap-3"><x-icon name="tag" class="h-9 w-9 -rotate-12 text-brand-cta [stroke-width:2.4]" /><span><span class="block text-[20px] font-bold leading-6 text-gray-600">From</span><span class="text-[35px] font-bold leading-[37px] text-brand-ink">${{ number_format($package->price_from) }}</span></span></p>
             @endif
             <hr class="my-6 border-gray-300">
-            <div class="space-y-3">
+            <div class="space-y-2.5">
                 @forelse ($days as $d)
                     <div x-data="{ open: false }" class="border border-brand-primary/30 bg-brand-tint-2">
-                        <h3><button type="button" @click="open = !open" :aria-expanded="open" class="flex w-full items-center justify-between px-4 py-3 text-left text-[15px] font-bold uppercase text-brand-primary"><span>Day {{ $d['day'] ?? $loop->iteration }}: {{ $d['title'] ?? '' }}</span><x-icon name="chevron-down" class="h-4 w-4 transition" x-bind:class="open ? 'rotate-180' : ''" /></button></h3>
-                        <div x-show="open" x-cloak class="bg-white px-4 py-3 text-sm">{{ $d['body'] ?? '' }}</div>
+                        <h3><button type="button" @click="open = !open" :aria-expanded="open" class="flex w-full items-center justify-between px-4 py-5 text-left font-system text-[18px] font-bold leading-[22px] text-brand-primary"><span>Day {{ $d['day'] ?? $loop->iteration }}: {{ $d['title'] ?? '' }}</span><x-icon name="chevron-down" class="h-5 w-5 -rotate-90 transition" x-bind:class="open ? '!rotate-0' : ''" /></button></h3>
+                        <div x-show="open" x-cloak class="space-y-3 bg-white px-4 py-3 text-sm leading-relaxed">
+                            @if (! empty($d['images']))<div class="grid gap-3 sm:grid-cols-2">@foreach ($d['images'] as $src)<img src="{{ asset($src) }}" alt="{{ $d['title'] ?? $package->title }}" width="800" height="450" loading="lazy" class="aspect-video w-full rounded object-cover">@endforeach</div>@endif
+                            @foreach (array_filter(explode("\n\n", $d['body'] ?? '')) as $para)<p>{{ $para }}</p>@endforeach
+                        </div>
                     </div>
                 @empty
-                    <p class="rounded bg-brand-tint p-4 text-sm">[CONFIRM: day-by-day itinerary: add it in Admin → Packages, or run the WordPress import.]</p>
+                    <p class="rounded bg-brand-tint p-4 text-sm">Ask us for the day-by-day itinerary.</p>
                 @endforelse
             </div>
         </section>
 
         {{-- HIGHLIGHTS / EXCLUSIONS / FAQS: blue accordions --}}
         <section class="space-y-2 rounded-2xl bg-white p-6 sm:p-8">
-            @foreach ([['Tour Highlights', $package->highlights ?: [], 'list'], ['Map', $package->maps->all(), 'map'], ['Not Included', $package->exclusions ?: [], 'list'], ['Package FAQs', $package->faqs ?: [], 'faq']] as [$label, $items, $kind])
+            @php
+                $sections = array_merge(
+                    [['Tour Highlights', $package->highlights ?: [], 'list']],
+                    array_map(fn ($x) => [$x['title'], $x['items'], 'list'], $package->extra_sections ?: []),
+                    [['Map', $package->maps->all(), 'map'], ['Not Included', $package->exclusions ?: [], 'list'], ['Package FAQs', $package->faqs ?: [], 'faq']],
+                );
+            @endphp
+            @foreach ($sections as [$label, $items, $kind])
                 @continue(empty($items))
                 <div x-data="{ open: false }" class="overflow-hidden rounded-xl bg-brand-primary text-white">
-                    <h3><button type="button" @click="open = !open" :aria-expanded="open" class="flex w-full items-center justify-between px-5 py-4 text-left text-lg font-semibold !text-white"><span>{{ $label }}</span><span class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-brand-primary"><x-icon name="arrow-right" class="h-4 w-4 transition" x-bind:class="open ? 'rotate-90' : ''" /></span></button></h3>
+                    <h3><button type="button" @click="open = !open" :aria-expanded="open" class="flex w-full items-center justify-between px-5 py-[18px] text-left text-[20px] font-bold leading-7 !text-white lg:text-[24px]"><span>{{ $label }}</span><span class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-brand-primary"><x-icon name="arrow-right" class="h-4 w-4 transition" x-bind:class="open ? 'rotate-90' : ''" /></span></button></h3>
                     <div x-show="open" x-cloak class="bg-white px-5 py-4 text-sm text-brand-ink">
-                        @if ($kind === 'map')@foreach ($items as $m)<img src="{{ asset('storage/'.$m->src(1600)) }}" srcset="{{ $m->srcset() }}" sizes="(min-width:1024px) 900px, 100vw" width="{{ $m->width }}" height="{{ $m->height }}" alt="{{ $m->alt }}" loading="lazy" class="mx-auto mb-3 h-auto w-full max-w-xl rounded">@endforeach
+                        @if ($kind === 'map')@foreach ($items as $m)<img src="{{ $m->full_url }}" srcset="{{ $m->srcset() }}" sizes="(min-width:1024px) 900px, 100vw" width="{{ $m->width }}" height="{{ $m->height }}" alt="{{ $m->alt }}" loading="lazy" class="mx-auto mb-3 h-auto w-full max-w-xl rounded">@endforeach
                         @elseif ($kind === 'list')<ul class="list-disc space-y-1 pl-5">@foreach ($items as $it)<li>{{ $it }}</li>@endforeach</ul>
                         @else @foreach ($items as $f)<p class="mb-2"><strong>{{ $f['question'] }}</strong><br>{{ $f['answer'] }}</p>@endforeach @endif
                     </div>
@@ -112,13 +122,16 @@
         </section>
 
         {{-- ENQUIRE NOW --}}
-        <section class="mx-auto max-w-[820px] rounded-2xl bg-white p-6 sm:p-10" id="enquire">
-            <h2 class="text-center text-3xl text-brand-ink">Enquire Now!</h2>
-            <p class="mb-6 mt-2 text-center">Check availability and start your booking…</p>
-            <x-enquiry-form form-name="package_quote" :package="$package" :extras="true" />
+        <section class="rounded-2xl bg-white p-6 sm:p-10" id="enquire">
+            <h2 class="text-center text-[25px] font-semibold leading-[38px] !text-black lg:text-[40px] lg:leading-[60px]">Enquire Now!</h2>
+            <p class="mb-6 mt-5 text-center font-panel text-[22px] leading-[33px] text-black">Check availability and start your booking…</p>
+            <div class="mx-auto max-w-[780px]"><x-enquiry-form form-name="package_quote" :package="$package" layout="quote" /></div>
         </section>
     </div>
 </div>
+
+@include('partials.reviews')
+@include('partials.insider-guide')
 
 @push('head')
 @include('partials.breadcrumbs', ['crumbs' => [['Home', route('home')], [$package->tourType->name, route('tour-types.show', $package->tourType->slug)], [$package->title, url()->current()]]])

@@ -3,7 +3,7 @@
 ## What is already built
 - Fully server-rendered HTML, one H1 per page, semantic landmarks, descriptive link text, skip link.
 - Unique `<title>` and meta description per page (editable in admin; pages without one get a description from their text), canonical URL, Open Graph and Twitter tags.
-- JSON-LD: `TravelAgency` + `FAQPage` (home), `BreadcrumbList` (all inner pages), `TouristTrip` (packages), `BlogPosting` (articles).
+- JSON-LD: `TravelAgency` (home; FAQ blocks were removed to match the reference), `BreadcrumbList` (all inner pages), `TouristTrip` (packages), `BlogPosting` (articles).
 - `/sitemap.xml` (auto: home, packages, tour types, blog, published and indexable packages and pages) and `/robots.txt` (blocks `/admin`, `/thank-you`, `/enquiry`; points to the sitemap).
 - Per-page/package `noindex` toggle in the admin. Filtered package lists and paginated pages are `noindex, follow`. The Thank You and 404 pages are `noindex`.
 - Images: WebP with `srcset`, explicit width/height, the hero preloaded, everything below the fold lazy, meaningful alt text. Fonts are self-hosted (Latin subset) with `font-display: swap`.
@@ -43,5 +43,5 @@ No horizontal scrolling at 360, 768 and 1280 px (checked on home, packages, a pa
 - [ ] Send a test enquiry end to end: saved, staff email received, GHL contact created, Thank You page, conversion counted.
 
 ## Google Ads landing-page notes
-Message match (H1 and quiz question), one clear call to action, click-to-call in the top bar, trust signals above the fold, minimal navigation clutter.
+Message match (H1 and quiz question), one clear call to action, click-to-call in the bottom consult bar and mobile menu, trust signals above the fold, minimal navigation clutter.
 Be aware: Google Ads policy requires claims (prices, "hours left", "people booked this month", review counts) to be true and verifiable.

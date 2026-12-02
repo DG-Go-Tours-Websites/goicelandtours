@@ -1,6 +1,6 @@
 # Importing your site's text from WordPress
 
-The inner pages are built to the reference site's layout, but their **wording is neutral placeholder text (`[CONFIRM: ...]`)** until you load your own. The owner supplies a WordPress export and `import:wordpress` loads exactly that text. Nothing is scraped from the live site, and only text is imported (never images or styling).
+The site ships with content copied from the reference (see `ReferenceSeeder`). To replace it from WordPress, the owner supplies a WordPress export and `import:wordpress` loads exactly that text. This import brings in text only (never images or styling).
 
 ## 1. Export from WordPress
 On the live WordPress site: **Tools → Export → All content → Download Export File**. (Elementor page text is included in the export.) Save the `.xml` into the project, for example `storage/app/import/export.xml` (this folder is not committed).
@@ -28,7 +28,7 @@ Back up the database first (`mysqldump`), because pages, FAQs and packages are o
 - The category pages have many bespoke sections (stat band, benefit row, three steps...). The importer keeps all their text in `tour_types.content.blocks`; after the first import the remaining strings are placed into the sections (tell Claude to map them, or edit the `content` keys listed in `resources/views/tour-types/show.blade.php`).
 - Home page sections, prices, review counts and testimonials are not in the export in a reliable form: set them in Admin.
 - Photos are not part of the text import: use `import:images` with files you supply (see the Photos section below and IMAGE_CREDITS.md).
-- Copy that no longer has `[CONFIRM: ...]` is considered approved by you; the claims inside it must still be true (see CONTENT_TO_CONFIRM.md).
+- The claims inside imported copy must be true (see CONTENT_TO_CONFIRM.md).
 
 ## Replacing text copied earlier
 The home page sections, 19 FAQ answers and 3 blog articles were copied before the import existed. After importing, the FAQs and articles are replaced by what your export contains; the home-page wording is edited in Admin → Pages → Home.

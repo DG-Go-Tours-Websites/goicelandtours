@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('image')->nullable();
             $table->string('seo_title')->nullable();
             $table->string('meta_description')->nullable();
-            $table->unsignedInteger('review_count')->nullable(); // reference shows e.g. "24 reviews"; [CONFIRM]
+            $table->unsignedInteger('review_count')->nullable(); // reference shows e.g. "24 reviews"
             $table->unsignedInteger('sort_order')->default(0);
             $table->boolean('is_active')->default(true);
             $table->timestamps();

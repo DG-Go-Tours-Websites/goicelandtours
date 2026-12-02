@@ -15,6 +15,14 @@ class EnquiryRequest extends FormRequest
         return true;
     }
 
+    /** The quote pop-up has a single phone box that includes the country code. */
+    protected function prepareForValidation(): void
+    {
+        if (! $this->has('country_code') && ($parts = Phone::split((string) $this->input('phone')))) {
+            $this->merge(['country_code' => $parts[0], 'phone' => $parts[1]]);
+        }
+    }
+
     public function rules(): array
     {
         return [
@@ -30,6 +38,8 @@ class EnquiryRequest extends FormRequest
             'time_of_year' => ['nullable', 'string', 'max:40'],
             'group_size' => ['nullable', 'string', 'max:20'],
             'nights' => ['nullable', 'string', 'max:20'],
+            'days' => ['nullable', 'string', 'max:20'],
+            'tour_type' => ['nullable', 'string', 'max:60'],
             'package_id' => ['nullable', 'integer', 'exists:packages,id'],
             'answers' => ['nullable', 'array'],
             'answers.*' => ['nullable', 'string', 'max:120'],
@@ -43,6 +53,7 @@ class EnquiryRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'country_code.required' => 'Please start your phone number with your country code, for example +1.',
             'consent.accepted' => 'Please tick the box to agree before sending your enquiry.',
             'g-recaptcha-response.required' => "Please tick \"I'm not a robot\".",
             'website.max' => 'Submission rejected.',
