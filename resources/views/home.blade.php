@@ -2,8 +2,9 @@
 
 @section('content')
 {{-- HERO: message match with the ad, trust badges, quiz card on the right (below text on mobile). --}}
-<section class="relative bg-gradient-to-br from-brand-navy via-brand-primary to-brand-sky text-white">
-    {{-- HERO IMAGE PLACEHOLDER: replace the gradient with a free-licence Iceland photo (preload it in @push('head')). --}}
+<section class="relative isolate overflow-hidden bg-brand-navy text-white">
+    <x-photo key="hero" alt="" :eager="true" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full" aria-hidden="true" />
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-brand-navy/90 via-brand-navy/75 to-brand-navy/50"></div>
     <div class="mx-auto max-w-site px-4 py-12 lg:py-16 grid gap-10 lg:grid-cols-2 lg:items-center">
         <div>
             <ul class="mb-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
@@ -50,7 +51,9 @@
         <x-section-heading title="Choose A Category" />
         <div class="grid gap-6 md:grid-cols-3">
             @foreach ($tourTypes as $type)
-                <article class="flex flex-col rounded-lg bg-white p-6 shadow-sm">
+                <article class="flex flex-col overflow-hidden rounded-lg bg-white shadow-sm">
+                    <x-photo :key="config('photos.tour_types.'.$type->slug)" sizes="(min-width:768px) 380px, 100vw" class="aspect-[3/2] w-full" />
+                    <div class="flex flex-1 flex-col p-6">
                     <h3 class="text-xl font-semibold text-brand-navy">{{ $type->name }}</h3>
                     <p class="text-sm font-medium text-brand-accent">{{ $type->tagline }}</p>
                     @if ($type->review_count)<p class="mt-1 text-xs text-brand-ink/70">{{ $type->review_count }} reviews</p>@endif
@@ -59,6 +62,7 @@
                         <x-button :href="route('tour-types.show', $type->slug)" variant="outline" class="!px-3 !py-2">More Info</x-button>
                         <x-button :href="route('pages.show', 'contact-us').'?type='.$type->slug" class="!px-3 !py-2">Get a Quote</x-button>
                         <x-button :href="route('pages.show', 'contact-us').'?ask=1'" variant="light" class="!px-3 !py-2 border border-brand-tint-2">Ask Us A Question</x-button>
+                    </div>
                     </div>
                 </article>
             @endforeach
@@ -139,6 +143,7 @@
 </section>
 
 @push('head')
+<link rel="preload" as="image" href="{{ asset('images/photos/hero-1600.webp') }}" imagesrcset="{{ asset('images/photos/hero-480.webp') }} 480w, {{ asset('images/photos/hero-800.webp') }} 800w, {{ asset('images/photos/hero-1600.webp') }} 1600w" imagesizes="100vw" fetchpriority="high">
 <script type="application/ld+json">
 {!! json_encode([
     '@context' => 'https://schema.org',

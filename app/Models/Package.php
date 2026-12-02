@@ -19,4 +19,16 @@ class Package extends Model
     public function images() { return $this->hasMany(PackageImage::class)->orderBy('sort_order'); }
     public function scopePublished($q) { return $q->where('is_published', true)->orderBy('sort_order'); }
     public function getRouteKeyName(): string { return 'slug'; }
+
+    /** Photo key (config/photos.php) chosen from the title, falling back to the tour type. */
+    public function getPhotoKeyAttribute(): string
+    {
+        $title = strtolower($this->title);
+        foreach (config("photos.keywords") as $word => $key) {
+            if (str_contains($title, $word)) {
+                return $key;
+            }
+        }
+        return config("photos.tour_types.".$this->tourType?->slug, config("photos.default"));
+    }
 }

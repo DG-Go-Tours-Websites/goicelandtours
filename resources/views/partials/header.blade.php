@@ -5,8 +5,9 @@
 <header class="sticky top-0 z-40 bg-white shadow-sm" x-data="{ open: false }">
     <div class="mx-auto max-w-site px-4 flex items-center justify-between h-16">
         <a href="{{ route('home') }}" class="flex items-center" aria-label="{{ $site['brand'] }} home">
-            {{-- LOGO PLACEHOLDER: replace with the real logo file (see docs/reference/CONTENT_TO_CONFIRM.md) --}}
-            <span class="font-display text-xl font-semibold tracking-tight text-brand-primary">{{ $site['brand'] }}</span>
+            {{-- Logo is 160x66 (the only size available on the reference site); a hi-res original is listed in CONTENT_TO_CONFIRM.md --}}
+            <img src="{{ asset('images/brand/logo.webp') }}" width="160" height="66" alt="{{ $site['brand'] }}" class="h-12 w-auto">
+
         </a>
 
         <nav class="hidden lg:flex items-center gap-1" aria-label="Main">

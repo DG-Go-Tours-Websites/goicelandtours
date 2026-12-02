@@ -13,6 +13,7 @@
 <section class="py-12">
     <div class="mx-auto max-w-site px-4 grid gap-10 lg:grid-cols-3">
         <div class="lg:col-span-2 space-y-8">
+            <x-photo :key="$package->photo_key" :eager="true" sizes="(min-width:1024px) 800px, 100vw" class="aspect-[16/9] w-full rounded-lg" />
             @if ($package->summary)<p class="text-lg">{{ $package->summary }}</p>@endif
             @if ($package->description){!! $package->description !!}@else
                 <p class="rounded bg-brand-tint p-4 text-sm">[CONFIRM: full description, itinerary, inclusions and exclusions to be added in the admin.]</p>

@@ -20,6 +20,8 @@
     @if (! empty($seo['image']))<meta property="og:image" content="{{ asset('storage/'.$seo['image']) }}">@endif
     <meta name="twitter:card" content="summary_large_image">
 
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/brand/favicon-32.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/brand/apple-touch-icon.png') }}">
     @stack('head')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 

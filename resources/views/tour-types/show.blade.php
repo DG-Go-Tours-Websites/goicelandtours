@@ -1,6 +1,8 @@
 @extends('layouts.app')
 @section('content')
-<section class="bg-gradient-to-br from-brand-navy to-brand-primary py-12 text-white">
+<section class="relative isolate overflow-hidden bg-brand-navy py-12 text-white">
+    <x-photo :key="config('photos.tour_types.'.$tourType->slug)" :eager="true" alt="" class="absolute inset-0 -z-20 h-full w-full" aria-hidden="true" />
+    <div class="absolute inset-0 -z-10 bg-brand-navy/75"></div>
     <div class="mx-auto max-w-site px-4">
         <p class="text-sm font-medium uppercase tracking-wide text-brand-gold">{{ $tourType->tagline }}</p>
         <h1 class="mt-2 text-4xl font-semibold text-white">{{ $tourType->name }} Tours in Iceland</h1>

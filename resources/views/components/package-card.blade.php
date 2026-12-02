@@ -1,8 +1,8 @@
 @props(['package'])
 <article class="flex flex-col overflow-hidden rounded-lg border border-brand-tint-2 bg-white shadow-sm">
-    {{-- IMAGE PLACEHOLDER: swap for the package gallery image once free-licence photos are added. --}}
-    <div class="aspect-[4/3] bg-gradient-to-br from-brand-primary to-brand-navy flex items-end p-3" role="img" aria-label="Placeholder image for {{ $package->title }}">
-        <span class="rounded bg-white/90 px-2 py-1 text-xs font-medium text-brand-navy">{{ $package->tourType->name }}</span>
+    <div class="relative aspect-[4/3]">
+        <x-photo :key="$package->photo_key" sizes="(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw" class="h-full w-full" />
+        <span class="absolute bottom-3 left-3 rounded bg-white/90 px-2 py-1 text-xs font-medium text-brand-navy">{{ $package->tourType->name }}</span>
     </div>
     <div class="flex flex-1 flex-col p-4">
         <h3 class="text-lg font-semibold text-brand-navy">

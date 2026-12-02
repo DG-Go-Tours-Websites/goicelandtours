@@ -2,7 +2,8 @@
 <footer class="bg-brand-navy text-white">
     <div class="mx-auto max-w-site px-4 py-12 grid gap-10 md:grid-cols-3">
         <div>
-            <h2 class="text-lg font-semibold text-white">{{ $site['brand'] }}</h2>
+            <img src="{{ asset('images/brand/logo-white.webp') }}" width="480" height="220" alt="{{ $site['brand'] }}" class="h-20 w-auto" loading="lazy">
+            <h2 class="sr-only">{{ $site['brand'] }}</h2>
             <dl class="mt-4 space-y-3 text-sm">
                 <div><dt class="font-medium">Call Now</dt><dd><a class="hover:underline" href="tel:{{ $site['phone_href'] }}">{{ $site['phone'] }}</a></dd></div>
                 <div><dt class="font-medium">Email</dt><dd><a class="hover:underline" href="mailto:{{ $site['email'] }}">{{ $site['email'] }}</a></dd></div>
@@ -29,6 +30,7 @@
         </div>
     </div>
     <div class="border-t border-white/10">
+        <p class="mx-auto max-w-site px-4 pt-4 text-xs text-white/70">Photos: @foreach (config('photos') as $k => $p) @if (is_array($p) && isset($p['credit'])){{ $p['credit'] }}@if (! $loop->last); @endif @endif @endforeach via Wikimedia Commons.</p>
         <p class="mx-auto max-w-site px-4 py-4 text-xs text-white/80">
             &copy; {{ date('Y') }} {{ $site['company'] ?: $site['brand'] }}. All rights reserved.
             @if ($site['footer_text']) {{ $site['footer_text'] }} @endif

@@ -1,0 +1,29 @@
+# Image credits
+
+All photos are from Wikimedia Commons. The licence for each file was read from the Commons API at download time. Photos are stored as resized WebP in `public/images/photos/` (never hotlinked). Licences that require attribution (CC BY) are credited in the site footer.
+
+## Photos
+
+| Key | Photographer | Licence | Source | Used for |
+|---|---|---|---|---|
+| hero | Jakub Hałun | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Jökulsárlón glacier lagoon, Iceland, 20240718 1558 2277.jpg](https://commons.wikimedia.org/wiki/File:J%C3%B6kuls%C3%A1rl%C3%B3n_glacier_lagoon,_Iceland,_20240718_1558_2277.jpg) | Home page hero background; used for glacier-themed packages |
+| skogafoss | Jakub Hałun | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [Skógafoss Waterfall, Iceland, 20240720 1318 2975.jpg](https://commons.wikimedia.org/wiki/File:Sk%C3%B3gafoss_Waterfall,_Iceland,_20240720_1318_2975.jpg) | Waterfall-themed packages; Coach Tours card/header |
+| gullfoss | SinaSabet28 | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Gullfoss, Island.jpg](https://commons.wikimedia.org/wiki/File:Gullfoss,_Island.jpg) | Golden Circle packages; Chauffeur Driven card/header |
+| reynisfjara | Rucksack Magazine (rucksackmag) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | [Reynisfjara Black Sand Beach, Iceland (Unsplash).jpg](https://commons.wikimedia.org/wiki/File:Reynisfjara_Black_Sand_Beach,_Iceland_(Unsplash).jpg) | South coast and black-sand packages |
+| aurora | Francisco Diez | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Aurora Borealis - Iceland - 2 Nov. 2013.jpg](https://commons.wikimedia.org/wiki/File:Aurora_Borealis_-_Iceland_-_2_Nov._2013.jpg) | Northern Lights and Arctic packages |
+| ringroad | Ben & Gab | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | [Iceland Ring Road trip, 22.jpg](https://commons.wikimedia.org/wiki/File:Iceland_Ring_Road_trip,_22.jpg) | Self Drive card/header; default package image |
+
+## Brand assets
+
+| File | Source | Notes |
+|---|---|---|
+| `public/images/brand/logo.webp` | Existing Go Iceland Tours logo, copied from the reference site (owner's own brand) | Only a 160x66 version exists on the reference site. **[CONFIRM: supply a high-resolution original]** |
+| `public/images/brand/logo-white.webp` | Same brand, white-text variant, resized to 480px | Used on the dark footer |
+| `favicon-32.png`, `apple-touch-icon.png` | Round mark from the same logo | |
+
+The reference site also contains a "Go Irish Tours" logo. It belongs to a different brand and was deliberately **not** used.
+
+## Still to do
+
+- No photos of people, accommodation or specific tours are included. Supply your own or add more free-licence images.
+- Per-package gallery images can be uploaded in the admin once it exists (alt text required).
