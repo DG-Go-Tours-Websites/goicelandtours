@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Package extends Model
 {
     protected $guarded = [];
+
+    /** Cards and pages show the cover photo, so load the gallery with every package. */
+    protected $with = ['images'];
     protected $casts = [
         'highlights' => 'array', 'itinerary' => 'array', 'inclusions' => 'array',
         'exclusions' => 'array', 'faqs' => 'array',

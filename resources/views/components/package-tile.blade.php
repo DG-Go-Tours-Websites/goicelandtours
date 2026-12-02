@@ -5,7 +5,7 @@
     $ask = "\$dispatch('open-enquiry', { form: 'ask_question', packageId: {$package->id}, title: 'Ask Us a Question: ".addslashes($package->title)."' })";
 @endphp
 <article class="flex h-full flex-col overflow-hidden bg-white shadow-md">
-    <x-photo :key="$package->photo_key" sizes="(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw" class="aspect-[4/3] w-full" />
+    <x-package-image :package="$package" sizes="(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw" class="aspect-[4/3] w-full" />
     <div class="flex flex-1 flex-col px-5 pb-6 pt-4">
         <p class="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-brand-navy"><x-icon name="map" class="h-5 w-5 text-brand-gold" />Custom built itinerary</p>
         <h3 class="mt-4 font-display text-[19px] font-semibold leading-snug text-brand-navy"><a href="{{ route('packages.show', $package->slug) }}" class="hover:text-brand-primary">{{ $package->title }}</a></h3>

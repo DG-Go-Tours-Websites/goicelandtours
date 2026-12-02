@@ -35,3 +35,16 @@ The home page sections, 19 FAQ answers and 3 blog articles were copied before th
 
 ## Tests
 `php artisan test --filter=ImportWordpress` runs the importer against a small synthetic export (`tests/fixtures/wp-export-sample.xml`, invented test text).
+
+## Photos: `import:images`
+Photos are imported from files **you supply**, not scraped from the live site: the site may contain stock images licensed only to that site, staff portraits, and third-party logos, so you decide what is yours to reuse.
+
+1. Copy the photos you own to a folder on this PC. For a WordPress site, download `wp-content/uploads` via hosting File Manager/FTP (or use a media-export plugin) and **delete anything you do not have rights to** (stock photos, Google/partner logos, people who have not consented).
+2. Preview, then import:
+```bash
+php artisan import:images "C:\path\to\uploads" --dry-run
+php artisan import:images "C:\path\to\uploads"
+```
+What it does: every JPG/PNG/WebP is re-encoded to responsive WebP (480/800/1600 px). Files whose name contains a package slug (e.g. `iceland-grand-loop-2.jpg`) are added to that package's gallery (the first image becomes its cover on cards and pages; the alt text defaults to the package name, so refine it in Admin → Packages). Other photos go to the media library. It ignores WordPress thumbnails (`-300x200`), files narrower than `--min-width` (default 700), and names containing logo, icon, favicon, google, partner, avatar or profile. Re-running skips files already imported (`storage/app/import/images-imported.json`).
+3. Record where each image came from in `IMAGE_CREDITS.md`.
+Packages without a gallery photo keep the free-licence stand-in photos.

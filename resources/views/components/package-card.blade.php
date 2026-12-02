@@ -10,7 +10,7 @@
 @endphp
 <article class="flex h-full flex-col overflow-hidden rounded bg-white shadow-md">
     <div class="relative aspect-[7/5]">
-        <x-photo :key="$package->photo_key" sizes="(min-width:1024px) 360px, (min-width:640px) 50vw, 100vw" class="h-full w-full" />
+        <x-package-image :package="$package" sizes="(min-width:1024px) 360px, (min-width:640px) 50vw, 100vw" class="h-full w-full" />
         @if ($package->hours_left)
             <span class="absolute right-0 top-3 inline-flex items-center gap-1 rounded-l-full bg-brand-gold px-3 py-1 text-sm font-medium text-brand-navy"><x-icon name="clock" class="h-4 w-4" />{{ $package->hours_left }} hours left</span>
         @endif

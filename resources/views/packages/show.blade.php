@@ -13,7 +13,7 @@
 
 {{-- HERO --}}
 <section class="relative isolate overflow-hidden bg-brand-navy pb-24 pt-14 text-center text-white">
-    <x-photo :key="$package->photo_key" alt="" :eager="true" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full" aria-hidden="true" />
+    <x-package-image :package="$package" alt="" :eager="true" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full" aria-hidden="true" />
     <div class="absolute inset-0 -z-10 bg-brand-navy/45"></div>
     <div class="mx-auto max-w-4xl px-4">
         <nav aria-label="Breadcrumb" class="mb-3 text-xs text-white/80"><a href="{{ route('home') }}" class="underline">Home</a> / <a href="{{ route('tour-types.show', $package->tourType->slug) }}" class="underline">{{ $package->tourType->name }}</a></nav>
@@ -75,7 +75,7 @@
             @if ($package->summary)<p class="mt-5 leading-relaxed text-brand-ink">{{ $package->summary }}</p>@endif
             @if ($package->description)<div class="prose-content mt-4 space-y-3 leading-relaxed text-brand-ink [&_h2]:text-2xl [&_h3]:text-xl [&_ul]:list-disc [&_ul]:pl-6">{!! $package->description !!}</div>@endif
             <div class="relative mt-5 overflow-hidden rounded-3xl">
-                <x-photo :key="$package->photo_key" sizes="(min-width:1024px) 900px, 100vw" class="aspect-[2/1] w-full" />
+                <x-package-image :package="$package" sizes="(min-width:1024px) 900px, 100vw" class="aspect-[2/1] w-full" />
                 <div class="absolute inset-x-0 bottom-0 flex items-center gap-3 bg-gradient-to-t from-black/70 to-transparent p-6 text-white">
                     <x-icon name="pin" class="h-9 w-9" /><div><p class="text-xl font-semibold">{{ $package->title }}</p>@if ($package->nights)<p class="font-semibold">({{ $package->nights }} Nights Tour)</p>@endif</div>
                 </div>
