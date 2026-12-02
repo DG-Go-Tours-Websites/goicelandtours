@@ -52,6 +52,14 @@ class SeoTest extends TestCase
         $this->assertEmpty(array_filter($locs, fn ($l) => str_contains($l, '/admin') || str_contains($l, 'thank-you')));
     }
 
+    public function test_a_staging_copy_keeps_search_engines_out(): void
+    {
+        config(['goiceland.noindex' => true]);
+
+        $this->get('/robots.txt')->assertOk()->assertSee('Disallow: /', false)->assertDontSee('Sitemap', false)
+            ->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+    }
+
     public function test_robots_txt_blocks_admin_and_thank_you_and_points_to_the_sitemap(): void
     {
         $body = $this->get('/robots.txt')->assertOk()->getContent();

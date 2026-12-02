@@ -4,8 +4,14 @@ These are generic steps for a Laravel app on Hostinger shared/Business hosting. 
 
 ## Before you start (on your PC)
 1. `composer install --no-dev --optimize-autoloader` is done on the server (step 3), but build the front-end **locally**: `npm run build`.
-   Upload `public/build/` with the rest of the code (it is git-ignored, so it is not in the repository).
+   `public/build/` is committed with the code.
 2. Make sure `php artisan test` passes.
+
+## Hostinger with Git (staging or live)
+1. The built front-end (`public/build/`) **is committed**: run `npm run build` before committing any change to views, CSS or JS.
+2. hPanel > Advanced > Git: add the repository (private repo: add the key hPanel shows as a read-only *Deploy key* in GitHub), branch `main`, directory empty (`public_html`).
+3. The root `.htaccess` serves everything from `public/`, so `.env` and the code cannot be downloaded. Check that `https://your-domain/.env` gives "not found".
+4. Create `.env` in `public_html`, install libraries (`composer install --no-dev --optimize-autoloader`) and load the database (`php artisan migrate --seed --force`, or import a dump in phpMyAdmin).
 
 ## 1. Create the database
 hPanel → Databases → MySQL Databases: create a database, user and password. Note the **host** (usually `localhost`).
@@ -61,8 +67,11 @@ Without a worker and `QUEUE_CONNECTION=database`, queued emails and CRM syncs wo
 - Work through `SEO_CHECKLIST.md` and `CONTENT_TO_CONFIRM.md`.
 
 ## Updating later
-1. `npm run build` locally; upload code and `public/build/`.
+1. `npm run build` locally; commit and push (Git deploy) or upload the code.
 2. On the server: `composer install --no-dev --optimize-autoloader`, `php artisan migrate --force`, `php artisan config:cache route:cache view:cache`, and `php artisan queue:restart`.
 
 ## Backups
 Back up the database (hPanel → Backups, or `mysqldump`) and `storage/app/public` (uploaded images). Enquiries, consent evidence and settings live in the database.
+
+## Staging copies
+Set `SITE_NOINDEX=true` in the staging `.env`: every response gets `noindex` and `robots.txt` disallows everything. Remove it on the live site.

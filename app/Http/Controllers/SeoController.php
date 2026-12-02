@@ -38,6 +38,10 @@ class SeoController extends Controller
     {
         $body = "User-agent: *\nDisallow: /admin\nDisallow: /thank-you\nDisallow: /enquiry\n\nSitemap: ".route('sitemap')."\n";
 
+        if (config('goiceland.noindex')) {
+            $body = "User-agent: *\nDisallow: /\n";
+        }
+
         return response($body, 200, ['Content-Type' => 'text/plain; charset=UTF-8']);
     }
 }

@@ -11,6 +11,9 @@ return [
     // Bump this whenever the Terms or Privacy text changes. Stored with each enquiry as evidence.
     'terms_version' => '2025-11-10',
 
+    // Staging copies set SITE_NOINDEX=true so search engines never list them.
+    'noindex' => (bool) env('SITE_NOINDEX', false),
+
     'recaptcha' => [
         'site_key' => env('RECAPTCHA_SITE_KEY'),
         'secret_key' => env('RECAPTCHA_SECRET_KEY'),

@@ -1,0 +1,22 @@
+# For hosts that serve the project folder itself (e.g. Hostinger Git deploys into public_html):
+# every request is answered from public/, so .env, vendor/, storage/ and the code can never be downloaded.
+# Hosts whose document root already points at public/ never read this file.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Drop trailing slashes here, so the redirect never exposes "/public/" in the address.
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Without mod_rewrite nothing here may be served at all.
+<IfModule !mod_rewrite.c>
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</IfModule>
