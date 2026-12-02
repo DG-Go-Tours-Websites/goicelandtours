@@ -27,7 +27,7 @@ Back up the database first (`mysqldump`), because pages, FAQs and packages are o
 ## What still needs a person
 - The category pages have many bespoke sections (stat band, benefit row, three steps...). The importer keeps all their text in `tour_types.content.blocks`; after the first import the remaining strings are placed into the sections (tell Claude to map them, or edit the `content` keys listed in `resources/views/tour-types/show.blade.php`).
 - Home page sections, prices, review counts and testimonials are not in the export in a reliable form: set them in Admin.
-- Photos are not imported. Supply your own (see IMAGE_CREDITS.md).
+- Photos are not part of the text import: use `import:images` with files you supply (see the Photos section below and IMAGE_CREDITS.md).
 - Copy that no longer has `[CONFIRM: ...]` is considered approved by you; the claims inside it must still be true (see CONTENT_TO_CONFIRM.md).
 
 ## Replacing text copied earlier
