@@ -7,7 +7,7 @@
     $navTypes = \App\Models\TourType::active()->with(['packages' => fn ($q) => $q->published()->limit(10)])->get();
     $logo = $site['logo'] ? asset('storage/'.$site['logo']) : asset('images/brand/logo.webp');
     $menu = config('megamenu');
-    $linkBase = 'inline-flex items-center gap-1 whitespace-nowrap px-1.5 py-2 text-[13px] leading-6 xl:px-[15px] xl:text-[16px] font-medium uppercase transition-colors';
+    $linkBase = 'inline-flex items-center gap-1 whitespace-nowrap px-1 py-2 text-[13px] leading-6 xl:px-2 xl:text-[15px] min-[1440px]:px-[15px] min-[1440px]:text-[16px] font-medium uppercase transition-colors';
     $linkOpen = 'group-hover:!text-brand-cta group-focus-within:!text-brand-cta';
     $panel = 'absolute inset-x-0 top-full z-50 hidden max-h-[calc(100vh-8rem)] overflow-y-auto bg-brand-tint-2 text-brand-navy shadow-xl group-hover:block group-focus-within:block';
     $linkSolid = 'text-brand-primary hover:text-brand-navy';
@@ -19,7 +19,7 @@
      @else
          class="sticky top-0 z-40 bg-brand-tint-2 shadow-sm"
      @endif>
-    <header class="mx-auto flex max-w-site items-center justify-between gap-4 px-4 lg:px-14 {{ $overlay ? '' : 'h-14 md:h-20 lg:h-[86px]' }}"
+    <header class="mx-auto flex max-w-site items-center justify-between gap-4 px-4 lg:gap-3 lg:px-6 min-[1440px]:gap-4 min-[1440px]:px-14 {{ $overlay ? '' : 'h-14 md:h-20 lg:h-[86px]' }}"
             @if ($overlay) :class="scrolled ? 'h-16' : 'h-16 md:h-24'" @endif>
         <a href="{{ route('home') }}" class="flex shrink-0 items-center" aria-label="{{ $site['brand'] }} home">
             @if ($overlay)
@@ -30,7 +30,7 @@
             @endif
         </a>
 
-        <nav class="hidden items-center gap-1 self-stretch lg:flex {{ $overlay ? '' : 'xl:ml-auto xl:mr-[30px]' }}" aria-label="Main">
+        <nav class="hidden items-center gap-0 self-stretch lg:flex min-[1440px]:gap-1 {{ $overlay ? '' : 'xl:ml-auto xl:mr-[30px]' }}" aria-label="Main">
             <a href="{{ route('home') }}" class="{{ $linkBase }} {{ $overlay ? '' : $linkSolid }}" @if ($overlay) :class="{{ $linkAlpine }}" @endif>Home</a>
             @foreach ($navTypes as $type)
                 @php
@@ -98,10 +98,11 @@
                     </ul>
                 </div>
             </div>
+            <a href="{{ route('pages.show', 'contact-us') }}" class="{{ $linkBase }} {{ $overlay ? '' : $linkSolid }}" @if ($overlay) :class="{{ $linkAlpine }}" @endif @if (request()->is('contact-us')) aria-current="page" @endif>Contact Us</a>
         </nav>
 
         @unless ($overlay)
-            <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="$dispatch('open-enquiry', { form: 'header_modal' })" class="hidden rounded-[40px] bg-brand-cta px-10 pb-[15px] pt-4 text-[18px] font-medium uppercase leading-[18px] text-white hover:brightness-110 lg:inline-block">Enquire</a>
+            <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="$dispatch('open-enquiry', { form: 'header_modal' })" class="hidden rounded-[40px] bg-brand-cta px-5 pb-[15px] pt-4 text-[15px] min-[1440px]:px-10 min-[1440px]:text-[18px] font-medium uppercase leading-[18px] text-white hover:brightness-110 lg:inline-block">Enquire</a>
         @endunless
         <button type="button" class="rounded-sm border p-0.5 lg:hidden {{ $overlay ? 'border-current' : 'border-brand-cta/60 text-brand-cta' }}" @click="open = !open" :aria-expanded="open" aria-controls="mobile-nav" aria-label="Toggle menu"
                 @if ($overlay) :class="scrolled ? 'border-brand-navy text-brand-navy' : 'text-white'" @endif>

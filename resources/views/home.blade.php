@@ -33,7 +33,7 @@
 
         <div class="mt-6"><x-quiz-card :steps="$quizSteps" /></div>
 
-        <p class="mt-10 text-[22px] font-bold capitalize leading-[22px] text-white lg:text-[32px] lg:leading-8">Search 100s Of Deals Now</p>
+        <p class="anim-pulse mt-10 text-[22px] font-bold capitalize leading-[22px] text-white lg:text-[32px] lg:leading-8">Search 100s Of Deals Now</p>
         <div class="mx-auto mt-5 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-xl bg-white/20 px-4 py-2 backdrop-blur md:gap-x-6 md:px-6 md:py-3">
             <img src="{{ asset('images/ref/home/google-white.webp') }}" alt="Google" width="120" height="42" class="h-6 w-auto md:h-[42px]">
             <img src="{{ asset('images/ref/home/stars-white.webp') }}" alt="5 stars" width="117" height="20" class="h-3 w-auto md:h-5">
@@ -266,10 +266,10 @@ Book Your Dream Tour Today!"))) !!}</h2>
             ['Flexible Payment Options', 'Pick the payment option that works best for everyone, ensuring a smooth and flexible booking experience.'],
         ]; @endphp
         <div class="mt-10" x-data="carousel(4)" @mouseenter="hover = true" @mouseleave="hover = false" @focusin="hover = true" @focusout="hover = false" @touchstart.passive="stop()">
-            <div x-ref="track" @scroll.passive="sync()" class="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto pt-3" tabindex="0" role="group" aria-label="Payment benefits">
+            <div x-ref="track" @scroll.passive="sync()" class="no-scrollbar flex snap-x snap-mandatory gap-5 overflow-x-auto pt-3 lg:grid lg:!cursor-auto lg:select-text lg:grid-cols-4 lg:overflow-visible" tabindex="0" role="group" aria-label="Payment benefits">
                 @foreach (array_merge($perks, $perks) as $i => [$title, $text])
                     @php $filled = $i % 4 === 0; @endphp
-                    <div class="min-h-[320px] w-[80%] shrink-0 snap-start border border-brand-primary p-7 text-left transition-transform hover:-translate-y-2.5 sm:w-[calc(50%-10px)] lg:w-[calc((100%-80px-60px)/4)] {{ $filled ? 'bg-brand-primary text-white' : 'bg-white text-brand-navy' }}" @if ($i >= 4) aria-hidden="true" inert @endif>
+                    <div class="min-h-[320px] w-[80%] shrink-0 snap-start border border-brand-primary p-7 text-left transition-transform hover:-translate-y-2.5 sm:w-[calc(50%-10px)] lg:w-auto {{ $i >= 4 ? 'lg:hidden' : '' }} {{ $filled ? 'bg-brand-primary text-white' : 'bg-white text-brand-navy' }}" @if ($i >= 4) aria-hidden="true" inert @endif>
                         <img src="{{ asset('images/ref/home/pay-'.($i % 4 + 1).'.webp') }}" alt="" width="56" height="56" loading="lazy" class="h-14 w-14 brightness-0 {{ $filled ? 'invert' : '' }}">
                         <h3 class="mt-7 text-[18px] leading-[23px] lg:text-[20px] lg:leading-[25px] {{ $filled ? '!text-white' : '' }}">{{ $title }}</h3>
                         <p class="mt-4 font-lead text-[16px] font-light leading-[22px] lg:text-[18px]">{{ $text }}</p>

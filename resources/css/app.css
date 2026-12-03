@@ -197,6 +197,20 @@
 }
 #quiz:has(.quiz-fields.is-visible) { padding-bottom: 2.5rem; }
 
+/* Animations copied from the reference, with its timings. */
+@keyframes deals-pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.1); opacity: .8; } }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes fade-in-up { from { transform: translate3d(0, 100%, 0); opacity: 0; } to { transform: none; opacity: 1; } }
+.anim-pulse { width: fit-content; margin-inline: auto; animation: deals-pulse 2s ease-in-out infinite; }
+.anim-breathe { animation: breathe .9s ease-in-out infinite; }
+/* data-reveal="delay in ms": fades up the first time it is scrolled into view (see resources/js/app.js). */
+.js [data-reveal]:not(.is-revealed) { opacity: 0; }
+[data-reveal].is-revealed { animation: fade-in-up .75s ease both; animation-delay: var(--reveal-delay, 0ms); }
+@media (prefers-reduced-motion: reduce) {
+    .anim-pulse, .anim-breathe, [data-reveal].is-revealed { animation: none; }
+    .js [data-reveal] { opacity: 1; }
+}
+
 /* Package page enquiry form, sized as on the reference. */
 @media (min-width: 1024px) {
     .pkg-quote input:not([type="checkbox"]), .pkg-quote select { height: 2.875rem; padding-block: .5rem; }
@@ -226,5 +240,6 @@
 
 /* Hero ticker: slow right-to-left loop, switched off for visitors who prefer reduced motion. */
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.marquee { animation: marquee 45s linear infinite; }
+.marquee { animation: marquee 50s linear infinite; }
+.marquee-reverse { animation-direction: reverse; }
 @media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }

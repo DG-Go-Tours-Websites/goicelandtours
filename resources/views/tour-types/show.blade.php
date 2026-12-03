@@ -36,9 +36,9 @@
         <p class="mt-2.5 text-[20px] font-bold uppercase leading-6 text-[#eeaf44] lg:mt-[15px] lg:text-[38px] lg:leading-[46px]">{{ $t('h1_accent', $tourType->tagline) }}</p>
         <p class="mx-auto mt-[15px] max-w-[480px] text-[16px] font-semibold capitalize leading-[19px] tracking-[1px] lg:text-[22px] lg:leading-[26px]">{{ $t('hero_sub', 'Complete the survey below and get your tailored quote') }}</p>
         <div class="mt-8 [&_#quiz]:max-w-[852px] [&_#quiz]:border-brand-primary lg:[&_#quiz]:pt-4 lg:[&_legend]:mb-0"><x-quiz-card :steps="$quizSteps" /></div>
-        <p class="mt-10 text-[22px] font-bold capitalize leading-[22px] text-white lg:mt-[59px] lg:text-[28px] lg:leading-7">Search 100s Of Deals Now</p>
+        <p class="anim-pulse mt-10 text-[22px] font-bold capitalize leading-[22px] text-white lg:mt-[59px] lg:text-[28px] lg:leading-7">Search 100s Of Deals Now</p>
         @if (! empty($c['trust']))
-            <ul class="m-swipe mt-8 flex flex-wrap justify-center gap-5 [--m-w:100%] [--m-gap:2rem] lg:mt-[40px]" x-data x-dots>
+            <ul class="m-swipe mt-8 flex flex-wrap justify-center gap-5 [--m-w:100%] [--m-gap:2rem] lg:mt-[40px]" x-data x-dots @if ($tourType->slug !== 'luxury-tours') data-reveal="1100" @endif>
                 @foreach (collect($c['trust'])->sortByDesc(fn ($l) => str_starts_with($l, 'Tailored'))->values() as $i => $line)
                     <li class="flex max-w-[172px] items-center gap-2.5 max-md:max-w-none max-md:justify-center rounded-[7px] border-2 border-[#f7f1de]/10 bg-[#f7f1de]/10 px-3 py-2 text-left text-[11px] font-semibold leading-[14px] text-[#f7f1de]"><x-icon :name="['plane', 'badge', 'trophy'][$i % 3]" class="h-[30px] w-[30px] shrink-0 text-[#d99726]" /><span>{!! preg_replace('/(10 Years|10,000\+|4\.9\/5)/', '<span class="text-[#eeaf44]">$1</span>', e($line)) !!}</span></li>
                 @endforeach
@@ -113,7 +113,8 @@
 {{-- TICKER --}}
 @if ($ticker->isNotEmpty())
 <div class="overflow-hidden bg-brand-primary py-6 text-white" aria-hidden="true">
-    <div class="marquee flex w-max items-center gap-8 whitespace-nowrap text-[18px] font-light leading-[22px]">
+    {{-- These pages run left to right, the way the arrows point, as on the reference; the others run the opposite way. pr-8 keeps the loop seamless. --}}
+    <div class="marquee {{ in_array($tourType->slug, ['self-drive', 'private-escorted', 'coach-tours', 'small-group-tours', 'private-tours', 'group-tours']) ? 'marquee-reverse' : '' }} flex w-max items-center gap-8 whitespace-nowrap pr-8 text-[18px] font-light leading-[22px]">
         @foreach ([1, 2] as $_)@foreach ($ticker as $title)<span>{{ $title }}</span><x-icon name="arrow-right" class="h-5 w-8 text-white/80" />@endforeach @endforeach
     </div>
 </div>
@@ -127,7 +128,7 @@
         <p class="text-[14px] uppercase leading-4 tracking-[1px] text-brand-navy lg:text-[16px]">{{ $c['band']['eyebrow'] }}</p>
         <h2 class="mx-auto mt-5 max-w-xl text-[25px] leading-[35px] lg:text-[42px] lg:leading-[42px]">{{ $c['band']['title'] }}</h2>
         <p class="mx-auto mt-5 max-w-[850px] text-[16px] font-light leading-[22px] text-brand-navy lg:text-[20px] lg:leading-[26px]">{{ $c['band']['text'] }}</p>
-        <div class="mt-5">{{ $quoteButton($c['band']['button'], 'btn-ref') }}</div>
+        <div class="mt-5">{{ $quoteButton($c['band']['button'], 'btn-ref'.($tourType->slug === 'self-drive' ? '' : ' anim-breathe')) }}</div>
     </div>
 </section>
 @endif
@@ -188,10 +189,10 @@
         {{-- As on the reference: a looping carousel (three in view with the next one peeking in, two on tablets, one on phones). --}}
         @php $steps = collect($c['steps'])->values(); $count = $steps->count(); @endphp
         <div class="mt-5" x-data="carousel({{ $count }})" @mouseenter="hover = true" @mouseleave="hover = false" @focusin="hover = true" @focusout="hover = false" @touchstart.passive="stop()">
-            <ol x-ref="track" @scroll.passive="sync()" class="no-scrollbar flex snap-x snap-mandatory gap-2.5 overflow-x-auto pb-[26px] pt-5 lg:pt-10" tabindex="0" aria-label="{{ $t('steps_title') }}">
+            <ol x-ref="track" data-reveal-group @scroll.passive="sync()" class="no-scrollbar flex snap-x snap-mandatory gap-2.5 overflow-x-auto overflow-y-hidden pb-[26px] pt-5 lg:pt-10" tabindex="0" aria-label="{{ $t('steps_title') }}">
                 @foreach ($steps->concat($steps)->take($count + 4) as $i => [$label, $text])
                     <li class="flex w-[76%] shrink-0 snap-start md:w-[calc((100%-90px)/2)] md:px-2.5 lg:w-[calc((100%-100px)/3)]" @if ($loop->index >= $count) aria-hidden="true" inert @endif>
-                        <div class="relative isolate min-h-[350px] w-full overflow-hidden rounded-[10px] border border-white/20 bg-[#122549] px-5 pb-8 pt-9 text-white lg:px-[30px]" style="background-image: radial-gradient(circle, transparent 20%, #122549 100%), repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0, rgba(255,255,255,.03) 1px, transparent 1px, transparent 20px)">
+                        <div data-reveal="300" class="relative isolate min-h-[350px] w-full overflow-hidden rounded-[10px] border border-white/20 bg-[#122549] px-5 pb-8 pt-9 text-white lg:px-[30px]" style="background-image: radial-gradient(circle, transparent 20%, #122549 100%), repeating-linear-gradient(45deg, rgba(255,255,255,.03) 0, rgba(255,255,255,.03) 1px, transparent 1px, transparent 20px)">
                             <img src="{{ asset('images/ref/step-iceberg.webp') }}" alt="" width="800" height="534" loading="lazy" class="pointer-events-none absolute inset-x-0 top-[226px] h-auto w-full opacity-10">
                             <span class="absolute left-5 top-5 text-[50px] font-bold leading-[50px] text-[#ffb000]/10" aria-hidden="true">0{{ $loop->index % $count + 1 }}</span>
                             <span class="relative mx-auto flex h-[76px] w-[70px] items-center justify-center rounded-full bg-[#09142a]/[0.38]"><x-icon :name="['calendar', 'map', 'car'][$loop->index % $count % 3]" class="h-[30px] w-[30px]" /></span>

@@ -54,7 +54,7 @@ Alpine.data('carousel', (count) => ({
         track.classList.add('drag-track');
         track.addEventListener('dragstart', (e) => e.preventDefault()); // no ghost image of links and pictures
         track.addEventListener('pointerdown', (e) => {
-            if (e.pointerType !== 'mouse' || e.button !== 0 || !this.left(1)) return;
+            if (e.pointerType !== 'mouse' || e.button !== 0 || !this.scrollable()) return;
             down = true; moved = 0; startX = e.clientX; startScroll = track.scrollLeft;
             e.preventDefault(); // no text selection while dragging
         });
@@ -96,11 +96,12 @@ Alpine.data('carousel', (count) => ({
     narrow() { return this.$refs.track.querySelector(':scope > [inert]')?.getClientRects().length === 0; },
     items() { return [...this.$refs.track.children].filter((c) => c.getClientRects().length); },
     left(i) { const c = this.items(); return c.length ? c[Math.min(i, c.length - 1)].offsetLeft - c[0].offsetLeft : 0; },
+    scrollable() { const t = this.$refs.track; return t.scrollWidth > t.clientWidth + 1 && this.left(1) > 0; },
     index() { return Math.round(this.$refs.track.scrollLeft / this.left(1)); },
     scrollTo(i, behavior = 'smooth') { this.$refs.track.scrollTo({ left: this.left(i), behavior }); },
     go(i) { this.scrollTo(i); },
     move(step) {
-        if (!this.left(1)) return; // a single card: nothing to slide
+        if (!this.scrollable()) return; // everything already fits: nothing to slide
         let i = this.index();
         if (this.narrow()) { // no copies here: wrap round at either end
             const n = this.items().length;
@@ -121,6 +122,30 @@ Alpine.data('carousel', (count) => ({
     },
 }));
 
+// Entrance effect: elements marked data-reveal fade up when first seen. Cards inside a [data-reveal-group]
+// (a carousel) appear together, so the ones waiting off to the side are not left blank.
+function reveal() {
+    const items = [...document.querySelectorAll('[data-reveal]')];
+    if (!items.length) return;
+    const show = (el) => {
+        el.style.setProperty('--reveal-delay', `${el.dataset.reveal || 0}ms`);
+        el.classList.add('is-revealed');
+    };
+    if (!('IntersectionObserver' in window)) return items.forEach(show);
+    const watched = new Map();
+    items.forEach((el) => {
+        const target = el.closest('[data-reveal-group]') || el;
+        watched.set(target, [...(watched.get(target) || []), el]);
+    });
+    const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        watched.get(entry.target).forEach(show);
+    }));
+    watched.forEach((_, target) => io.observe(target));
+}
+reveal();
+
 // Animated counter: the server renders the final number (works without JS); JS counts up when it scrolls into view.
 Alpine.data('countUp', (target) => ({
     shown: target,
@@ -132,7 +157,7 @@ Alpine.data('countUp', (target) => ({
             io.disconnect();
             const t0 = performance.now();
             const step = (now) => {
-                const p = Math.min((now - t0) / 1200, 1);
+                const p = Math.min((now - t0) / 2000, 1); // two seconds, as on the reference
                 this.shown = Math.round(target * p);
                 if (p < 1) requestAnimationFrame(step);
             };

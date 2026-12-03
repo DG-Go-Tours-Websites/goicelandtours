@@ -22,7 +22,7 @@
         @endif
         @if ($variant !== 'plain' && $quizSteps)
             <div class="mt-6"><x-quiz-card :steps="$quizSteps" /></div>
-            @if ($variant === 'title')<p class="mt-8 text-[20px] font-bold uppercase leading-9 text-white md:text-[26px] lg:text-[40px] lg:leading-[65px]">Search 100s of deals now</p>@endif
+            @if ($variant === 'title')<p class="anim-pulse mt-8 text-[20px] font-bold uppercase leading-9 text-white md:text-[26px] lg:text-[40px] lg:leading-[65px]">Search 100s of deals now</p>@endif
         @endif
     </div>
 </section>
