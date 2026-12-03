@@ -19,18 +19,18 @@
      @else
          class="sticky top-0 z-40 bg-brand-tint-2 shadow-sm"
      @endif>
-    <header class="mx-auto flex max-w-site items-center justify-between gap-4 px-4 lg:px-14 {{ $overlay ? '' : 'h-20' }}"
-            @if ($overlay) :class="scrolled ? 'h-16' : 'h-24'" @endif>
+    <header class="mx-auto flex max-w-site items-center justify-between gap-4 px-4 lg:px-14 {{ $overlay ? '' : 'h-14 md:h-20 lg:h-[86px]' }}"
+            @if ($overlay) :class="scrolled ? 'h-16' : 'h-16 md:h-24'" @endif>
         <a href="{{ route('home') }}" class="flex shrink-0 items-center" aria-label="{{ $site['brand'] }} home">
             @if ($overlay)
-                <img x-show="!scrolled" src="{{ asset('images/brand/logo-white.webp') }}" width="480" height="220" alt="{{ $site['brand'] }}" class="h-20 w-auto lg:h-24">
+                <img x-show="!scrolled" src="{{ asset('images/brand/logo-white.webp') }}" width="480" height="220" alt="{{ $site['brand'] }}" class="h-12 w-auto md:h-20 lg:h-24">
                 <img x-show="scrolled" x-cloak src="{{ $logo }}" width="160" height="66" alt="{{ $site['brand'] }}" class="h-12 w-auto">
             @else
-                <img src="{{ $logo }}" width="160" height="66" alt="{{ $site['brand'] }}" class="h-14 w-auto">
+                <img src="{{ $logo }}" width="160" height="66" alt="{{ $site['brand'] }}" class="h-11 w-auto md:h-14 lg:h-[66px]">
             @endif
         </a>
 
-        <nav class="hidden items-center gap-1 self-stretch lg:flex" aria-label="Main">
+        <nav class="hidden items-center gap-1 self-stretch lg:flex {{ $overlay ? '' : 'xl:ml-auto xl:mr-[30px]' }}" aria-label="Main">
             <a href="{{ route('home') }}" class="{{ $linkBase }} {{ $overlay ? '' : $linkSolid }}" @if ($overlay) :class="{{ $linkAlpine }}" @endif>Home</a>
             @foreach ($navTypes as $type)
                 @php
@@ -103,8 +103,8 @@
         @unless ($overlay)
             <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="$dispatch('open-enquiry', { form: 'header_modal' })" class="hidden rounded-[40px] bg-brand-cta px-10 pb-[15px] pt-4 text-[18px] font-medium uppercase leading-[18px] text-white hover:brightness-110 lg:inline-block">Enquire</a>
         @endunless
-        <button type="button" class="p-2 lg:hidden {{ $overlay ? '' : 'text-brand-navy' }}" @click="open = !open" :aria-expanded="open" aria-controls="mobile-nav" aria-label="Toggle menu"
-                @if ($overlay) :class="scrolled ? 'text-brand-navy' : 'text-white'" @endif>
+        <button type="button" class="rounded-sm border p-0.5 lg:hidden {{ $overlay ? 'border-current' : 'border-brand-cta/60 text-brand-cta' }}" @click="open = !open" :aria-expanded="open" aria-controls="mobile-nav" aria-label="Toggle menu"
+                @if ($overlay) :class="scrolled ? 'border-brand-navy text-brand-navy' : 'text-white'" @endif>
             <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
     </header>

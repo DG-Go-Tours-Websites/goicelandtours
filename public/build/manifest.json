@@ -79,6 +79,22 @@
     "file": "assets/inter-latin-900-normal-D4nM5aha.woff2",
     "src": "node_modules/@fontsource/inter/files/inter-latin-900-normal.woff2"
   },
+  "node_modules/@fontsource/lexend-deca/files/lexend-deca-latin-300-normal.woff": {
+    "file": "assets/lexend-deca-latin-300-normal-HuUv6go_.woff",
+    "src": "node_modules/@fontsource/lexend-deca/files/lexend-deca-latin-300-normal.woff"
+  },
+  "node_modules/@fontsource/lexend-deca/files/lexend-deca-latin-300-normal.woff2": {
+    "file": "assets/lexend-deca-latin-300-normal-7QFfYKji.woff2",
+    "src": "node_modules/@fontsource/lexend-deca/files/lexend-deca-latin-300-normal.woff2"
+  },
+  "node_modules/@fontsource/lexend-deca/files/lexend-deca-latin-500-normal.woff": {
+    "file": "assets/lexend-deca-latin-500-normal-B5ZwwtUR.woff",
+    "src": "node_modules/@fontsource/lexend-deca/files/lexend-deca-latin-500-normal.woff"
+  },
+  "node_modules/@fontsource/lexend-deca/files/lexend-deca-latin-500-normal.woff2": {
+    "file": "assets/lexend-deca-latin-500-normal-YJdqj_n8.woff2",
+    "src": "node_modules/@fontsource/lexend-deca/files/lexend-deca-latin-500-normal.woff2"
+  },
   "node_modules/@fontsource/montserrat/files/montserrat-latin-400-normal.woff": {
     "file": "assets/montserrat-latin-400-normal-xItZbAXg.woff",
     "src": "node_modules/@fontsource/montserrat/files/montserrat-latin-400-normal.woff"
@@ -152,17 +168,17 @@
     "src": "node_modules/@fontsource/roboto/files/roboto-latin-700-normal.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-2n0jboWh.css",
+    "file": "assets/app-Dg6Ddy_M.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-CKdmXFyZ.js",
+    "file": "assets/app-s-4Hp0vO.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
     "css": [
-      "assets/app-3RadPZei.css"
+      "assets/app-C_aGWcMD.css"
     ],
     "assets": [
       "assets/inter-latin-300-normal-BVlfKGgI.woff2",
@@ -202,7 +218,11 @@
       "assets/roboto-latin-700-normal-BZpUvMxY.woff2",
       "assets/roboto-latin-700-normal-YuyVweIx.woff",
       "assets/roboto-slab-latin-400-normal-DwurWVj7.woff2",
-      "assets/roboto-slab-latin-400-normal-wzK1bUc4.woff"
+      "assets/roboto-slab-latin-400-normal-wzK1bUc4.woff",
+      "assets/lexend-deca-latin-300-normal-7QFfYKji.woff2",
+      "assets/lexend-deca-latin-300-normal-HuUv6go_.woff",
+      "assets/lexend-deca-latin-500-normal-YJdqj_n8.woff2",
+      "assets/lexend-deca-latin-500-normal-B5ZwwtUR.woff"
     ]
   }
 }

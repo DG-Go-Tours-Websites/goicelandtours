@@ -43,11 +43,14 @@
         'bolt' => '<path d="M13 2L5 14h6l-1 8 8-12h-6l1-8z"/>',
         'lock' => '<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
         'phone' => '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+        'phone-solid' => '<path d="M6.6 2.5l2.9-.7c.6-.1 1.200.2 1.4.8l1.4 3.3c.2.5.1 1.100-.4 1.5L10.200 9a12 12 0 0 0 4.8 4.8l1.600-1.700c.4-.4 1-.6 1.5-.4l3.3 1.4c.6.2.9.8.8 1.4l-.7 2.9c-.1.6-.7 1.100-1.3 1.100C10.800 18.500 5.500 13.200 5.500 3.800c0-.6.5-1.200 1.100-1.300z" fill="currentColor" stroke="none"/>',
         'mail' => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
         'group' => '<circle cx="8" cy="9" r="2.5"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19c0-2.8 2.2-5 5-5s5 2.2 5 5M13 15.5c.8-.9 1.8-1.5 3-1.5 2.8 0 5 2.2 5 5"/>',
     ];
     $svg = $paths[$name] ?? null;
+    // 24px unless the caller sizes it: a default class alongside the caller's would win in the stylesheet.
+    $size = preg_match('/(^|\s)!?h-/', (string) $attributes->get('class')) ? '' : 'h-6 w-6';
 @endphp
 @if ($svg)
-<svg {{ $attributes->merge(['class' => 'h-6 w-6']) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{!! $svg !!}</svg>
+<svg {{ $attributes->merge(['class' => $size]) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{!! $svg !!}</svg>
 @endif

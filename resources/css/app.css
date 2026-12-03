@@ -35,10 +35,11 @@
     --font-alt: 'Roboto', 'Inter', sans-serif;                            /* intro bullet lists, quotes */
     --font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; /* quiz, package lists, itinerary days */
     --font-serif: 'Roboto Slab', ui-serif, Georgia, serif;
+    --font-quote: 'Lexend Deca', 'Inter', sans-serif;                    /* category pages: "More Info" and traveller quotes */
     --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
 
     /* Layout */
-    --container-site: 1390px;   /* every page section: use max-w-site */
+    --container-site: 1510px;   /* every page section: use max-w-site with lg:px-[60px], giving 1390px of content */
 }
 
 @layer base {
@@ -91,6 +92,90 @@
     .a-table { @apply w-full text-left text-sm; }
     .a-table th { @apply border-b bg-brand-tint px-3 py-2 font-semibold text-brand-navy; }
     .a-table td { @apply border-b px-3 py-2 align-top; }
+}
+
+/*
+ * Phones: rows that become swipeable, as on the reference. Set --m-w for the width of one item.
+ * .m-swipe-flat is for grids whose pictures sit inside column wrappers. x-dots adds the bars underneath.
+ */
+.m-dots { display: none; }
+@media (max-width: 767.98px) {
+    .m-swipe { position: relative; display: flex; flex-wrap: nowrap; gap: var(--m-gap, .875rem); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .m-swipe::-webkit-scrollbar { display: none; }
+    .m-swipe > * { flex: 0 0 var(--m-w, 76%); min-width: 0; margin-block: 0; scroll-snap-align: start; }
+    .m-swipe-flat > div { display: contents; }
+    .m-swipe-flat figure { flex: 0 0 var(--m-w, 76%); height: 300px; scroll-snap-align: start; }
+    .m-dots { display: flex; justify-content: center; gap: .5rem; margin-top: .5rem; }
+    .m-dots button { width: 2.25rem; padding-block: .6rem; }
+    .m-dots button::before { content: ''; display: block; height: 4px; background: currentColor; opacity: .25; }
+    .m-dots button[aria-current='true']::before { background: var(--color-brand-cta); opacity: 1; }
+}
+
+/* Carousels can be dragged with the mouse; snapping is paused while dragging so the row follows the pointer. */
+@media (hover: hover) and (min-width: 768px) {
+    .drag-track { cursor: grab; }
+    .drag-track.is-dragging { cursor: grabbing; user-select: none; scroll-snap-type: none; }
+    .drag-track.is-dragging * { cursor: grabbing; }
+}
+.drag-track.is-dragging { scroll-snap-type: none; }
+
+/*
+ * "Get Quote" pop-up: fields in two columns (reCAPTCHA beside the button) so the whole form fits the screen.
+ * It can still scroll as a last resort, e.g. a phone held sideways or several error messages at once.
+ */
+.quote-popup .qf-names { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.quote-popup .qp-fields { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.quote-popup .qp-fields > * { grid-column: 1 / -1; min-width: 0; margin-block: 0; }
+.quote-popup .qp-fields > .qf-half { grid-column: span 1; }
+.quote-popup input:not([type="checkbox"]), .quote-popup select { height: 2.75rem; padding-block: .5rem; }
+.quote-popup textarea { height: 3.5rem; padding-block: .5rem; resize: none; }
+.quote-popup .qs-consent label { font-size: 11px; line-height: 1.4; }
+.quote-popup .qs-consent input { margin-top: .125rem; width: 1.125rem; height: 1.125rem; }
+.quote-popup .qs-captcha [x-ref="captcha"] { min-height: 78px; }
+.quote-popup .qs-send { height: 2.75rem; font-size: 1.0625rem; }
+@media (min-width: 640px) {
+    .quote-popup .qp-fields > .qf-half-wide { grid-column: span 1; }
+    .quote-popup .qp-fields > .qs-captcha { grid-column: 1; }
+    .quote-popup .qp-fields > .qs-send { grid-column: 2; align-self: center; height: 3.25rem; }
+    .quote-popup .qs-consent label { font-size: 12px; }
+}
+/* Short screens: tighter fields, and the logo gives up its space. */
+@media (max-height: 760px) {
+    .quote-popup input:not([type="checkbox"]), .quote-popup select { height: 2.5rem; }
+    .quote-popup textarea { height: 2.75rem; }
+    .quote-popup .qp-fields { gap: .375rem; }
+    .quote-popup .qf-names { gap: .375rem; }
+}
+@media (max-width: 639.98px) and (max-height: 760px), (max-height: 620px) {
+    .quote-popup .qp-logo { display: none; }
+    .quote-popup .qs-captcha [x-ref="captcha"] { min-height: 63px; height: 63px; transform: scale(.8); transform-origin: left top; }
+}
+
+/* Small phones: tighter fields and text, so the form still fits. */
+@media (max-width: 639.98px) and (max-height: 760px) {
+    .quote-popup input:not([type="checkbox"]), .quote-popup select { height: 2.375rem; padding-inline: .625rem; }
+    .quote-popup select { padding-right: 1.75rem; }
+    .quote-popup .qf-half select { font-size: .8125rem; padding-left: .5rem; padding-right: 1.5rem; }
+    .quote-popup select + svg { right: .25rem; width: 1.25rem; height: 1.25rem; }
+    .quote-popup textarea { height: 2.25rem; padding-inline: .625rem; }
+    .quote-popup .qs-consent label { font-size: 10.5px; line-height: 1.35; }
+    .quote-popup .qs-send { height: 2.375rem; }
+    .quote-popup .qp-title { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 16px; line-height: 20px; }
+    .quote-popup { padding-bottom: .625rem; }
+}
+
+/* Tablets and computers: a roomier pop-up whose sizes follow the screen height, so it grows without needing to scroll. */
+@media (min-width: 640px) and (min-height: 560px) {
+    .quote-popup { padding: clamp(.75rem, 2.4vh, 1.5rem) 3rem clamp(1rem, 3vh, 2rem); }
+    .quote-popup .qp-logo { height: clamp(52px, 9vh, 66px); }
+    .quote-popup .qp-title { font-size: clamp(1.625rem, 4.4vh, 2rem); line-height: 1.25; }
+    .quote-popup .qp-fields, .quote-popup .qf-names { gap: clamp(.5rem, 1.5vh, .75rem); }
+    .quote-popup input:not([type="checkbox"]), .quote-popup select { height: clamp(2.625rem, 6.9vh, 3.375rem); padding-inline: 1.125rem; font-size: 1.0625rem; }
+    .quote-popup select { padding-right: 3rem; }
+    .quote-popup textarea { height: clamp(2.75rem, 8.5vh, 5rem); padding: .75rem 1.125rem; font-size: 1.0625rem; }
+    .quote-popup .qs-consent label { font-size: .8125rem; line-height: 1.45; }
+    .quote-popup .qp-fields > .qs-send { height: clamp(3rem, 8vh, 3.75rem); font-size: 1.1875rem; }
+    .quote-popup .qp-title.qp-long { font-size: clamp(1.1875rem, 2.8vh, 1.5rem); } /* package names run long */
 }
 
 /* Home page helpers */

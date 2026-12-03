@@ -19,7 +19,7 @@ class HomeController extends Controller
             'quizSteps' => QuizStep::active()->with('options')->get(),
             'tourTypes' => $tourTypes,
             // One carousel per tour type, as on the reference site.
-            'groups' => $tourTypes->mapWithKeys(fn ($t) => [$t->slug => Package::published()->with('tourType')->where('tour_type_id', $t->id)->take(6)->get()]),
+            'groups' => $tourTypes->mapWithKeys(fn ($t) => [$t->slug => Package::published()->with('tourType')->where('tour_type_id', $t->id)->get()]),
             'ticker' => Package::published()->take(9)->pluck('title'),
             'testimonials' => Testimonial::active()->get(),
             'articles' => Page::where('slug', 'like', 'blog/%')->orderByDesc('created_at')->orderBy('id')->take(3)->get(),

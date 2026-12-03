@@ -14,11 +14,11 @@
 @endphp
 
 {{-- 1. HERO: aurora background, centred message, quiz card, rating pill and a ticker of popular packages --}}
-<section class="relative isolate overflow-hidden bg-brand-navy pt-32 text-center text-white lg:pt-[168px]">
+<section class="relative isolate overflow-hidden bg-brand-navy pt-20 text-center text-white md:pt-32 lg:pt-[168px]">
     <x-ref-image :path="$ref('hero')" :eager="true" class="absolute inset-0 -z-20 h-full w-full" aria-hidden="true" />
     <div class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-navy/45 via-brand-navy/10 to-brand-navy/70"></div>
     <div class="mx-auto max-w-site px-4 pb-10 lg:px-14">
-        <ul class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[12px] font-normal uppercase leading-[21px] tracking-[0.5px] text-white/90 sm:text-[14px]">
+        <ul class="hidden flex-wrap items-center justify-center gap-x-6 gap-y-2 text-[12px] font-normal uppercase leading-[21px] tracking-[0.5px] text-white/90 sm:text-[14px] md:flex">
             <li class="flex items-center gap-2"><x-icon name="pin" class="h-4 w-4" />214 Tour Locations</li>
             <li class="hidden h-4 w-px bg-white/60 sm:block" aria-hidden="true"></li>
             <li class="flex items-center gap-2"><x-icon name="route" class="h-4 w-4" />149 PRIVATE Tours</li>
@@ -34,10 +34,10 @@
         <div class="mt-6"><x-quiz-card :steps="$quizSteps" /></div>
 
         <p class="mt-10 text-[22px] font-bold capitalize leading-[22px] text-white lg:text-[32px] lg:leading-8">Search 100s Of Deals Now</p>
-        <div class="mx-auto mt-5 inline-flex flex-wrap items-center justify-center gap-x-6 gap-y-1 rounded-xl bg-white/20 px-6 py-3 backdrop-blur">
-            <img src="{{ asset('images/ref/home/google-white.webp') }}" alt="Google" width="120" height="42" class="h-[42px] w-auto">
-            <img src="{{ asset('images/ref/home/stars-white.webp') }}" alt="5 stars" width="117" height="20" class="h-5 w-auto">
-            <span class="font-system text-[12px] font-bold leading-[18px] sm:text-[14px]">Excellent • 192+ reviews</span>
+        <div class="mx-auto mt-5 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-xl bg-white/20 px-4 py-2 backdrop-blur md:gap-x-6 md:px-6 md:py-3">
+            <img src="{{ asset('images/ref/home/google-white.webp') }}" alt="Google" width="120" height="42" class="h-6 w-auto md:h-[42px]">
+            <img src="{{ asset('images/ref/home/stars-white.webp') }}" alt="5 stars" width="117" height="20" class="h-3 w-auto md:h-5">
+            <span class="font-system text-[11px] font-bold leading-[18px] md:text-[14px]">Excellent • 192+ reviews</span>
         </div>
     </div>
     {{-- Ticker of popular packages (decorative; hidden from assistive tech, paused for reduced motion) --}}
@@ -51,7 +51,7 @@
 </section>
 
 {{-- 2. TRUST ROW --}}
-<section class="bg-brand-grey py-12 lg:py-[63px]">
+<section class="hidden bg-brand-grey py-12 md:block lg:py-[63px]">
     <ul class="mx-auto grid max-w-site gap-10 px-4 text-center md:grid-cols-3 lg:px-14">
         @foreach ([['bus', 'Prioritizing Your Safety', 'Your safety is our top priority. Every tour meets the highest safety standards for your peace of mind.'], ['badge', 'Expertly Certified Guides', 'Our guides are fully trained and certified in first aid and safety protocols for your protection.'], ['coin', 'Unbeatable Offers', 'Our packages are budget-friendly and packed with fun, ensuring you enjoy every moment.']] as [$icon, $title, $text])
             <li>
@@ -70,7 +70,11 @@
         <div>
             @php $introTitle = $s('intro_title', 'Iceland Getaways, Vacation Packages & Tours'); $first = strtok($introTitle, ' '); @endphp
             <h2 class="t-h2-md"><span class="text-brand-primary">{{ $first }}</span> {!! str_replace('Getaways, ', 'Getaways,<br class="hidden lg:block"> ', e(trim(substr($introTitle, strlen($first))))) !!}</h2>
-            <div class="t-lead mt-5">
+            <div class="t-lead mt-5 space-y-5 md:hidden">
+                <p>Explore Iceland with personalized travel packages designed around your style, budget, and schedule. From budget adventures to luxury escapes, our local Icelandic team shares insider knowledge, hidden gems, and iconic sights.</p>
+                <p>Solo trip or group adventure—your unforgettable Iceland journey starts here.</p>
+            </div>
+            <div class="t-lead mt-5 hidden md:block">
                 <p>{{ $s('intro_p1', 'Discover Iceland like a local with Go Iceland Tours! We specialize in personalized travel packages, from budget adventures to luxury escapes, tailored to your style and budget.') }}</p>
                 <p>{{ $s('intro_p2', 'Our Icelandic team brings insider knowledge of hidden gems and iconic sites for an unforgettable experience.') }}</p>
                 <p><a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="{{ $open('header_modal', 'Plan your dream trip') }}" class="text-brand-primary underline">Click here to plan your dream trip</a> today!</p>
@@ -86,7 +90,7 @@
 <section class="bg-brand-grey py-[50px] lg:py-[90px]" id="tour-types">
     <div class="mx-auto max-w-site px-4 lg:px-[60px]">
         <h2 class="t-h2 mb-10 text-center">Choose A Category</h2>
-        <div class="grid gap-8 md:grid-cols-3">
+        <div class="m-swipe grid gap-8 md:grid-cols-3" x-data x-dots>
             @foreach ($tourTypes as $type)
                 <article class="flex flex-col overflow-hidden rounded-lg bg-white shadow-md">
                     <div class="relative">
@@ -104,9 +108,11 @@
                         @endif
                         <hr class="my-4 border-gray-300">
                         <p class="flex-1 font-lead text-[14px] font-light leading-[21px] text-[#021322] lg:text-[16px]">{{ $type->summary }}</p>
-                        <a href="{{ route('tour-types.show', $type->slug) }}" class="mt-7 inline-flex items-center gap-2 text-[15px] font-medium leading-[15px] text-brand-primary">More Info <x-icon name="arrow-right" class="h-4 w-4" /><span class="sr-only"> about {{ $type->name }} tours</span></a>
-                        <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="{{ $open('header_modal', 'Get a Quote: '.$type->name) }}" class="mt-10 block rounded-[5px] bg-brand-cta p-[15px] text-center text-[16px] leading-6 text-white hover:brightness-110 lg:text-[20px]">Get a Quote</a>
-                        <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="{{ $open('ask_question', 'Ask Us a Question: '.$type->name) }}" class="mt-3 block rounded-[5px] border border-brand-cta p-[14px] text-center text-[16px] leading-6 text-brand-cta hover:bg-brand-cta hover:text-white lg:text-[20px]">Ask Us A Question</a>
+                        <div class="max-md:mt-5 max-md:flex max-md:flex-row-reverse max-md:items-center max-md:justify-between max-md:gap-3">
+                        <a href="{{ route('tour-types.show', $type->slug) }}" class="max-md:!mt-0 mt-7 inline-flex items-center gap-2 text-[15px] font-medium leading-[15px] text-brand-primary">More Info <x-icon name="arrow-right" class="h-4 w-4" /><span class="sr-only"> about {{ $type->name }} tours</span></a>
+                        <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="{{ $open('header_modal', 'Get a Quote: '.$type->name) }}" class="max-md:!mt-0 max-md:!px-5 max-md:!py-2.5 mt-10 block rounded-[5px] bg-brand-cta p-[15px] text-center text-[16px] leading-6 text-white hover:brightness-110 lg:text-[20px]">Get a Quote</a>
+                        <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="{{ $open('ask_question', 'Ask Us a Question: '.$type->name) }}" class="max-md:hidden mt-3 block rounded-[5px] border border-brand-cta p-[14px] text-center text-[16px] leading-6 text-brand-cta hover:bg-brand-cta hover:text-white lg:text-[20px]">Ask Us A Question</a>
+                        </div>
                     </div>
                 </article>
             @endforeach
@@ -120,7 +126,11 @@
         <x-ref-image :path="$ref('intro_2')" alt="Tours all over Iceland" sizes="(min-width:1024px) 580px, 100vw" class="aspect-[676/440] w-full" />
         <div>
             <h2 class="t-h2-sm capitalize"><span class="text-brand-primary">Cheap Tours And Packages</span> Getaways,<br class="hidden lg:block"> All Over Iceland To Suit All Tastes</h2>
-            <div class="t-lead mt-5 space-y-[22px]">
+            <div class="t-lead mt-5 space-y-5 md:hidden">
+                <p>Explore Iceland’s legendary landscapes, Viking heritage, and natural wonders—from volcanic fields and black sand beaches to charming towns and the magical Northern Lights.</p>
+                <p>Whether you seek adventure, romance, history, or a journey into your Nordic roots, Iceland offers an unforgettable experience.</p>
+            </div>
+            <div class="t-lead mt-5 space-y-[22px] max-md:hidden">
                 <p>Iceland is a land of myths, Vikings, and breathtaking landscapes. From lava fields to the northern lights, it offers both thrilling adventures and serene escapes.</p>
                 <p>Our tours cover it all—volcanic wonders, black sand beaches, charming towns, and vibrant cities that blend seamlessly with untamed nature. Whether you seek history, romance, or adventure, Iceland delivers an unforgettable experience.</p>
                 <p>For those with Nordic roots, Iceland is more than a destination—it’s a journey into your heritage. Explore the land of fire and ice and create memories that will last a lifetime.</p>
@@ -140,10 +150,11 @@
             @php
                 $list = $groups[$type->slug] ?? collect();
                 $flip = $loop->even; // rows alternate: banner left, then banner right, as on the reference
+                $slides = $list->take(6); // as on the reference: six in the wide-screen carousel, every package in the phone pages
             @endphp
             @continue($list->isEmpty())
-            <div class="mt-12 grid gap-6 {{ $loop->first ? '' : 'lg:mt-[170px]' }} {{ $flip ? 'lg:grid-cols-[minmax(0,7.5fr)_minmax(0,3fr)]' : 'lg:grid-cols-[minmax(0,3fr)_minmax(0,7.5fr)]' }}" x-data="carousel({{ $list->count() }})">
-                <a href="{{ route('tour-types.show', $type->slug) }}" class="group relative flex min-h-[320px] flex-col items-center justify-end overflow-hidden bg-brand-navy p-8 text-center text-white lg:min-h-full {{ $flip ? 'lg:order-last' : '' }}">
+            <div class="mt-12 grid gap-6 {{ $loop->first ? '' : 'lg:mt-[170px]' }} {{ $flip ? 'lg:grid-cols-[minmax(0,7.5fr)_minmax(0,3fr)]' : 'lg:grid-cols-[minmax(0,3fr)_minmax(0,7.5fr)]' }}" x-data="carousel({{ $slides->count() }})">
+                <a href="{{ route('tour-types.show', $type->slug) }}" class="group relative flex min-h-[190px] flex-col md:min-h-[320px] items-center justify-end overflow-hidden bg-brand-navy p-5 text-center text-white md:p-8 lg:min-h-full {{ $flip ? 'lg:order-last' : '' }}">
                     <x-ref-image :path="$ref('tile_'.$type->slug)" class="absolute inset-0 h-full w-full transition duration-500 group-hover:scale-105" aria-hidden="true" />
                     <span class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/30"></span>
                     <img src="{{ asset('images/ref/banner-icon-'.$type->slug.'.webp') }}" alt="" loading="lazy" class="relative mx-auto h-16 w-auto brightness-0 invert">
@@ -151,19 +162,31 @@
                     <span class="relative mt-5 text-[18px] font-medium leading-5 text-brand-tint-2 lg:text-[22px] lg:leading-6">{{ $groupBlurb[$type->slug] ?? '' }}</span>
                 </a>
                 <div class="relative min-w-0" @mouseenter="hover = true" @mouseleave="hover = false" @focusin="hover = true" @focusout="hover = false" @touchstart.passive="stop()">
-                    <div x-ref="track" @scroll.passive="sync()" class="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-3" tabindex="0" role="group" aria-label="{{ $type->name }} packages">
-                        @foreach ($list as $package)
-                            <div class="w-full shrink-0 snap-start sm:w-[calc(50%-12px)]"><x-package-card :package="$package" :gps="true" :full="$type->slug !== 'self-drive'" /></div>
+                    <div x-ref="track" @scroll.passive="sync()" class="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-3 max-md:flex-col max-md:overflow-visible" tabindex="0" role="group" aria-label="{{ $type->name }} packages">
+                        @foreach ($slides as $package)
+                            <div class="w-full shrink-0 snap-start md:w-[calc(50%-12px)]" :class="mpage !== {{ intdiv($loop->index, 3) + 1 }} && 'max-md:hidden'"><x-package-card :package="$package" :gps="true" :full="$type->slug !== 'self-drive'" /></div>
                         @endforeach
+                        {{-- Phone pages only: the packages beyond the carousel's six (after them in order, since the copies are hidden on phones). --}}
+                        @php $more = $list->slice(6)->values(); @endphp
                         {{-- Copies of the first two cards so the loop runs on without a jump; hidden from keyboard and screen readers. --}}
                         @foreach ($list->take(2) as $package)
-                            <div class="w-full shrink-0 snap-start sm:w-[calc(50%-12px)]" aria-hidden="true" inert><x-package-card :package="$package" :gps="true" :full="$type->slug !== 'self-drive'" /></div>
+                            <div class="w-full shrink-0 snap-start max-md:hidden md:w-[calc(50%-12px)]" aria-hidden="true" inert><x-package-card :package="$package" :gps="true" :full="$type->slug !== 'self-drive'" /></div>
+                        @endforeach
+                        @foreach ($more as $package)
+                            <div class="w-full shrink-0 snap-start md:hidden" :class="mpage !== {{ intdiv($loop->index + 6, 3) + 1 }} && 'max-md:hidden'"><x-package-card :package="$package" :gps="true" :full="$type->slug !== 'self-drive'" /></div>
                         @endforeach
                     </div>
                     <button type="button" @click="stop(); move(-1)" class="absolute -left-4 top-24 hidden h-12 w-12 items-center justify-center rounded-full bg-brand-navy/80 text-white shadow hover:bg-brand-navy lg:flex" aria-label="Previous package"><x-icon name="arrow-left" class="h-6 w-6" /></button>
                     <button type="button" @click="stop(); move(1)" class="absolute -right-4 top-24 hidden h-12 w-12 items-center justify-center rounded-full bg-brand-navy/80 text-white shadow hover:bg-brand-navy lg:flex" aria-label="Next package"><x-icon name="arrow-right" class="h-6 w-6" /></button>
-                    <div class="mt-2 flex justify-center gap-2 sm:gap-3">
-                        @foreach ($list as $package)
+                    @if ($list->count() > 3)
+                        <div class="mt-3 flex justify-center gap-3 md:hidden">
+                            @for ($n = 1; $n <= ceil($list->count() / 3); $n++)
+                                <button type="button" @click="mpage = {{ $n }}" :aria-current="mpage === {{ $n }}" :class="mpage === {{ $n }} ? 'text-brand-navy' : 'text-brand-cta'" class="px-2 py-1 text-[16px]" aria-label="Packages page {{ $n }}">{{ $n }}</button>
+                            @endfor
+                        </div>
+                    @endif
+                    <div class="mt-2 flex justify-center gap-2 max-md:hidden sm:gap-3">
+                        @foreach ($slides as $package)
                             <button type="button" @click="stop(); go({{ $loop->index }})" class="group/bar w-full max-w-20 py-2" aria-label="Show package {{ $loop->iteration }}: {{ $package->title }}" :aria-current="page === {{ $loop->index }}">
                                 <span class="block h-1.5 transition-colors" :class="page === {{ $loop->index }} ? 'bg-brand-cta' : 'bg-brand-cta/20 group-hover/bar:bg-brand-cta/50'"></span>
                             </button>
@@ -193,11 +216,11 @@
         <h2 class="mt-6 text-[25px] font-semibold leading-[38px] !text-white lg:text-[40px] lg:leading-[60px]">{!! nl2br(e($s('cta_title', "Embark on Your Next Adventure
 Book Your Dream Tour Today!"))) !!}</h2>
         <p class="mt-3 text-white/90">{{ $s('cta_text', '') }}</p>
-        <dl class="mx-auto mt-10 grid max-w-[1020px] grid-cols-2 gap-[22px] sm:grid-cols-4">
+        <dl class="mx-auto mt-10 grid max-w-[1020px] grid-cols-4 gap-2 md:gap-[22px]">
             @foreach ([[214, 'Iceland Locations'], [149, 'Private Tours'], [12, 'Personal Advisors'], [7, 'Days Support']] as [$n, $label])
-                <div class="rounded-xl border-2 border-white px-3 py-5" x-data="countUp({{ $n }})" x-init="start()">
-                    <dd class="text-[40px] font-bold leading-[48px] lg:text-[48px] lg:leading-[58px]" x-text="shown">{{ $n }}</dd>
-                    <dt class="mx-auto mt-[5px] max-w-[110px] font-lead text-[14px] font-light uppercase leading-[19px] lg:text-[16px]">{{ $label }}</dt>
+                <div class="rounded-xl border-2 border-white px-1 py-5 max-md:flex max-md:min-h-[180px] max-md:flex-col max-md:justify-center md:px-3" x-data="countUp({{ $n }})" x-init="start()">
+                    <dd class="text-[22px] font-bold leading-[30px] md:text-[40px] md:leading-[48px] lg:text-[48px] lg:leading-[58px]" x-text="shown">{{ $n }}</dd>
+                    <dt class="mx-auto mt-[5px] max-w-[110px] font-lead text-[10px] font-light uppercase leading-[14px] md:text-[14px] md:leading-[19px] lg:text-[16px]">{{ $label }}</dt>
                 </div>
             @endforeach
         </dl>
@@ -211,7 +234,7 @@ Book Your Dream Tour Today!"))) !!}</h2>
         <h2 class="t-h2 mx-auto max-w-5xl text-center">A Lifetime Experience. Fulfill your Bucket List!</h2>
         <p class="mx-auto mt-5 max-w-3xl text-center font-lead text-[14px] font-light leading-[22px] text-[#021a29] lg:text-[20px] lg:leading-[26px]">At Go Iceland Tours, we take pride in our deep connection to Iceland. Our passionate local guides go beyond the ordinary—uncovering hidden gems, sharing captivating stories, and bringing Iceland’s history, culture, and landscapes to life. Experience the authentic Iceland that only locals can offer!</p>
         {{-- [picture number, name, tall?] per column --}}
-        <div class="mt-10 grid gap-5 md:grid-cols-3">
+        <div class="m-swipe m-swipe-flat mt-10 grid gap-5 md:grid-cols-3" x-data x-dots="figure">
             @foreach ([[[0, 'Northern Sky', false], [1, 'Borgarfjörður', true]], [[2, 'Höfn', true], [3, 'Blue Lagoon', false]], [[4, 'JÖKULSÁRLÓN', false], [5, 'Egilsstaðir', true]]] as $column)
                 <div class="flex flex-col gap-6">
                     @foreach ($column as [$i, $label, $tall])
@@ -271,7 +294,7 @@ Book Your Dream Tour Today!"))) !!}</h2>
 
 {{-- 12. ARTICLES --}}
 @if ($articles->isNotEmpty())
-<section class="bg-[#f7f8fa] py-[50px] lg:py-[90px]">
+<section class="hidden bg-[#f7f8fa] py-[50px] md:block lg:py-[90px]">
     <div class="mx-auto max-w-site px-4 lg:px-[60px]">
         <h2 class="t-h2 mb-10 text-center">Our Articles</h2>
         <div class="grid gap-8 md:grid-cols-3">

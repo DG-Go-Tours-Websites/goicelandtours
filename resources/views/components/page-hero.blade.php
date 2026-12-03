@@ -12,9 +12,9 @@
     <div class="absolute inset-0 -z-10 bg-brand-navy/{{ $variant === 'plain' ? '45' : '35' }}"></div>
     <div class="mx-auto max-w-site px-4 {{ $variant === 'plain' ? 'py-20 lg:py-24' : 'pb-10 pt-12 lg:px-14 lg:pt-16' }}">
         @if ($variant === 'find')
-            <p class="font-display text-3xl font-bold uppercase leading-tight !text-white sm:text-5xl">Find the best value vacation<span class="block text-brand-cta">Trip to Iceland</span></p>
-            <h1 class="mx-auto mt-6 max-w-3xl font-display text-xl font-semibold !text-white sm:text-3xl">{{ $title }}</h1>
-            @if ($tagline)<p class="mt-2 font-display text-lg font-semibold">{{ $tagline }}</p>@endif
+            <p class="font-display text-[15px] font-bold uppercase leading-7 !text-white md:text-5xl md:leading-tight">Find the best value vacation<span class="block text-brand-cta">Trip to Iceland</span></p>
+            <h1 class="mx-auto mt-6 max-w-3xl font-display text-xl font-semibold !text-white max-md:sr-only md:text-3xl">{{ $title }}</h1>
+            @if ($tagline)<p class="mt-2 font-display text-lg font-semibold max-md:hidden">{{ $tagline }}</p>@endif
         @else
             <h1 class="text-[32px] font-bold uppercase leading-[40px] !text-white lg:text-[65px] lg:leading-[78px]">{{ $title }}</h1>
             @if ($subtitle)<p class="mt-2 text-lg">{{ $subtitle }}</p>@endif
@@ -22,7 +22,7 @@
         @endif
         @if ($variant !== 'plain' && $quizSteps)
             <div class="mt-6"><x-quiz-card :steps="$quizSteps" /></div>
-            @if ($variant === 'title')<p class="mt-8 text-[26px] font-bold uppercase leading-9 text-white lg:text-[40px] lg:leading-[65px]">Search 100s of deals now</p>@endif
+            @if ($variant === 'title')<p class="mt-8 text-[20px] font-bold uppercase leading-9 text-white md:text-[26px] lg:text-[40px] lg:leading-[65px]">Search 100s of deals now</p>@endif
         @endif
     </div>
 </section>

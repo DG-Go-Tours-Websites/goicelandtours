@@ -1,9 +1,9 @@
 @extends('layouts.app')
 @section('content')
 @php $ty = \App\Support\Reference::all()['thank_you'] ?? null; @endphp
-<section class="py-16">
+<section class="py-16 max-md:pt-0">
     <div class="mx-auto max-w-4xl px-4 text-center">
-        <h1 class="text-3xl font-semibold text-brand-navy sm:text-4xl">{{ $ty['title'] ?? 'Thank you for your enquiry' }}</h1>
+        <h1 class="text-3xl font-semibold text-brand-navy max-md:-mx-4 max-md:bg-brand-primary max-md:px-4 max-md:py-4 max-md:text-[18px] max-md:!text-white sm:text-4xl">{{ $ty['title'] ?? 'Thank you for your enquiry' }}</h1>
         @forelse ($ty['paragraphs'] ?? [] as $p)<p class="mt-4 text-lg">{{ $p }}</p>@empty<p class="mt-4 text-lg">One of our Iceland travel experts will be in touch shortly with your tailored quote.</p>@endforelse
         <p class="mt-4">Need us sooner? Call <a class="font-medium text-brand-primary underline" href="tel:{{ $site['phone_href'] }}">{{ $site['phone'] }}</a>.</p>
     </div>

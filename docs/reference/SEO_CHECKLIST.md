@@ -43,5 +43,5 @@ No horizontal scrolling at 360, 768 and 1280 px (checked on home, packages, a pa
 - [ ] Send a test enquiry end to end: saved, staff email received, GHL contact created, Thank You page, conversion counted.
 
 ## Google Ads landing-page notes
-Message match (H1 and quiz question), one clear call to action, click-to-call in the bottom consult bar and mobile menu, trust signals above the fold, minimal navigation clutter.
+Message match (H1 and quiz question), one clear call to action, click-to-call in the mobile menu and, outside the home and landing pages (as on the reference), the bottom consult bar, trust signals above the fold, minimal navigation clutter.
 Be aware: Google Ads policy requires claims (prices, "hours left", "people booked this month", review counts) to be true and verifiable.

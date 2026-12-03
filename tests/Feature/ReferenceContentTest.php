@@ -32,6 +32,28 @@ class ReferenceContentTest extends TestCase
         }
     }
 
+    public function test_the_consult_bar_follows_the_reference(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        foreach (['/', '/northern-lights-tour', '/luxury-tours'] as $url) {
+            $this->get($url)->assertOk()->assertDontSee('Consult with our Travel Specialists');
+        }
+        foreach (['/self-drive', '/package/iceland-grand-loop', '/about-us'] as $url) {
+            $this->get($url)->assertOk()->assertSee('Consult with our Travel Specialists');
+        }
+    }
+
+    public function test_the_home_page_lists_every_package(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+
+        $page = $this->get('/')->assertOk();
+        foreach (\App\Models\Package::published()->pluck('slug') as $slug) {
+            $page->assertSee(route('packages.show', $slug), false);
+        }
+    }
+
     public function test_every_referenced_picture_exists(): void
     {
         preg_match_all('#images/ref/[a-z0-9\-]+\.webp#', json_encode(Reference::all(), JSON_UNESCAPED_SLASHES), $m);

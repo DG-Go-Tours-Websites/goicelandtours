@@ -31,7 +31,7 @@
 </section>
 
 <div class="bg-brand-navy pb-16">
-    <div class="relative z-10 mx-auto -mt-14 max-w-site space-y-4 px-3">
+    <div class="relative z-10 mx-auto -mt-14 max-w-[1390px] space-y-4 px-3">
 
         {{-- PACKAGE INCLUDES + SPECIAL OFFER --}}
         <section class="rounded-2xl bg-white p-6 sm:p-10">
@@ -71,11 +71,11 @@
         {{-- DETAILED ITINERARY --}}
         <section class="rounded-2xl bg-white p-6 sm:p-10">
             <h2 class="text-center text-[30px] leading-[45px] !text-black lg:text-[40px] lg:leading-[60px]">Detailed Itinerary</h2>
-            @if ($package->summary)<p class="mt-5 text-[18px] font-medium leading-[23px] text-[#05140b] lg:text-[20px] lg:leading-8">{{ $package->summary }}</p>@endif
+            @if ($package->summary)<p class="mt-5 text-[18px] font-medium leading-[23px] text-[#05140b] max-md:text-center lg:text-[20px] lg:leading-8">{{ $package->summary }}</p>@endif
             @if ($package->description)<div class="prose-content mt-4 space-y-3 leading-relaxed text-brand-ink [&_h2]:text-2xl [&_h3]:text-xl [&_ul]:list-disc [&_ul]:pl-6">{!! $package->description !!}</div>@endif
             <div class="relative mt-5 overflow-hidden rounded-3xl">
-                @if ($package->banner_image)<x-ref-image :path="$package->banner_image" :alt="$package->title" sizes="(min-width:1024px) 1200px, 100vw" class="aspect-[2/1] w-full" />
-                @else<x-package-image :package="$package" sizes="(min-width:1024px) 1200px, 100vw" class="aspect-[2/1] w-full" />@endif
+                @if ($package->banner_image)<x-ref-image :path="$package->banner_image" :alt="$package->title" sizes="(min-width:1024px) 1200px, 100vw" class="aspect-[7/8] w-full md:aspect-[2/1]" />
+                @else<x-package-image :package="$package" sizes="(min-width:1024px) 1200px, 100vw" class="aspect-[7/8] w-full md:aspect-[2/1]" />@endif
                 <div class="absolute inset-x-0 bottom-0 flex items-center gap-3 bg-gradient-to-t from-black/70 to-transparent p-6 text-white">
                     <x-icon name="pin" class="h-9 w-9" /><div><p class="text-[20px] font-semibold leading-7 lg:text-[25px] lg:leading-[38px]">{{ $package->title }}</p>@if ($package->nights)<p class="text-[18px] font-bold leading-[27px] lg:text-[25px] lg:leading-[38px]">({{ $package->nights }} Nights Tour)</p>@endif</div>
                 </div>

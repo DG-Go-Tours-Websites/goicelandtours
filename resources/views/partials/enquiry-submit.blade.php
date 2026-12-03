@@ -6,7 +6,7 @@
 </div>
 
 {{-- REQUIRED consent. Unticked by default. Exact wording is defined in App\Support\Consent. --}}
-<div>
+<div class="qs-consent">
     <div class="flex items-start gap-3">
         <input id="{{ $uid }}-consent" type="checkbox" name="consent" value="1" required aria-describedby="{{ $uid }}-consent-err"
                class="mt-1 h-5 w-5 shrink-0 rounded border-gray-400 text-brand-primary focus:outline-2 focus:outline-brand-primary">
@@ -19,7 +19,7 @@
 </div>
 
 {{-- reCAPTCHA v2 checkbox (explicit rendering, so several can live on one page, including in the modal). --}}
-<div>
+<div class="qs-captcha">
     <div x-ref="captcha" data-sitekey="{{ $siteKey }}"></div>
     @unless ($dynamic)
         <noscript>
@@ -36,8 +36,8 @@
     </div>
 </div>
 
-<p x-show="message" x-text="message" x-cloak class="rounded bg-red-50 p-3 text-sm text-red-800" role="alert"></p>
+<p x-show="message" x-text="message" x-cloak class="qs-message rounded bg-red-50 p-3 text-sm text-red-800" role="alert"></p>
 
-<button type="submit" :disabled="sending" class="w-full rounded bg-brand-cta px-5 py-3 font-medium text-white hover:brightness-110 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary">
+<button type="submit" :disabled="sending" class="qs-send w-full rounded bg-brand-cta px-5 py-3 font-medium text-white hover:brightness-110 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary">
     <span x-show="!sending">{{ $submitLabel ?? 'Send my enquiry' }}</span><span x-show="sending" x-cloak>Sending…</span>
 </button>

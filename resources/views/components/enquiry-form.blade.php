@@ -26,7 +26,7 @@
     <div x-show="done" x-cloak class="rounded bg-green-50 p-4 text-green-900" role="status">
         <strong>Thank you!</strong> Your enquiry has been sent. Taking you to the confirmation page…
     </div>
-    <div x-show="!done" class="{{ $layout === 'quote' ? 'space-y-2' : 'space-y-4' }}">
-        @include($layout === 'quote' ? 'partials.quote-fields' : 'partials.enquiry-fields', compact('uid', 'extras', 'dynamic', 'siteKey', 'consentCompany'))
+    <div x-show="!done" class="qp-fields {{ $layout === 'quote' ? 'space-y-2' : 'space-y-4' }}">
+        @include(['quote' => 'partials.quote-fields', 'contact' => 'partials.contact-fields'][$layout] ?? 'partials.enquiry-fields', compact('uid', 'extras', 'dynamic', 'siteKey', 'consentCompany'))
     </div>
 </form>
