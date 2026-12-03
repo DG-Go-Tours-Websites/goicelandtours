@@ -178,6 +178,25 @@
     .quote-popup .qp-title.qp-long { font-size: clamp(1.1875rem, 2.8vh, 1.5rem); } /* package names run long */
 }
 
+/* Last step of the home quiz, sized as on the reference. */
+.quiz-quote { text-align: left; }
+.quiz-quote > * + * { margin-top: .3125rem; }
+.quiz-quote .qs-consent { margin-top: .625rem; }
+.quiz-quote .qs-consent input { margin-top: .125rem; width: 1.125rem; height: 1.125rem; background: #f7f7f7; }
+.quiz-quote .qs-consent label { font-size: .8125rem; font-weight: 700; line-height: 1.3; color: #333; }
+.quiz-quote .qs-consent label a { color: #ffa500; font-weight: 700; }
+.quiz-quote .qs-consent label::after { content: " *"; color: #e80000; }
+.quiz-quote .qs-captcha { margin-top: 2rem; }
+.quiz-quote .qs-captcha [x-ref="captcha"] { min-height: 78px; }
+.quiz-quote .qs-send { margin-top: 1.125rem; height: 4.0625rem; border-radius: 0; font-size: 1.375rem; font-weight: 400; }
+@media (min-width: 640px) {
+    .quiz-quote .qs-consent label { font-size: .975rem; }
+}
+@media (min-width: 640px) {
+    .js #quiz { min-height: 250px; }
+}
+#quiz:has(.quiz-fields.is-visible) { padding-bottom: 2.5rem; }
+
 /* Package page enquiry form, sized as on the reference. */
 @media (min-width: 1024px) {
     .pkg-quote input:not([type="checkbox"]), .pkg-quote select { height: 2.875rem; padding-block: .5rem; }

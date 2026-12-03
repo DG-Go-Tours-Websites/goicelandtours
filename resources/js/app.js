@@ -34,7 +34,6 @@ Alpine.data('enquiryForm', enquiryForm);
 // Package carousel: moves one card at a time, loops, advances every 5s until the visitor interacts with it.
 Alpine.data('carousel', (count) => ({
     page: 0,
-    mpage: 1, // phones: page of a stacked list
     hover: false,
     stopped: false,
     visible: false,
@@ -69,10 +68,12 @@ Alpine.data('carousel', (count) => ({
                 track.classList.add('is-dragging');
             }
             moved = dx;
-            const loop = this.left(count);
             let x = startScroll - dx;
-            if (x < 0) { x += loop; startScroll += loop; }
-            if (x > loop) { x -= loop; startScroll -= loop; }
+            if (!this.narrow()) {
+                const loop = this.left(count);
+                if (x < 0) { x += loop; startScroll += loop; }
+                if (x > loop) { x -= loop; startScroll -= loop; }
+            }
             track.scrollLeft = x;
         });
         const release = () => {
@@ -91,22 +92,31 @@ Alpine.data('carousel', (count) => ({
         // A drag that ends on a link or button must not open it.
         track.addEventListener('click', (e) => { if (Math.abs(moved) >= 5) { e.preventDefault(); e.stopPropagation(); } moved = 0; }, true);
     },
-    left(i) { const c = this.$refs.track.children; return c[i].offsetLeft - c[0].offsetLeft; },
+    // Phones can show more cards than the wide-screen carousel (and no loop copies), so only visible ones count.
+    narrow() { return this.$refs.track.querySelector(':scope > [inert]')?.getClientRects().length === 0; },
+    items() { return [...this.$refs.track.children].filter((c) => c.getClientRects().length); },
+    left(i) { const c = this.items(); return c.length ? c[Math.min(i, c.length - 1)].offsetLeft - c[0].offsetLeft : 0; },
     index() { return Math.round(this.$refs.track.scrollLeft / this.left(1)); },
     scrollTo(i, behavior = 'smooth') { this.$refs.track.scrollTo({ left: this.left(i), behavior }); },
     go(i) { this.scrollTo(i); },
     move(step) {
-        if (!this.left(1)) return; // stacked on phones: nothing to slide
+        if (!this.left(1)) return; // a single card: nothing to slide
         let i = this.index();
+        if (this.narrow()) { // no copies here: wrap round at either end
+            const n = this.items().length;
+            this.scrollTo((i + step + n) % n);
+            return;
+        }
         // Going back from the first card: jump to its copy at the end, then slide.
         if (step < 0 && i === 0) { i = count; this.scrollTo(i, 'instant'); }
         if (step > 0 && i >= count) { i -= count; this.scrollTo(i, 'instant'); }
         requestAnimationFrame(() => this.scrollTo(i + step));
     },
     sync() {
-        this.page = this.index() % count;
+        const narrow = this.narrow();
+        this.page = narrow ? this.index() : this.index() % count;
         clearTimeout(this.settle);
-        if (this.dragging) return;
+        if (this.dragging || narrow) return;
         this.settle = setTimeout(() => { if (this.index() >= count) this.scrollTo(this.index() - count, 'instant'); }, 200);
     },
 }));

@@ -90,27 +90,27 @@
 <section class="bg-brand-grey py-[50px] lg:py-[90px]" id="tour-types">
     <div class="mx-auto max-w-site px-4 lg:px-[60px]">
         <h2 class="t-h2 mb-10 text-center">Choose A Category</h2>
-        <div class="m-swipe grid gap-8 md:grid-cols-3" x-data x-dots>
+        <div class="m-swipe grid gap-8 max-md:-mx-4 max-md:scroll-px-4 max-md:px-4 max-md:pb-2 max-md:[--m-w:86%] md:grid-cols-3" x-data x-dots>
             @foreach ($tourTypes as $type)
-                <article class="flex flex-col overflow-hidden rounded-lg bg-white shadow-md">
+                <article class="flex flex-col overflow-hidden rounded-lg bg-white shadow-md max-md:rounded-2xl">
                     <div class="relative">
                         <x-ref-image :path="$ref('cat_'.$type->slug)" :alt="$type->name.' tours'" class="aspect-[367/205] w-full" />
-                        <img src="{{ asset('images/ref/home/cat-icon-'.$type->slug.'.webp') }}" alt="" width="114" height="114" loading="lazy" class="absolute -bottom-12 right-4 h-[114px] w-[114px] rounded-full bg-white">
+                        <img src="{{ asset('images/ref/home/cat-icon-'.$type->slug.'.webp') }}" alt="" width="114" height="114" loading="lazy" class="absolute -bottom-12 right-4 h-[114px] w-[114px] rounded-full bg-white max-md:-bottom-8 max-md:h-[76px] max-md:w-[76px] max-md:shadow-lg max-md:ring-4 max-md:ring-white">
                     </div>
                     <div class="flex flex-1 flex-col px-5 pb-6 pt-5">
                         <h3 class="text-[22px] font-semibold capitalize leading-[22px] lg:text-[24px] lg:leading-6">{{ $type->name }}</h3>
-                        <p class="mt-2.5 flex items-center gap-2 text-[18px] font-medium leading-[27px] text-brand-navy"><x-icon name="calendar" class="h-5 w-5 text-brand-cta" />Custom Built Itinerary</p>
+                        <p class="mt-2.5 flex items-center gap-2 text-[18px] font-medium leading-[27px] text-brand-navy max-md:text-[15px]"><x-icon name="calendar" class="h-5 w-5 text-brand-cta" />Custom Built Itinerary</p>
                         @if ($type->review_count)
-                            <p class="mt-5 flex items-center gap-2 text-[15px] font-semibold leading-[15px]">
+                            <p class="mt-5 flex items-center gap-2 text-[15px] font-semibold leading-[15px] max-md:mt-3">
                                 <img src="{{ asset('images/ref/home/stars-gold.webp') }}" alt="5 out of 5 stars" width="83" height="14" loading="lazy">
                                 <a href="{{ route('pages.show', 'testimonial') }}" class="font-bold text-brand-primary underline">{{ $type->review_count }} reviews</a>
                             </p>
                         @endif
                         <hr class="my-4 border-gray-300">
-                        <p class="flex-1 font-lead text-[14px] font-light leading-[21px] text-[#021322] lg:text-[16px]">{{ $type->summary }}</p>
-                        <div class="max-md:mt-5 max-md:flex max-md:flex-row-reverse max-md:items-center max-md:justify-between max-md:gap-3">
-                        <a href="{{ route('tour-types.show', $type->slug) }}" class="max-md:!mt-0 mt-7 inline-flex items-center gap-2 text-[15px] font-medium leading-[15px] text-brand-primary">More Info <x-icon name="arrow-right" class="h-4 w-4" /><span class="sr-only"> about {{ $type->name }} tours</span></a>
-                        <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="{{ $open('header_modal', 'Get a Quote: '.$type->name) }}" class="max-md:!mt-0 max-md:!px-5 max-md:!py-2.5 mt-10 block rounded-[5px] bg-brand-cta p-[15px] text-center text-[16px] leading-6 text-white hover:brightness-110 lg:text-[20px]">Get a Quote</a>
+                        <p class="flex-1 font-lead text-[14px] font-light leading-[21px] text-[#021322] max-md:line-clamp-4 max-md:flex-none max-md:leading-[22px] lg:text-[16px]">{{ $type->summary }}</p>
+                        <div class="max-md:mt-auto max-md:grid max-md:grid-cols-2 max-md:gap-2.5 max-md:pt-4">
+                        <a href="{{ route('tour-types.show', $type->slug) }}" class="mt-7 inline-flex items-center gap-2 text-[15px] font-medium leading-[15px] text-brand-primary max-md:order-2 max-md:!mt-0 max-md:h-12 max-md:justify-center max-md:rounded-lg max-md:border max-md:border-brand-primary">More Info <x-icon name="arrow-right" class="h-4 w-4" /><span class="sr-only"> about {{ $type->name }} tours</span></a>
+                        <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="{{ $open('header_modal', 'Get a Quote: '.$type->name) }}" class="mt-10 block whitespace-nowrap rounded-[5px] bg-brand-cta p-[15px] text-center text-[16px] leading-6 text-white hover:brightness-110 max-md:order-1 max-md:!mt-0 max-md:flex max-md:h-12 max-md:items-center max-md:justify-center max-md:rounded-lg max-md:!p-0 max-md:font-medium lg:text-[20px]">Get a Quote</a>
                         <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="{{ $open('ask_question', 'Ask Us a Question: '.$type->name) }}" class="max-md:hidden mt-3 block rounded-[5px] border border-brand-cta p-[14px] text-center text-[16px] leading-6 text-brand-cta hover:bg-brand-cta hover:text-white lg:text-[20px]">Ask Us A Question</a>
                         </div>
                     </div>
@@ -150,7 +150,7 @@
             @php
                 $list = $groups[$type->slug] ?? collect();
                 $flip = $loop->even; // rows alternate: banner left, then banner right, as on the reference
-                $slides = $list->take(6); // as on the reference: six in the wide-screen carousel, every package in the phone pages
+                $slides = $list->take(6); // as on the reference: six in the wide-screen carousel, every package in the phone one
             @endphp
             @continue($list->isEmpty())
             <div class="mt-12 grid gap-6 {{ $loop->first ? '' : 'lg:mt-[170px]' }} {{ $flip ? 'lg:grid-cols-[minmax(0,7.5fr)_minmax(0,3fr)]' : 'lg:grid-cols-[minmax(0,3fr)_minmax(0,7.5fr)]' }}" x-data="carousel({{ $slides->count() }})">
@@ -162,27 +162,31 @@
                     <span class="relative mt-5 text-[18px] font-medium leading-5 text-brand-tint-2 lg:text-[22px] lg:leading-6">{{ $groupBlurb[$type->slug] ?? '' }}</span>
                 </a>
                 <div class="relative min-w-0" @mouseenter="hover = true" @mouseleave="hover = false" @focusin="hover = true" @focusout="hover = false" @touchstart.passive="stop()">
-                    <div x-ref="track" @scroll.passive="sync()" class="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-3 max-md:flex-col max-md:overflow-visible" tabindex="0" role="group" aria-label="{{ $type->name }} packages">
+                    <div x-ref="track" @scroll.passive="sync()" class="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-3 max-md:-mx-4 max-md:scroll-px-4 max-md:gap-3 max-md:px-4" tabindex="0" role="group" aria-label="{{ $type->name }} packages">
                         @foreach ($slides as $package)
-                            <div class="w-full shrink-0 snap-start md:w-[calc(50%-12px)]" :class="mpage !== {{ intdiv($loop->index, 3) + 1 }} && 'max-md:hidden'">@include('partials.home-package')</div>
+                            <div class="w-[86%] shrink-0 snap-start md:w-[calc(50%-12px)]">@include('partials.home-package')</div>
                         @endforeach
-                        {{-- Phone pages only: the packages beyond the carousel's six (after them in order, since the copies are hidden on phones). --}}
+                        {{-- Phones only: the packages beyond the wide-screen carousel's six (they follow in order, since the copies are hidden on phones). --}}
                         @php $more = $list->slice(6)->values(); @endphp
                         {{-- Copies of the first two cards so the loop runs on without a jump; hidden from keyboard and screen readers. --}}
                         @foreach ($list->take(2) as $package)
                             <div class="w-full shrink-0 snap-start max-md:hidden md:w-[calc(50%-12px)]" aria-hidden="true" inert>@include('partials.home-package')</div>
                         @endforeach
                         @foreach ($more as $package)
-                            <div class="w-full shrink-0 snap-start md:hidden" :class="mpage !== {{ intdiv($loop->index + 6, 3) + 1 }} && 'max-md:hidden'">@include('partials.home-package')</div>
+                            <div class="w-[86%] shrink-0 snap-start md:hidden">@include('partials.home-package')</div>
                         @endforeach
                     </div>
                     <button type="button" @click="stop(); move(-1)" class="absolute -left-4 top-24 hidden h-12 w-12 items-center justify-center rounded-full bg-brand-navy/80 text-white shadow hover:bg-brand-navy lg:flex" aria-label="Previous package"><x-icon name="arrow-left" class="h-6 w-6" /></button>
                     <button type="button" @click="stop(); move(1)" class="absolute -right-4 top-24 hidden h-12 w-12 items-center justify-center rounded-full bg-brand-navy/80 text-white shadow hover:bg-brand-navy lg:flex" aria-label="Next package"><x-icon name="arrow-right" class="h-6 w-6" /></button>
-                    @if ($list->count() > 3)
-                        <div class="mt-3 flex justify-center gap-3 md:hidden">
-                            @for ($n = 1; $n <= ceil($list->count() / 3); $n++)
-                                <button type="button" @click="mpage = {{ $n }}" :aria-current="mpage === {{ $n }}" :class="mpage === {{ $n }} ? 'text-brand-navy' : 'text-brand-cta'" class="px-2 py-1 text-[16px]" aria-label="Packages page {{ $n }}">{{ $n }}</button>
-                            @endfor
+                    {{-- Phones: arrows and position, since there can be a dozen packages --}}
+                    @if ($list->count() > 1)
+                        <div class="mt-1 flex items-center justify-center gap-4 md:hidden">
+                            <button type="button" @click="stop(); move(-1)" class="flex h-11 w-11 items-center justify-center rounded-full border border-brand-primary text-brand-primary active:bg-brand-primary active:text-white" aria-label="Previous package"><x-icon name="arrow-left" class="h-5 w-5" /></button>
+                            <div class="w-28 text-center">
+                                <p class="text-[14px] font-semibold tabular-nums text-brand-navy"><span x-text="page + 1">1</span> / {{ $list->count() }}</p>
+                                <div class="mt-1.5 h-1 overflow-hidden rounded bg-brand-cta/20" aria-hidden="true"><div class="h-full bg-brand-cta transition-all" :style="`width:${(page + 1) / {{ $list->count() }} * 100}%`"></div></div>
+                            </div>
+                            <button type="button" @click="stop(); move(1)" class="flex h-11 w-11 items-center justify-center rounded-full border border-brand-primary text-brand-primary active:bg-brand-primary active:text-white" aria-label="Next package"><x-icon name="arrow-right" class="h-5 w-5" /></button>
                         </div>
                     @endif
                     <div class="mt-2 flex justify-center gap-2 max-md:hidden sm:gap-3">
@@ -208,23 +212,24 @@
 
 
 {{-- 8. COUNTERS + CALL TO ACTION --}}
-<section class="relative isolate overflow-hidden bg-brand-navy py-16 text-center text-white lg:py-20">
+<section class="relative isolate overflow-hidden bg-brand-navy py-16 text-center text-white max-md:py-11 lg:py-20">
     <x-ref-image :path="$ref('cta')" class="absolute inset-0 -z-20 h-full w-full" aria-hidden="true" />
     <div class="absolute inset-0 -z-10 bg-brand-navy/75"></div>
     <div class="mx-auto max-w-site px-4 lg:px-[60px]">
-        <x-icon name="percent" class="mx-auto h-24 w-24" />
-        <h2 class="mt-6 text-[25px] font-semibold leading-[38px] !text-white lg:text-[40px] lg:leading-[60px]">{!! nl2br(e($s('cta_title', "Embark on Your Next Adventure
+        <x-icon name="percent" class="mx-auto h-24 w-24 max-md:h-16 max-md:w-16" />
+        <h2 class="mt-6 text-[25px] font-semibold leading-[38px] !text-white max-md:mt-4 max-md:text-balance max-md:text-[clamp(18px,5.2vw,23px)] max-md:leading-[1.45] lg:text-[40px] lg:leading-[60px]">{!! nl2br(e($s('cta_title', "Embark on Your Next Adventure
 Book Your Dream Tour Today!"))) !!}</h2>
         <p class="mt-3 text-white/90">{{ $s('cta_text', '') }}</p>
-        <dl class="mx-auto mt-10 grid max-w-[1020px] grid-cols-4 gap-2 md:gap-[22px]">
-            @foreach ([[214, 'Iceland Locations'], [149, 'Private Tours'], [12, 'Personal Advisors'], [7, 'Days Support']] as [$n, $label])
-                <div class="rounded-xl border-2 border-white px-1 py-5 max-md:flex max-md:min-h-[180px] max-md:flex-col max-md:justify-center md:px-3" x-data="countUp({{ $n }})" x-init="start()">
-                    <dd class="text-[22px] font-bold leading-[30px] md:text-[40px] md:leading-[48px] lg:text-[48px] lg:leading-[58px]" x-text="shown">{{ $n }}</dd>
-                    <dt class="mx-auto mt-[5px] max-w-[110px] font-lead text-[10px] font-light uppercase leading-[14px] md:text-[14px] md:leading-[19px] lg:text-[16px]">{{ $label }}</dt>
+        <dl class="mx-auto mt-10 grid max-w-[1020px] grid-cols-4 gap-2 max-md:mt-7 max-md:max-w-sm max-md:grid-cols-2 max-md:gap-3 md:gap-[22px]">
+            @foreach ([[214, 'Iceland Locations', 'pin'], [149, 'Private Tours', 'route'], [12, 'Personal Advisors', 'users'], [7, 'Days Support', 'headset']] as [$n, $label, $icon])
+                <div class="rounded-xl border-2 border-white px-1 py-5 max-md:flex max-md:flex-col max-md:items-center max-md:rounded-2xl max-md:border max-md:border-white/35 max-md:bg-white/10 max-md:px-2 max-md:py-4 max-md:backdrop-blur-sm md:px-3" x-data="countUp({{ $n }})" x-init="start()">
+                    <x-icon :name="$icon" class="mb-1.5 h-6 w-6 text-brand-gold md:hidden" />
+                    <dd class="text-[22px] font-bold leading-[30px] max-md:text-[34px] max-md:leading-10 md:text-[40px] md:leading-[48px] lg:text-[48px] lg:leading-[58px]" x-text="shown">{{ $n }}</dd>
+                    <dt class="mx-auto mt-[5px] max-w-[110px] font-lead text-[10px] font-light uppercase leading-[14px] max-md:mt-0.5 max-md:max-w-none max-md:text-[12px] max-md:font-normal max-md:leading-4 max-md:tracking-wide md:text-[14px] md:leading-[19px] lg:text-[16px]">{{ $label }}</dt>
                 </div>
             @endforeach
         </dl>
-        <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="{{ $open() }}" class="mt-10 inline-block rounded-[3px] bg-brand-cta px-14 py-5 text-[20px] font-semibold leading-6 text-white hover:brightness-110 lg:text-[24px]">Get Free Quote</a>
+        <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="{{ $open() }}" class="mt-10 inline-block rounded-[3px] bg-brand-cta px-14 py-5 text-[20px] font-semibold leading-6 text-white hover:brightness-110 max-md:mt-7 max-md:block max-md:w-full max-md:max-w-sm max-md:mx-auto max-md:rounded-lg max-md:py-4 max-md:text-[18px] lg:text-[24px]">Get Free Quote</a>
     </div>
 </section>
 

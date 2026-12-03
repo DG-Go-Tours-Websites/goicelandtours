@@ -29,7 +29,6 @@ export default function enquiryForm(config = {}) {
 
         get isQuiz() { return this.steps.length > 0; },
         get onFinalStep() { return !this.isQuiz || this.step >= this.steps.length; },
-        get progress() { return this.isQuiz ? Math.round((Math.min(this.step, this.steps.length) / this.steps.length) * 100) : 100; },
 
         init() {
             // Google's reCAPTCHA script is ~190 KB, so it is fetched on first interaction with a form
@@ -57,8 +56,13 @@ export default function enquiryForm(config = {}) {
             this.answers[stepKey] = value;
             this.next();
         },
+        // Dropdown questions move on as soon as an answer is chosen. Arrow-keying through a closed
+        // dropdown also fires "change", so keyboard users confirm with Enter or Tab instead.
+        keyed: false,
+        choose(stepKey, value) {
+            if (value && !this.keyed) this.pick(stepKey, value);
+        },
         next() { if (this.step < this.steps.length) this.step++; },
-        back() { if (this.step > 0) this.step--; },
 
         async submit(event) {
             this.errors = {};
