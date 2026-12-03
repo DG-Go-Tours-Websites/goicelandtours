@@ -1,4 +1,5 @@
 @extends('layouts.app', ['seo' => ['title' => 'Page not found | Go Iceland Tours', 'noindex' => true]])
+@section('plain-top', '1')
 @section('content')
 <section class="py-20">
     <div class="mx-auto max-w-2xl px-4 text-center">

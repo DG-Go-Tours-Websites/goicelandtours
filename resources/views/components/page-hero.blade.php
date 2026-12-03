@@ -9,8 +9,8 @@
 <section class="relative isolate overflow-hidden bg-brand-navy text-center text-white">
     @if ($image)<x-ref-image :path="$image" :eager="true" class="absolute inset-0 -z-20 h-full w-full" aria-hidden="true" />
     @else<x-photo :key="$photo" alt="" :eager="true" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full" aria-hidden="true" />@endif
-    <div class="absolute inset-0 -z-10 bg-brand-navy/{{ $variant === 'plain' ? '45' : '35' }}"></div>
-    <div class="mx-auto max-w-site px-4 {{ $variant === 'plain' ? 'py-20 lg:py-24' : 'pb-10 pt-12 lg:px-14 lg:pt-16' }}">
+    <div class="hero-shade absolute inset-0 -z-10"></div>
+    <div class="mx-auto max-w-site px-4 {{ $variant === 'plain' ? 'pb-20 pt-36 md:pt-44 lg:pb-24 lg:pt-48' : 'pb-10 pt-24 md:pt-32 lg:px-14 lg:pt-[152px]' }}">
         @if ($variant === 'find')
             <p class="font-display text-[15px] font-bold uppercase leading-7 !text-white md:text-5xl md:leading-tight">Find the best value vacation<span class="block text-brand-cta">Trip to Iceland</span></p>
             <h1 class="mx-auto mt-6 max-w-3xl font-display text-xl font-semibold !text-white max-md:sr-only md:text-3xl">{{ $title }}</h1>

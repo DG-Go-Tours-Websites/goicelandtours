@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@section('plain-top', '1')
 @section('content')
 <section class="bg-brand-tint py-10">
     <div class="mx-auto max-w-site px-4 lg:px-[60px]">

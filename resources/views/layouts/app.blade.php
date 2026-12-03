@@ -41,10 +41,8 @@
 
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">Skip to content</a>
 
-    @if (trim($__env->yieldContent('overlay')) !== '1')
-        @include('partials.topbar')
-    @endif
     @include('partials.header')
+    @if (trim($__env->yieldContent('plain-top')) === '1')<div class="h-16 shrink-0 bg-brand-navy md:h-24"></div>@endif
 
     <main id="main" class="flex-1">
         @yield('content')

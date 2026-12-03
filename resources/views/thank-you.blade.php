@@ -1,4 +1,5 @@
 @extends('layouts.app')
+@section('plain-top', '1')
 @section('content')
 @php $ty = \App\Support\Reference::all()['thank_you'] ?? null; @endphp
 <section class="py-16 max-md:pt-0">

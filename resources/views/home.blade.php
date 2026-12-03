@@ -1,8 +1,5 @@
 @extends('layouts.app')
 
-{{-- The header floats transparently over the hero on this page (see partials/header.blade.php). --}}
-@section('overlay', '1')
-
 @section('content')
 @php
     $s = fn ($k, $default) => ($homeSections[$k] ?? null) ?: $default;

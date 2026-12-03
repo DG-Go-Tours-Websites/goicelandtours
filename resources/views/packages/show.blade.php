@@ -12,9 +12,9 @@
 @endphp
 
 {{-- HERO --}}
-<section class="relative isolate overflow-hidden bg-brand-navy pb-[110px] pt-14 text-center text-white lg:pb-[168px] lg:pt-[75px]">
+<section class="relative isolate overflow-hidden bg-brand-navy pb-[110px] pt-24 text-center text-white md:pt-32 lg:pb-[168px] lg:pt-[152px]">
     <x-package-image :package="$package" alt="" :eager="true" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full" aria-hidden="true" />
-    <div class="absolute inset-0 -z-10 bg-brand-navy/45"></div>
+    <div class="hero-shade absolute inset-0 -z-10"></div>
     <div class="mx-auto max-w-site px-4 lg:px-[60px]">
         <nav aria-label="Breadcrumb" class="sr-only"><a href="{{ route('home') }}" class="underline">Home</a> / <a href="{{ route('tour-types.show', $package->tourType->slug) }}" class="underline">{{ $package->tourType->name }}</a></nav>
         <h1 class="text-[40px] font-semibold leading-[52px] !text-white lg:text-[55px] lg:leading-[72px]">{{ $package->title }}</h1>

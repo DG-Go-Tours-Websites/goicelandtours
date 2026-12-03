@@ -4,12 +4,6 @@
     section to the reference. Wording and pictures come from tour_types.content (or the landing page's sections):
     see ReferenceSeeder. A section is left out when it has no content.
 --}}
-{{-- Self Drive, Chauffeur Driven and Coach Tours have the home page's header: transparent over the hero, white once scrolled. --}}
-@php $overlayHeader = in_array($tourType->slug, ['self-drive', 'private-escorted', 'coach-tours'], true); @endphp
-@if ($overlayHeader)
-    @section('overlay', '1')
-@endif
-
 @section('content')
 @php
     $c = $tourType->content ?? [];
@@ -35,8 +29,8 @@
 <section class="relative isolate overflow-hidden bg-brand-navy text-center text-white">
     @if (! empty($c['hero_image']))<x-ref-image :path="$c['hero_image']" :eager="true" class="absolute inset-0 -z-20 h-full w-full" aria-hidden="true" />
     @else<x-photo :key="$photo" alt="" :eager="true" sizes="100vw" class="absolute inset-0 -z-20 h-full w-full" aria-hidden="true" />@endif
-    <div class="absolute inset-0 -z-10 bg-black/40"></div>
-    <div class="mx-auto max-w-site px-4 pb-12 lg:px-[60px] lg:pb-[118px] {{ $overlayHeader ? 'pt-24 md:pt-32 lg:pt-[168px]' : 'pt-14 lg:pt-[260px]' }}">
+    <div class="hero-shade absolute inset-0 -z-10"></div>
+    <div class="mx-auto max-w-site px-4 pb-12 lg:px-[60px] lg:pb-[118px] pt-24 md:pt-32 lg:pt-[168px]">
         @if ($t('hero_rating'))<p class="flex items-center justify-center gap-2 text-[16px] leading-4 max-md:hidden"><img src="{{ asset('images/ref/home/stars-gold.webp') }}" alt="" width="83" height="14">{{ \App\Support\GoogleReviews::label() }}</p>@endif
         <h1 class="mx-auto mt-[30px] max-w-4xl text-[32px] font-extrabold uppercase leading-[38px] !text-white lg:text-[62px] lg:leading-[56px]">{{ $t('h1', $tourType->name.' tours in Iceland') }}</h1>
         <p class="mt-2.5 text-[20px] font-bold uppercase leading-6 text-[#eeaf44] lg:mt-[15px] lg:text-[38px] lg:leading-[46px]">{{ $t('h1_accent', $tourType->tagline) }}</p>
