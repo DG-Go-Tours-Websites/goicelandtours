@@ -4,7 +4,7 @@
     $quote = "\$dispatch('open-enquiry', { form: 'package_quote', packageId: {$package->id}, title: 'Get a Quote: ".addslashes($package->title)."' })";
     $ask = "\$dispatch('open-enquiry', { form: 'ask_question', packageId: {$package->id}, title: 'Ask Us a Question: ".addslashes($package->title)."' })";
 @endphp
-<article class="flex h-full flex-col overflow-hidden bg-[#f5f5f5] shadow-md">
+<article class="relative flex h-full flex-col overflow-hidden bg-[#f5f5f5] shadow-md">
     <x-package-image :package="$package" sizes="(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw" class="aspect-[4/3] w-full lg:aspect-[443/300]" />
     <div class="flex flex-1 flex-col px-5 pb-5 pt-4 lg:pt-[21px]">
         <p class="flex items-center gap-2 text-[14px] uppercase leading-[21px] text-brand-navy {{ $compact ? 'max-md:hidden' : '' }}"><x-icon name="map" class="h-5 w-5 text-brand-gold" />Custom built itinerary</p>

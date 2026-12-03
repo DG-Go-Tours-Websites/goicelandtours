@@ -69,7 +69,7 @@ class ReferenceSeeder extends Seeder
 
             $package->update($prices + [
                 'nights' => $r['nights'] ?: $package->nights,
-                'review_count' => $package->review_count ?: $r['reviews'],
+                'review_count' => $r['reviews'] ?: $package->review_count,
                 'summary' => $r['summary'] ?: $package->summary,
                 'banner_image' => ! empty($r['banner']) && $r['banner'] !== ($r['hero'] ?? null) ? $r['banner'] : null,
                 'inclusions' => $r['includes'],

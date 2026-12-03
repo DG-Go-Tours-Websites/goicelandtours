@@ -168,12 +168,12 @@
     "src": "node_modules/@fontsource/roboto/files/roboto-latin-700-normal.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-Dg6Ddy_M.css",
+    "file": "assets/app-D4M2k-LP.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-s-4Hp0vO.js",
+    "file": "assets/app-DvWpW1Bm.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,

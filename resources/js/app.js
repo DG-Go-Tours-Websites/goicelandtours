@@ -23,10 +23,12 @@ import '@fontsource/lexend-deca/latin-500.css';
 
 import Alpine from 'alpinejs';
 import focus from '@alpinejs/focus';
+import collapse from '@alpinejs/collapse';
 import enquiryForm from './enquiry';
 
 window.Alpine = Alpine;
 Alpine.plugin(focus);
+Alpine.plugin(collapse);
 Alpine.data('enquiryForm', enquiryForm);
 
 // Package carousel: moves one card at a time, loops, advances every 5s until the visitor interacts with it.

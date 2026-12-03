@@ -164,16 +164,16 @@
                 <div class="relative min-w-0" @mouseenter="hover = true" @mouseleave="hover = false" @focusin="hover = true" @focusout="hover = false" @touchstart.passive="stop()">
                     <div x-ref="track" @scroll.passive="sync()" class="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto pb-3 max-md:flex-col max-md:overflow-visible" tabindex="0" role="group" aria-label="{{ $type->name }} packages">
                         @foreach ($slides as $package)
-                            <div class="w-full shrink-0 snap-start md:w-[calc(50%-12px)]" :class="mpage !== {{ intdiv($loop->index, 3) + 1 }} && 'max-md:hidden'"><x-package-card :package="$package" :gps="true" :full="$type->slug !== 'self-drive'" /></div>
+                            <div class="w-full shrink-0 snap-start md:w-[calc(50%-12px)]" :class="mpage !== {{ intdiv($loop->index, 3) + 1 }} && 'max-md:hidden'">@include('partials.home-package')</div>
                         @endforeach
                         {{-- Phone pages only: the packages beyond the carousel's six (after them in order, since the copies are hidden on phones). --}}
                         @php $more = $list->slice(6)->values(); @endphp
                         {{-- Copies of the first two cards so the loop runs on without a jump; hidden from keyboard and screen readers. --}}
                         @foreach ($list->take(2) as $package)
-                            <div class="w-full shrink-0 snap-start max-md:hidden md:w-[calc(50%-12px)]" aria-hidden="true" inert><x-package-card :package="$package" :gps="true" :full="$type->slug !== 'self-drive'" /></div>
+                            <div class="w-full shrink-0 snap-start max-md:hidden md:w-[calc(50%-12px)]" aria-hidden="true" inert>@include('partials.home-package')</div>
                         @endforeach
                         @foreach ($more as $package)
-                            <div class="w-full shrink-0 snap-start md:hidden" :class="mpage !== {{ intdiv($loop->index + 6, 3) + 1 }} && 'max-md:hidden'"><x-package-card :package="$package" :gps="true" :full="$type->slug !== 'self-drive'" /></div>
+                            <div class="w-full shrink-0 snap-start md:hidden" :class="mpage !== {{ intdiv($loop->index + 6, 3) + 1 }} && 'max-md:hidden'">@include('partials.home-package')</div>
                         @endforeach
                     </div>
                     <button type="button" @click="stop(); move(-1)" class="absolute -left-4 top-24 hidden h-12 w-12 items-center justify-center rounded-full bg-brand-navy/80 text-white shadow hover:bg-brand-navy lg:flex" aria-label="Previous package"><x-icon name="arrow-left" class="h-6 w-6" /></button>
