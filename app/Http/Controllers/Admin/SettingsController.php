@@ -19,6 +19,7 @@ class SettingsController extends Controller
         'email' => ['Public email', '', 'required|email|max:150'],
         'address' => ['Address', '', 'nullable|string|max:300'],
         'notification_emails' => ['Staff notification emails', 'Comma separated. New enquiries are emailed here.', 'nullable|string|max:500'],
+        'google_review_count' => ['Google review count', 'Your real Google total, e.g. 250. Shown as "250+ reviews" across the site. Leave empty to show no number.', 'nullable|integer|min:1|max:1000000'],
         'social_facebook' => ['Facebook URL', '', 'nullable|url|max:300'],
         'social_instagram' => ['Instagram URL', '', 'nullable|url|max:300'],
         'footer_text' => ['Extra footer text', '', 'nullable|string|max:500'],

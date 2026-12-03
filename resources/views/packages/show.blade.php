@@ -20,13 +20,11 @@
         <h1 class="text-[40px] font-semibold leading-[52px] !text-white lg:text-[55px] lg:leading-[72px]">{{ $package->title }}</h1>
         <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="{{ $quote }}" class="mt-9 inline-block rounded-[32px] bg-brand-cta px-[60px] py-[15px] text-[20px] font-medium leading-[30px] text-white lg:text-[24px] hover:brightness-110">Get a Quote</a>
         @if ($package->nights)<p class="mt-9 flex items-center justify-center gap-2 lg:mt-[27px] text-[25px] font-semibold leading-[38px] text-[#fbbc05]"><x-icon name="pin" class="h-5 w-5" />{{ $package->nights }} Nights Trip</p>@endif
-        @if ($package->review_count)
-            <div class="mx-auto mt-4 w-fit rounded-md bg-brand-tint px-8 py-3 text-brand-navy shadow lg:mt-14 lg:px-11">
-                <span class="flex justify-center text-brand-gold" role="img" aria-label="5 out of 5 stars">@for ($i = 0; $i < 5; $i++)<x-icon name="star" class="h-3 w-3" />@endfor</span>
-                <img src="{{ asset('images/ref/home/google-word.webp') }}" alt="Google" width="96" height="33" class="mx-auto my-1 h-8 w-auto">
-                <p class="font-panel text-[19px] font-semibold leading-7">Excellent • {{ $package->review_count }}+ Reviews</p>
-            </div>
-        @endif
+        <div class="mx-auto mt-4 w-fit rounded-md bg-brand-tint px-8 py-3 text-brand-navy shadow lg:mt-14 lg:px-11">
+            <span class="flex justify-center text-brand-gold" role="img" aria-label="5 out of 5 stars">@for ($i = 0; $i < 5; $i++)<x-icon name="star" class="h-3 w-3" />@endfor</span>
+            <img src="{{ asset('images/ref/home/google-word.webp') }}" alt="Google" width="96" height="33" class="mx-auto my-1 h-8 w-auto">
+            <p class="font-panel text-[19px] font-semibold leading-7">Excellent{{ \App\Support\GoogleReviews::count() ? ' • '.number_format(\App\Support\GoogleReviews::count()).'+ Reviews' : '' }}</p>
+        </div>
     </div>
 </section>
 
@@ -55,9 +53,9 @@
                 <div class="text-center lg:-mt-10">
                     @if ($package->price_from)
                         {{-- Price ribbon: the reference's artwork --}}
-                        <div class="mx-auto flex h-[246px] w-[200px] flex-col items-center bg-contain bg-center bg-no-repeat pt-[55px] text-white" style="background-image:url('{{ asset('images/ref/home/ribbon-package.webp') }}')" aria-label="From ${{ number_format($package->price_from) }}">
-                            @if ($package->price_was)<span class="text-[20px] font-medium leading-[27px] line-through">Slash ${{ (int) $package->price_was }}</span>@else<span class="h-[14px]" aria-hidden="true"></span>@endif
-                            <span class="text-[24px] font-bold leading-[37px]">From</span>
+                        <div class="mx-auto flex h-[246px] w-[200px] flex-col items-center bg-contain bg-center bg-no-repeat pt-[55px] text-white" style="background-image:url('{{ asset('images/ref/home/ribbon-package.webp') }}')" role="group" aria-label="Package price">
+                            @if ($package->old_price)<span class="text-[20px] font-medium leading-[27px]">From: <s>${{ (int) $package->old_price }}</s></span>@else<span class="h-[14px]" aria-hidden="true"></span>@endif
+                            <span class="text-[24px] font-bold leading-[37px]">{{ $package->old_price ? 'Now:' : 'From' }}</span>
                             <span class="text-[34px] font-bold leading-[37px]">${{ (int) $package->price_from }}</span>
                         </div>
                     @else

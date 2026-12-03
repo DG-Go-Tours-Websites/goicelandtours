@@ -17,6 +17,12 @@ class Package extends Model
         'price_from' => 'float', 'price_was' => 'float',
     ];
 
+    /** The crossed-out price, only when it really is higher than the current one; otherwise there is no saving to show. */
+    public function getOldPriceAttribute(): ?float
+    {
+        return $this->price_was && $this->price_from && $this->price_was > $this->price_from ? $this->price_was : null;
+    }
+
     public function tourType() { return $this->belongsTo(TourType::class); }
     public function destination() { return $this->belongsTo(Destination::class); }
     /** First gallery photo (never an itinerary map): used as the card and hero cover. */

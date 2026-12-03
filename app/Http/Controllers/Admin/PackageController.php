@@ -140,7 +140,11 @@ class PackageController extends Controller
             'destination_id' => ['nullable', 'exists:destinations,id'],
             'nights' => ['nullable', 'integer', 'min:0', 'max:60'],
             'price_from' => ['nullable', 'numeric', 'min:0'],
-            'price_was' => ['nullable', 'numeric', 'min:0'],
+            'price_was' => ['nullable', 'numeric', 'min:0', function ($attribute, $value, $fail) use ($request) {
+                if ($request->filled('price_from') && (float) $value <= (float) $request->input('price_from')) {
+                    $fail('The crossed-out price must be higher than the current price, or left empty.');
+                }
+            }],
             'currency' => ['required', 'size:3'],
             'summary' => ['nullable', 'string', 'max:1000'],
             'description' => ['nullable', 'string', 'max:50000'],

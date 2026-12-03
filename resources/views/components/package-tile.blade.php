@@ -1,5 +1,5 @@
-{{-- Package tile used in the category-page grid (reference design: label, title, struck-through price, nights + reviews, feature list, two buttons). --}}
-@props(['package', 'currency' => '$', 'reviews' => null, 'compact' => false, 'roomy' => false])
+{{-- Package tile used in the category-page grid (reference design: label, title, struck-through price, nights, feature list, two buttons). --}}
+@props(['package', 'currency' => '$', 'compact' => false, 'roomy' => false])
 @php
     // "roomy" (home page): a shorter, easier-to-tap card on phones. Wider screens are unchanged.
     $phone = fn (string $classes) => $roomy ? $classes : '';
@@ -12,16 +12,15 @@
         <p class="flex items-center gap-2 text-[14px] uppercase leading-[21px] text-brand-navy {{ $phone('max-md:text-[12px] max-md:tracking-wide') }} {{ $compact ? 'max-md:hidden' : '' }}"><x-icon name="map" class="h-5 w-5 text-brand-gold" />Custom built itinerary</p>
         <h3 class="{{ $compact ? 'max-md:mt-0' : '' }} mt-5 text-[18px] font-semibold capitalize leading-[22px] text-brand-navy lg:mt-[25px] lg:text-[20px] lg:leading-6 {{ $phone('max-md:mt-2 max-md:text-[19px] max-md:leading-6') }}"><a href="{{ route('packages.show', $package->slug) }}" class="hover:text-brand-primary">{{ $package->title }}</a></h3>
         @if ($package->price_from)
-            <p class="mt-3 flex items-baseline gap-3 lg:mt-5 {{ $phone('max-md:mt-2') }}">
-                @if ($package->price_was)<span class="text-[14px] font-medium leading-[14px] text-brand-navy line-through">From {{ $currency }}{{ (int) $package->price_was }}</span>@endif
-                <span class="text-[24px] font-bold leading-6 text-brand-sky">From {{ $currency }}{{ (int) $package->price_from }}</span>
+            <p class="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 lg:mt-5 {{ $phone('max-md:mt-2') }}">
+                @if ($package->old_price)<span class="text-[14px] font-medium leading-[14px] text-brand-navy">From: <s>{{ $currency }}{{ (int) $package->old_price }}</s></span>@endif
+                <span class="text-[24px] font-bold leading-6 text-brand-sky">{{ $package->old_price ? 'Now:' : 'From' }} {{ $currency }}{{ (int) $package->price_from }}</span>
             </p>
         @else
             <p class="mt-3 text-xs text-brand-ink/80">Contact us for pricing</p>
         @endif
         <p class="mt-4 flex items-center gap-4 lg:mt-6 lg:pt-4 border-t border-gray-200 pt-3 text-[14px] uppercase leading-[21px] text-brand-navy {{ $phone('max-md:mt-3 max-md:text-[13px]') }}">
             @if ($package->nights)<span class="inline-flex items-center gap-1.5"><x-icon name="calendar" class="h-4 w-4 text-brand-gold" />{{ $package->nights }} Nights</span>@endif
-            @if ($reviews ?? $package->review_count)<span class="inline-flex items-center gap-1.5"><x-icon name="star" class="h-4 w-4 text-brand-gold" />{{ $reviews ?? $package->review_count }} Reviews</span>@endif
         </p>
         <p class="mt-5 text-[16px] font-medium leading-4 text-brand-navy {{ $phone('max-md:sr-only') }} {{ $compact ? 'max-md:hidden' : '' }}">Features</p>
         <ul class="mt-5 space-y-2.5 text-[16px] leading-6 text-brand-navy {{ $phone('max-md:mt-3 max-md:flex max-md:flex-wrap max-md:gap-2 max-md:space-y-0 max-md:text-[13px] max-md:leading-5 max-md:[&>li]:!m-0 max-md:[&>li]:gap-1.5 max-md:[&>li]:rounded-full max-md:[&>li]:bg-brand-tint max-md:[&>li]:py-1 max-md:[&>li]:pl-1.5 max-md:[&>li]:pr-3') }} {{ $compact ? 'max-md:hidden' : '' }}">

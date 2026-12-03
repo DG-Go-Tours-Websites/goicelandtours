@@ -37,7 +37,7 @@
         <div class="mx-auto mt-5 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-xl bg-white/20 px-4 py-2 backdrop-blur md:gap-x-6 md:px-6 md:py-3">
             <img src="{{ asset('images/ref/home/google-white.webp') }}" alt="Google" width="120" height="42" class="h-6 w-auto md:h-[42px]">
             <img src="{{ asset('images/ref/home/stars-white.webp') }}" alt="5 stars" width="117" height="20" class="h-3 w-auto md:h-5">
-            <span class="font-system text-[11px] font-bold leading-[18px] md:text-[14px]">Excellent • 192+ reviews</span>
+            <span class="font-system text-[11px] font-bold leading-[18px] md:text-[14px]">Excellent{{ \App\Support\GoogleReviews::count() ? ' • '.number_format(\App\Support\GoogleReviews::count()).'+ reviews' : '' }}</span>
         </div>
     </div>
     {{-- Ticker of popular packages (decorative; hidden from assistive tech, paused for reduced motion) --}}
@@ -100,12 +100,10 @@
                     <div class="flex flex-1 flex-col px-5 pb-6 pt-5">
                         <h3 class="text-[22px] font-semibold capitalize leading-[22px] lg:text-[24px] lg:leading-6">{{ $type->name }}</h3>
                         <p class="mt-2.5 flex items-center gap-2 text-[18px] font-medium leading-[27px] text-brand-navy max-md:text-[15px]"><x-icon name="calendar" class="h-5 w-5 text-brand-cta" />Custom Built Itinerary</p>
-                        @if ($type->review_count)
-                            <p class="mt-5 flex items-center gap-2 text-[15px] font-semibold leading-[15px] max-md:mt-3">
-                                <img src="{{ asset('images/ref/home/stars-gold.webp') }}" alt="5 out of 5 stars" width="83" height="14" loading="lazy">
-                                <a href="{{ route('pages.show', 'testimonial') }}" class="font-bold text-brand-primary underline">{{ $type->review_count }} reviews</a>
-                            </p>
-                        @endif
+                        <p class="mt-5 flex items-center gap-2 text-[15px] font-semibold leading-[15px] max-md:mt-3">
+                            <img src="{{ asset('images/ref/home/stars-gold.webp') }}" alt="5 out of 5 stars" width="83" height="14" loading="lazy">
+                            <a href="{{ route('pages.show', 'testimonial') }}" class="font-bold text-brand-primary underline">{{ \App\Support\GoogleReviews::count() ? number_format(\App\Support\GoogleReviews::count()).'+ Google reviews' : 'Read our reviews' }}</a>
+                        </p>
                         <hr class="my-4 border-gray-300">
                         <p class="flex-1 font-lead text-[14px] font-light leading-[21px] text-[#021322] max-md:line-clamp-4 max-md:flex-none max-md:leading-[22px] lg:text-[16px]">{{ $type->summary }}</p>
                         <div class="max-md:mt-auto max-md:grid max-md:grid-cols-2 max-md:gap-2.5 max-md:pt-4">

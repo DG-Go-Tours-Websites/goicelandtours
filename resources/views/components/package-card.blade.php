@@ -23,8 +23,8 @@
         @if ($package->price_from)
             {{-- Price ribbon: the reference's artwork (153x155), overlapping the photo --}}
             <div class="absolute -top-9 right-[5px] z-10 flex max-md:top-2 max-md:origin-top-right max-md:scale-[0.64] h-[155px] w-[153px] flex-col items-center bg-contain bg-center bg-no-repeat pt-[31px] text-center text-white" style="background-image:url('{{ asset('images/ref/home/ribbon-card.svg') }}')" aria-label="From ${{ number_format($package->price_from) }}">
-                @if ($package->price_was)<span class="text-[14px] font-medium leading-[14px] line-through">${{ (int) $package->price_was }}</span>@else<span class="h-[7px]" aria-hidden="true"></span>@endif
-                <span class="pl-2.5 text-[20px] font-bold leading-[25px]">From<br>${{ (int) $package->price_from }}</span>
+                @if ($package->old_price)<span class="text-[14px] font-medium leading-[14px]">From: <s>${{ (int) $package->old_price }}</s></span>@else<span class="h-[7px]" aria-hidden="true"></span>@endif
+                <span class="pl-2.5 text-[20px] font-bold leading-[25px]">{{ $package->old_price ? 'Now:' : 'From' }}<br>${{ (int) $package->price_from }}</span>
             </div>
         @endif
 
@@ -32,12 +32,10 @@
             <a href="{{ route('packages.show', $package->slug) }}" class="hover:text-brand-primary">{{ $package->title }}</a>
         </h3>
         @if ($package->nights)<p class="mt-px text-[16px] font-medium leading-[35px] text-[#011221]">(<span class="text-brand-primary">{{ $package->nights }} Nights</span> Tour)</p>@endif
-        @if ($package->review_count)
-            <p class="flex items-center gap-1 max-md:hidden font-system text-[16px] leading-6 text-[#333]">
-                <span class="flex text-[#e6a23c]" role="img" aria-label="5 out of 5 stars">@for ($i = 0; $i < 5; $i++)<x-icon name="star" class="h-4 w-4" />@endfor</span>
-                <a href="{{ route('pages.show', 'testimonial') }}" class="font-semibold text-brand-primary underline">{{ $package->review_count }}</a> Reviews
-            </p>
-        @endif
+        <p class="flex items-center gap-1 max-md:hidden font-system text-[16px] leading-6 text-[#333]">
+            <span class="flex text-[#e6a23c]" role="img" aria-label="5 out of 5 stars">@for ($i = 0; $i < 5; $i++)<x-icon name="star" class="h-4 w-4" />@endfor</span>
+            <a href="{{ route('pages.show', 'testimonial') }}" class="font-semibold text-brand-primary underline">Read reviews</a>
+        </p>
 
         <ul class="mt-4 grid max-md:hidden grid-cols-[auto_auto] justify-between gap-x-3 text-[14px] font-medium leading-[21px] text-brand-navy">
             <li class="flex items-start gap-1.5"><x-icon name="check" class="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" />7 Days Customer Support</li>
