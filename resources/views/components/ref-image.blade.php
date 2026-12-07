@@ -3,7 +3,7 @@
 @php
     $set = [];
     if (preg_match('/^(.*)-1600\.webp$/', $path, $m)) {
-        foreach ([480, 800, 1600] as $w) {
+        foreach ([480, 640, 800, 1600] as $w) {
             if (is_file(public_path("{$m[1]}-{$w}.webp"))) {
                 $set[] = asset("{$m[1]}-{$w}.webp")." {$w}w";
             }

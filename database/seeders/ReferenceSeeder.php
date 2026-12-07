@@ -163,7 +163,7 @@ class ReferenceSeeder extends Seeder
         foreach ($pages as $slug => [$title, $body, $sections]) {
             Page::updateOrCreate(['slug' => $slug], [
                 'title' => $title,
-                'h1' => $slug === 'faqs' ? 'Frequently Asked Questions' : $title,
+                'h1' => ['faqs' => 'Frequently Asked Questions', 'travel-agents' => 'Travel Agents', 'testimonial' => 'Testimonials'][$slug] ?? $title,
                 'body' => $body,
                 'sections' => $sections,
                 'terms_version' => in_array($slug, ['terms-and-conditions', 'privacy-policy']) ? config('goiceland.terms_version') : null,

@@ -2,7 +2,7 @@
     Package card (reference design). Social-proof badges (hours left, booked this month, review count) only show
     when the package has those values; they are editable per package and listed in the docs.
 --}}
-@props(['package', 'gps' => false, 'full' => false])
+@props(['package', 'gps' => false, 'full' => false, 'level' => 3])
 @php
     $type = $package->tourType;
     $quote = "\$dispatch('open-enquiry', { form: 'package_quote', packageId: {$package->id}, title: 'Get a Quote: ".addslashes($package->title)."' })";
@@ -28,9 +28,9 @@
             </div>
         @endif
 
-        <h3 class="pr-[105px] md:pr-[138px] text-[18px] font-semibold leading-[22px] text-[#001c25] lg:text-[22px] lg:leading-[26px]">
+        <h{{ $level }} class="pr-[105px] md:pr-[138px] text-[18px] font-semibold leading-[22px] text-[#001c25] lg:text-[22px] lg:leading-[26px]">
             <a href="{{ route('packages.show', $package->slug) }}" class="hover:text-brand-primary">{{ $package->title }}</a>
-        </h3>
+        </h{{ $level }}>
         @if ($package->nights)<p class="mt-px text-[16px] font-medium leading-[35px] text-[#011221]">(<span class="text-brand-primary">{{ $package->nights }} Nights</span> Tour)</p>@endif
         <p class="flex items-center gap-1 max-md:hidden font-system text-[16px] leading-6 text-[#333]">
             <span class="flex text-[#e6a23c]" role="img" aria-label="5 out of 5 stars">@for ($i = 0; $i < 5; $i++)<x-icon name="star" class="h-4 w-4" />@endfor</span>

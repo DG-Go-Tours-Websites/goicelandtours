@@ -1,83 +1,11 @@
 {
-  "node_modules/@fontsource/inter-tight/files/inter-tight-latin-300-normal.woff": {
-    "file": "assets/inter-tight-latin-300-normal-Cb55kdq8.woff",
-    "src": "node_modules/@fontsource/inter-tight/files/inter-tight-latin-300-normal.woff"
+  "node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2": {
+    "file": "assets/inter-tight-latin-wght-normal-DX-nOvPD.woff2",
+    "src": "node_modules/@fontsource-variable/inter-tight/files/inter-tight-latin-wght-normal.woff2"
   },
-  "node_modules/@fontsource/inter-tight/files/inter-tight-latin-300-normal.woff2": {
-    "file": "assets/inter-tight-latin-300-normal-D984wGGM.woff2",
-    "src": "node_modules/@fontsource/inter-tight/files/inter-tight-latin-300-normal.woff2"
-  },
-  "node_modules/@fontsource/inter-tight/files/inter-tight-latin-400-normal.woff": {
-    "file": "assets/inter-tight-latin-400-normal-BLrFJfvD.woff",
-    "src": "node_modules/@fontsource/inter-tight/files/inter-tight-latin-400-normal.woff"
-  },
-  "node_modules/@fontsource/inter-tight/files/inter-tight-latin-400-normal.woff2": {
-    "file": "assets/inter-tight-latin-400-normal-iW8qmuJY.woff2",
-    "src": "node_modules/@fontsource/inter-tight/files/inter-tight-latin-400-normal.woff2"
-  },
-  "node_modules/@fontsource/inter-tight/files/inter-tight-latin-500-normal.woff": {
-    "file": "assets/inter-tight-latin-500-normal-pobXraBK.woff",
-    "src": "node_modules/@fontsource/inter-tight/files/inter-tight-latin-500-normal.woff"
-  },
-  "node_modules/@fontsource/inter-tight/files/inter-tight-latin-500-normal.woff2": {
-    "file": "assets/inter-tight-latin-500-normal-BFXNXuvF.woff2",
-    "src": "node_modules/@fontsource/inter-tight/files/inter-tight-latin-500-normal.woff2"
-  },
-  "node_modules/@fontsource/inter/files/inter-latin-300-normal.woff": {
-    "file": "assets/inter-latin-300-normal-i8F0SvXL.woff",
-    "src": "node_modules/@fontsource/inter/files/inter-latin-300-normal.woff"
-  },
-  "node_modules/@fontsource/inter/files/inter-latin-300-normal.woff2": {
-    "file": "assets/inter-latin-300-normal-BVlfKGgI.woff2",
-    "src": "node_modules/@fontsource/inter/files/inter-latin-300-normal.woff2"
-  },
-  "node_modules/@fontsource/inter/files/inter-latin-400-normal.woff": {
-    "file": "assets/inter-latin-400-normal-CyCys3Eg.woff",
-    "src": "node_modules/@fontsource/inter/files/inter-latin-400-normal.woff"
-  },
-  "node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2": {
-    "file": "assets/inter-latin-400-normal-C38fXH4l.woff2",
-    "src": "node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2"
-  },
-  "node_modules/@fontsource/inter/files/inter-latin-500-normal.woff": {
-    "file": "assets/inter-latin-500-normal-BL9OpVg8.woff",
-    "src": "node_modules/@fontsource/inter/files/inter-latin-500-normal.woff"
-  },
-  "node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2": {
-    "file": "assets/inter-latin-500-normal-Cerq10X2.woff2",
-    "src": "node_modules/@fontsource/inter/files/inter-latin-500-normal.woff2"
-  },
-  "node_modules/@fontsource/inter/files/inter-latin-600-normal.woff": {
-    "file": "assets/inter-latin-600-normal-CiBQ2DWP.woff",
-    "src": "node_modules/@fontsource/inter/files/inter-latin-600-normal.woff"
-  },
-  "node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2": {
-    "file": "assets/inter-latin-600-normal-LgqL8muc.woff2",
-    "src": "node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2"
-  },
-  "node_modules/@fontsource/inter/files/inter-latin-700-normal.woff": {
-    "file": "assets/inter-latin-700-normal-BLAVimhd.woff",
-    "src": "node_modules/@fontsource/inter/files/inter-latin-700-normal.woff"
-  },
-  "node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2": {
-    "file": "assets/inter-latin-700-normal-Yt3aPRUw.woff2",
-    "src": "node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2"
-  },
-  "node_modules/@fontsource/inter/files/inter-latin-800-normal.woff": {
-    "file": "assets/inter-latin-800-normal-D1mf63XC.woff",
-    "src": "node_modules/@fontsource/inter/files/inter-latin-800-normal.woff"
-  },
-  "node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2": {
-    "file": "assets/inter-latin-800-normal-BYj_oED-.woff2",
-    "src": "node_modules/@fontsource/inter/files/inter-latin-800-normal.woff2"
-  },
-  "node_modules/@fontsource/inter/files/inter-latin-900-normal.woff": {
-    "file": "assets/inter-latin-900-normal-EUCDUbiG.woff",
-    "src": "node_modules/@fontsource/inter/files/inter-latin-900-normal.woff"
-  },
-  "node_modules/@fontsource/inter/files/inter-latin-900-normal.woff2": {
-    "file": "assets/inter-latin-900-normal-D4nM5aha.woff2",
-    "src": "node_modules/@fontsource/inter/files/inter-latin-900-normal.woff2"
+  "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2": {
+    "file": "assets/inter-latin-wght-normal-Dx4kXJAl.woff2",
+    "src": "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"
   },
   "node_modules/@fontsource/lexend-deca/files/lexend-deca-latin-300-normal.woff": {
     "file": "assets/lexend-deca-latin-300-normal-HuUv6go_.woff",
@@ -168,61 +96,14 @@
     "src": "node_modules/@fontsource/roboto/files/roboto-latin-700-normal.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-11vNk35s.css",
+    "file": "assets/app-BNm8IdSG.css",
     "src": "resources/css/app.css",
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-Mlod7M3O.js",
+    "file": "assets/app-NEd1i_eU.js",
     "name": "app",
     "src": "resources/js/app.js",
-    "isEntry": true,
-    "css": [
-      "assets/app-C_aGWcMD.css"
-    ],
-    "assets": [
-      "assets/inter-latin-300-normal-BVlfKGgI.woff2",
-      "assets/inter-latin-300-normal-i8F0SvXL.woff",
-      "assets/inter-latin-400-normal-C38fXH4l.woff2",
-      "assets/inter-latin-400-normal-CyCys3Eg.woff",
-      "assets/inter-latin-500-normal-Cerq10X2.woff2",
-      "assets/inter-latin-500-normal-BL9OpVg8.woff",
-      "assets/inter-latin-600-normal-LgqL8muc.woff2",
-      "assets/inter-latin-600-normal-CiBQ2DWP.woff",
-      "assets/inter-latin-700-normal-Yt3aPRUw.woff2",
-      "assets/inter-latin-700-normal-BLAVimhd.woff",
-      "assets/inter-latin-800-normal-BYj_oED-.woff2",
-      "assets/inter-latin-800-normal-D1mf63XC.woff",
-      "assets/inter-latin-900-normal-D4nM5aha.woff2",
-      "assets/inter-latin-900-normal-EUCDUbiG.woff",
-      "assets/inter-tight-latin-300-normal-D984wGGM.woff2",
-      "assets/inter-tight-latin-300-normal-Cb55kdq8.woff",
-      "assets/inter-tight-latin-400-normal-iW8qmuJY.woff2",
-      "assets/inter-tight-latin-400-normal-BLrFJfvD.woff",
-      "assets/inter-tight-latin-500-normal-BFXNXuvF.woff2",
-      "assets/inter-tight-latin-500-normal-pobXraBK.woff",
-      "assets/montserrat-latin-400-normal-BLhwKU8k.woff2",
-      "assets/montserrat-latin-400-normal-xItZbAXg.woff",
-      "assets/montserrat-latin-600-normal-UVxSCcoG.woff2",
-      "assets/montserrat-latin-600-normal-CdhFl4lI.woff",
-      "assets/poppins-latin-400-normal-cpxAROuN.woff2",
-      "assets/poppins-latin-400-normal-BOb3E3N0.woff",
-      "assets/poppins-latin-600-normal-zEkxB9Mr.woff2",
-      "assets/poppins-latin-600-normal-BJdTmd5m.woff",
-      "assets/roboto-latin-400-normal-BqEyEoaF.woff2",
-      "assets/roboto-latin-400-normal-D27F5sTu.woff",
-      "assets/roboto-latin-500-normal-7RbcRiD8.woff2",
-      "assets/roboto-latin-500-normal-fsTFPL3E.woff",
-      "assets/roboto-latin-600-normal-CzqH9ZEY.woff2",
-      "assets/roboto-latin-600-normal-X4S5XP0J.woff",
-      "assets/roboto-latin-700-normal-BZpUvMxY.woff2",
-      "assets/roboto-latin-700-normal-YuyVweIx.woff",
-      "assets/roboto-slab-latin-400-normal-DwurWVj7.woff2",
-      "assets/roboto-slab-latin-400-normal-wzK1bUc4.woff",
-      "assets/lexend-deca-latin-300-normal-7QFfYKji.woff2",
-      "assets/lexend-deca-latin-300-normal-HuUv6go_.woff",
-      "assets/lexend-deca-latin-500-normal-YJdqj_n8.woff2",
-      "assets/lexend-deca-latin-500-normal-B5ZwwtUR.woff"
-    ]
+    "isEntry": true
   }
 }

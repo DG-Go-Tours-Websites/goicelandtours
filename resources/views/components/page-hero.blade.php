@@ -12,13 +12,13 @@
     <div class="hero-shade absolute inset-0 -z-10"></div>
     <div class="mx-auto max-w-site px-4 {{ $variant === 'plain' ? 'pb-20 pt-36 md:pt-44 lg:pb-24 lg:pt-48' : 'pb-10 pt-24 md:pt-32 lg:px-14 lg:pt-[152px]' }}">
         @if ($variant === 'find')
-            <p class="font-display text-[15px] font-bold uppercase leading-7 !text-white md:text-5xl md:leading-tight">Find the best value vacation<span class="block text-brand-cta">Trip to Iceland</span></p>
+            <p class="font-display text-[15px] font-bold uppercase leading-7 !text-white md:text-5xl md:leading-tight">Find the best value vacation<span class="block text-brand-cta max-md:hidden">Trip to Iceland</span></p>
             <h1 class="mx-auto mt-6 max-w-3xl font-display text-xl font-semibold !text-white max-md:sr-only md:text-3xl">{{ $title }}</h1>
             @if ($tagline)<p class="mt-2 font-display text-lg font-semibold max-md:hidden">{{ $tagline }}</p>@endif
         @else
             <h1 class="text-[32px] font-bold uppercase leading-[40px] !text-white lg:text-[65px] lg:leading-[78px]">{{ $title }}</h1>
             @if ($subtitle)<p class="mt-2 text-lg">{{ $subtitle }}</p>@endif
-            @if ($variant === 'title')<p class="mx-auto mt-5 inline-block max-w-xl bg-brand-cta px-6 py-3 text-[16px] font-medium uppercase leading-6 lg:text-[20px] lg:leading-[30px]">{{ $banner }}</p>@endif
+            @if ($variant === 'title')<p class="mx-auto mt-5 inline-block max-w-xl bg-brand-cta px-6 py-3 max-md:hidden text-[16px] font-medium uppercase leading-6 lg:text-[20px] lg:leading-[30px]">{{ $banner }}</p>@endif
         @endif
         @if ($variant !== 'plain' && $quizSteps)
             <div class="mt-6"><x-quiz-card :steps="$quizSteps" /></div>

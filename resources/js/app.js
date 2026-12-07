@@ -1,25 +1,5 @@
 // Self-hosted fonts (no third-party request, font-display: swap is the Fontsource default).
-import '@fontsource/inter/latin-300.css';
-import '@fontsource/inter/latin-400.css';
-import '@fontsource/inter/latin-500.css';
-import '@fontsource/inter/latin-600.css';
-import '@fontsource/inter/latin-700.css';
-import '@fontsource/inter/latin-800.css';
-import '@fontsource/inter/latin-900.css';
-import '@fontsource/inter-tight/latin-300.css';
-import '@fontsource/inter-tight/latin-400.css';
-import '@fontsource/inter-tight/latin-500.css';
-import '@fontsource/montserrat/latin-400.css';
-import '@fontsource/montserrat/latin-600.css';
-import '@fontsource/poppins/latin-400.css';
-import '@fontsource/poppins/latin-600.css';
-import '@fontsource/roboto/latin-400.css';
-import '@fontsource/roboto/latin-500.css';
-import '@fontsource/roboto/latin-600.css';
-import '@fontsource/roboto/latin-700.css';
-import '@fontsource/roboto-slab/latin-400.css';
-import '@fontsource/lexend-deca/latin-300.css';
-import '@fontsource/lexend-deca/latin-500.css';
+// All the font files are declared in app.css, so the page loads a single stylesheet.
 
 import Alpine from 'alpinejs';
 import focus from '@alpinejs/focus';

@@ -1,5 +1,5 @@
 {{-- Package tile used in the category-page grid (reference design: label, title, struck-through price, nights, feature list, two buttons). --}}
-@props(['package', 'currency' => '$', 'compact' => false, 'roomy' => false])
+@props(['package', 'currency' => '$', 'compact' => false, 'roomy' => false, 'level' => 3])
 @php
     // "roomy" (home page): a shorter, easier-to-tap card on phones. Wider screens are unchanged.
     $phone = fn (string $classes) => $roomy ? $classes : '';
@@ -10,7 +10,7 @@
     <x-package-image :package="$package" sizes="(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw" class="aspect-[4/3] w-full lg:aspect-[443/300] {{ $phone('max-md:!aspect-[16/10]') }}" />
     <div class="flex flex-1 flex-col px-5 pb-5 pt-4 lg:pt-[21px] {{ $phone('max-md:px-4 max-md:pb-4 max-md:pt-3.5') }}">
         <p class="flex items-center gap-2 text-[14px] uppercase leading-[21px] text-brand-navy {{ $phone('max-md:text-[12px] max-md:tracking-wide') }} {{ $compact ? 'max-md:hidden' : '' }}"><x-icon name="map" class="h-5 w-5 text-brand-gold" />Custom built itinerary</p>
-        <h3 class="{{ $compact ? 'max-md:mt-0' : '' }} mt-5 text-[18px] font-semibold capitalize leading-[22px] text-brand-navy lg:mt-[25px] lg:text-[20px] lg:leading-6 {{ $phone('max-md:mt-2 max-md:text-[19px] max-md:leading-6') }}"><a href="{{ route('packages.show', $package->slug) }}" class="hover:text-brand-primary">{{ $package->title }}</a></h3>
+        <h{{ $level }} class="{{ $compact ? 'max-md:mt-0' : '' }} mt-5 text-[18px] font-semibold capitalize leading-[22px] text-brand-navy lg:mt-[25px] lg:text-[20px] lg:leading-6 {{ $phone('max-md:mt-2 max-md:text-[19px] max-md:leading-6') }}"><a href="{{ route('packages.show', $package->slug) }}" class="hover:text-brand-primary">{{ $package->title }}</a></h{{ $level }}>
         @if ($package->price_from)
             <p class="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 lg:mt-5 {{ $phone('max-md:mt-2') }}">
                 @if ($package->old_price)<span class="text-[14px] font-medium leading-[14px] text-brand-navy">From: <s>{{ $currency }}{{ (int) $package->old_price }}</s></span>@endif
@@ -31,7 +31,7 @@
         <a href="{{ route('packages.show', $package->slug) }}" class="mt-4 inline-flex items-center gap-1 font-quote text-[12px] font-medium leading-3 text-brand-primary {{ $phone('max-md:mt-2 max-md:self-start max-md:py-2 max-md:text-[14px]') }}">More Info <x-icon name="arrow-right" class="h-3 w-3" /><span class="sr-only"> about {{ $package->title }}</span></a>
         <div class="mt-auto flex flex-wrap gap-2 pt-4 lg:gap-5 lg:pt-[18px] {{ $phone('max-md:grid max-md:grid-cols-2 max-md:gap-2.5 max-md:pt-2 max-md:[&>a]:flex max-md:[&>a]:h-12 max-md:[&>a]:items-center max-md:[&>a]:justify-center max-md:[&>a]:rounded-lg max-md:[&>a]:px-2 max-md:[&>a]:py-0 max-md:[&>a]:text-[15px] max-md:[&>a]:font-medium') }}">
             <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="{{ $quote }}" class="rounded-[5px] bg-brand-primary px-5 py-2.5 text-center lg:flex-1 text-[16px] leading-4 text-white hover:brightness-110 {{ $compact ? 'max-md:w-full max-md:text-center' : '' }}">Get A Quote</a>
-            <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="{{ $ask }}" class="rounded-[5px] border border-brand-cta px-5 py-2.5 text-center lg:flex-1 text-[16px] leading-4 text-brand-cta hover:bg-brand-cta hover:text-white {{ $compact ? 'max-md:hidden' : '' }}">Ask a Question</a>
+            <a href="{{ route('pages.show', 'contact-us') }}" x-data @click.prevent="{{ $ask }}" class="rounded-[5px] border border-[#d01b30] px-5 py-2.5 text-center lg:flex-1 text-[16px] leading-4 text-[#d01b30] hover:bg-brand-cta hover:text-white {{ $compact ? 'max-md:hidden' : '' }}">Ask a Question</a>
         </div>
     </div>
 </article>

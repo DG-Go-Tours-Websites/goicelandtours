@@ -24,11 +24,11 @@
         </ul>
         <h1 class="mx-auto mt-5 max-w-4xl text-[28px] font-black uppercase leading-[34px] !text-white lg:text-[44px] lg:leading-[53px]">
             {{ $s('hero_h1', 'Find the Best Value vacation') }}
-            <span class="mt-2.5 inline-block rounded bg-brand-primary px-5 py-1.5 text-[22px] font-bold leading-[26px] lg:mt-[15px] lg:text-[38px] lg:leading-[46px]">{{ $s('hero_h1_accent', 'Trip to Iceland') }}</span>
+            <span class="mt-2.5 inline-block rounded bg-brand-primary max-md:hidden px-5 py-1.5 text-[22px] font-bold leading-[26px] lg:mt-[15px] lg:text-[38px] lg:leading-[46px]">{{ $s('hero_h1_accent', 'Trip to Iceland') }}</span>
         </h1>
-        <p class="mx-auto mt-4 max-w-xl text-[18px] font-semibold capitalize leading-[22px] tracking-[1px] text-white lg:text-[22px] lg:leading-[26px]">{{ $s('hero_sub', 'Complete the Survey Below for Exclusive Access to Our Top Package Deals') }}</p>
+        <p class="mx-auto mt-4 max-w-xl text-[18px] font-semibold capitalize leading-[22px] tracking-[1px] text-white max-md:hidden lg:text-[22px] lg:leading-[26px]">{{ $s('hero_sub', 'Complete the Survey Below for Exclusive Access to Our Top Package Deals') }}</p>
 
-        <div class="mt-6"><x-quiz-card :steps="$quizSteps" /></div>
+        <div class="mt-6 max-md:mt-5"><x-quiz-card :steps="$quizSteps" /></div>
 
         <p class="anim-pulse mt-10 text-[22px] font-bold capitalize leading-[22px] text-white lg:text-[32px] lg:leading-8">Search 100s Of Deals Now</p>
         <div class="mx-auto mt-5 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-xl bg-white/20 px-4 py-2 backdrop-blur md:gap-x-6 md:px-6 md:py-3">
@@ -92,7 +92,7 @@
                 <article class="flex flex-col overflow-hidden rounded-lg bg-white shadow-md max-md:rounded-2xl">
                     <div class="relative">
                         <x-ref-image :path="$ref('cat_'.$type->slug)" :alt="$type->name.' tours'" class="aspect-[367/205] w-full" />
-                        <img src="{{ asset('images/ref/home/cat-icon-'.$type->slug.'.webp') }}" alt="" width="114" height="114" loading="lazy" class="absolute -bottom-12 right-4 h-[114px] w-[114px] rounded-full bg-white max-md:-bottom-8 max-md:h-[76px] max-md:w-[76px] max-md:shadow-lg max-md:ring-4 max-md:ring-white">
+                        <img src="{{ asset('images/ref/home/cat-icon-'.$type->slug.'.webp') }}" srcset="{{ asset('images/ref/home/cat-icon-'.$type->slug.'-140.webp') }} 140w, {{ asset('images/ref/home/cat-icon-'.$type->slug.'.webp') }} 266w" sizes="(min-width: 768px) 114px, 76px" alt="" width="114" height="114" loading="lazy" class="absolute -bottom-12 right-4 h-[114px] w-[114px] rounded-full bg-white max-md:-bottom-8 max-md:h-[76px] max-md:w-[76px] max-md:shadow-lg max-md:ring-4 max-md:ring-white">
                     </div>
                     <div class="flex flex-1 flex-col px-5 pb-6 pt-5">
                         <h3 class="text-[22px] font-semibold capitalize leading-[22px] lg:text-[24px] lg:leading-6">{{ $type->name }}</h3>
@@ -152,7 +152,7 @@
                 <a href="{{ route('tour-types.show', $type->slug) }}" class="group relative flex min-h-[190px] flex-col md:min-h-[320px] items-center justify-end overflow-hidden bg-brand-navy p-5 text-center text-white md:p-8 lg:min-h-full {{ $flip ? 'lg:order-last' : '' }}">
                     <x-ref-image :path="$ref('tile_'.$type->slug)" class="absolute inset-0 h-full w-full transition duration-500 group-hover:scale-105" aria-hidden="true" />
                     <span class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/30"></span>
-                    <img src="{{ asset('images/ref/banner-icon-'.$type->slug.'.webp') }}" alt="" loading="lazy" class="relative mx-auto h-16 w-auto brightness-0 invert">
+                    <img src="{{ asset('images/ref/banner-icon-'.$type->slug.'.webp') }}" alt="" width="70" height="70" loading="lazy" class="relative mx-auto h-16 w-auto brightness-0 invert">
                     <span class="relative mt-4 text-[25px] font-medium leading-[28px] lg:text-[40px] lg:leading-[44px]">{{ $groupTitle[$type->slug] ?? $type->name }}</span>
                     <span class="relative mt-5 text-[18px] font-medium leading-5 text-brand-tint-2 lg:text-[22px] lg:leading-6">{{ $groupBlurb[$type->slug] ?? '' }}</span>
                 </a>

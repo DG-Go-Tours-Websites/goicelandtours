@@ -16,7 +16,7 @@
     <header class="mx-auto flex max-w-site items-center justify-between gap-4 px-4 lg:gap-3 lg:px-6 min-[1440px]:gap-4 min-[1440px]:px-14 h-16 md:h-24"
             :class="scrolled && 'md:!h-16'">
         <a href="{{ route('home') }}" class="flex shrink-0 items-center" aria-label="{{ $site['brand'] }} home">
-            <img x-show="!scrolled" src="{{ asset('images/brand/logo-white.webp') }}" width="480" height="220" alt="{{ $site['brand'] }}" class="h-12 w-auto md:h-20 lg:h-24">
+            <img x-show="!scrolled" src="{{ asset('images/brand/logo-white.webp') }}" srcset="{{ asset('images/brand/logo-white-240.webp') }} 240w, {{ asset('images/brand/logo-white.webp') }} 420w" sizes="(min-width: 1024px) 210px, 105px" width="420" height="193" alt="{{ $site['brand'] }}" class="h-12 w-auto md:h-20 lg:h-24">
             <img x-show="scrolled" x-cloak src="{{ $logo }}" width="160" height="66" alt="{{ $site['brand'] }}" class="h-12 w-auto">
         </a>
 

@@ -18,7 +18,7 @@
     </div>
     @endif
     <div class="mx-auto grid max-w-site gap-10 px-4 py-12 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.5fr] xl:grid-cols-[308px_238px_238px_1fr] lg:px-[60px] lg:py-[90px]">
-        <dl class="space-y-5 font-lead text-[16px] leading-6 text-brand-tint {{ $home ? '' : 'lg:pt-[23px] [&_a]:font-sans [&_a]:text-[18px] [&_a]:font-medium [&_a]:text-brand-cta [&_dt]:!text-[16px] [&_dt]:!font-medium [&_dt]:!normal-case' }} [&_dt]:mb-2 [&_dt]:flex [&_dt]:items-center [&_dt]:gap-2 [&_dt]:font-sans [&_dt]:text-[18px] [&_dt]:font-semibold [&_dt]:uppercase [&_dt]:leading-[19px] [&_dt]:text-brand-tint-2">
+        <dl class="space-y-5 font-lead text-[16px] leading-6 text-brand-tint {{ $home ? '' : 'lg:pt-[23px] [&_a]:font-sans [&_a]:text-[18px] [&_a]:font-medium [&_a]:text-[#ff7385] [&_dt]:!text-[16px] [&_dt]:!font-medium [&_dt]:!normal-case' }} [&_dt]:mb-2 [&_dt]:flex [&_dt]:items-center [&_dt]:gap-2 [&_dt]:font-sans [&_dt]:text-[18px] [&_dt]:font-semibold [&_dt]:uppercase [&_dt]:leading-[19px] [&_dt]:text-brand-tint-2">
             <div><dt><x-icon name="phone" class="h-5 w-5" />Call Now</dt><dd><a class="hover:underline" href="tel:{{ $site['phone_href'] }}">{{ $site['phone'] }}</a></dd></div>
             <div><dt><x-icon name="mail" class="h-5 w-5" />Email</dt><dd><a class="hover:underline" href="mailto:{{ $site['email'] }}">{{ $site['email'] }}</a></dd></div>
             <div><dt><x-icon name="pin" class="h-5 w-5" />Address</dt><dd>{{ $site['address'] }}</dd></div>
@@ -49,7 +49,7 @@
             </ul>
         </div>
         <div>
-            <img src="{{ asset('images/brand/logo-white.webp') }}" width="480" height="220" alt="{{ $site['brand'] }}" class="{{ $home ? 'h-[83px]' : 'h-[66px]' }} w-auto" loading="lazy">
+            <img src="{{ asset('images/brand/logo-white.webp') }}" srcset="{{ asset('images/brand/logo-white-240.webp') }} 240w, {{ asset('images/brand/logo-white.webp') }} 420w" sizes="(min-width: 1024px) 210px, 105px" width="420" height="193" alt="{{ $site['brand'] }}" class="{{ $home ? 'h-[83px]' : 'h-[66px]' }} w-auto" loading="lazy">
             <h2 class="sr-only">{{ $site['brand'] }}</h2>
             <p class="mt-6 {{ $home ? 'font-lead' : 'font-sans' }} text-[18px] font-light leading-[25px]">Our service at {{ $site['brand'] }} offers a truly personalized experience, tailored to your adventure. With exclusive recommendations, VIP perks, and insider access to Iceland’s best-kept secrets, we ensure an unforgettable, authentic journey through Iceland’s stunning landscapes.</p>
         </div>

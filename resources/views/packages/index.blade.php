@@ -26,7 +26,7 @@
 <section class="py-10">
     <div class="mx-auto max-w-site px-4 lg:px-[60px]">
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            @forelse ($packages as $package)<x-package-card :package="$package" />@empty<p>No packages match those filters.</p>@endforelse
+            @forelse ($packages as $package)<x-package-card :package="$package" :level="2" />@empty<p>No packages match those filters.</p>@endforelse
         </div>
         <div class="mt-8">{{ $packages->links() }}</div>
     </div>

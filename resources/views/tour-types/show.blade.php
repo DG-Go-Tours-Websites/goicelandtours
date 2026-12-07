@@ -33,8 +33,8 @@
     <div class="mx-auto max-w-site px-4 pb-12 lg:px-[60px] lg:pb-[118px] pt-24 md:pt-32 lg:pt-[168px]">
         @if ($t('hero_rating'))<p class="flex items-center justify-center gap-2 text-[16px] leading-4 max-md:hidden"><img src="{{ asset('images/ref/home/stars-gold.webp') }}" alt="" width="83" height="14">{{ \App\Support\GoogleReviews::label() }}</p>@endif
         <h1 class="mx-auto mt-[30px] max-w-4xl text-[32px] font-extrabold uppercase leading-[38px] !text-white lg:text-[62px] lg:leading-[56px]">{{ $t('h1', $tourType->name.' tours in Iceland') }}</h1>
-        <p class="mt-2.5 text-[20px] font-bold uppercase leading-6 text-[#eeaf44] lg:mt-[15px] lg:text-[38px] lg:leading-[46px]">{{ $t('h1_accent', $tourType->tagline) }}</p>
-        <p class="mx-auto mt-[15px] max-w-[480px] text-[16px] font-semibold capitalize leading-[19px] tracking-[1px] lg:text-[22px] lg:leading-[26px]">{{ $t('hero_sub', 'Complete the survey below and get your tailored quote') }}</p>
+        <p class="mt-2.5 text-[20px] font-bold uppercase leading-6 text-[#eeaf44] max-md:hidden lg:mt-[15px] lg:text-[38px] lg:leading-[46px]">{{ $t('h1_accent', $tourType->tagline) }}</p>
+        <p class="mx-auto mt-[15px] max-w-[480px] text-[16px] font-semibold capitalize leading-[19px] tracking-[1px] max-md:hidden lg:text-[22px] lg:leading-[26px]">{{ $t('hero_sub', 'Complete the survey below and get your tailored quote') }}</p>
         <div class="mt-8 [&_#quiz]:max-w-[852px] [&_#quiz]:border-brand-primary"><x-quiz-card :steps="$quizSteps" /></div>
         <p class="anim-pulse mt-10 text-[22px] font-bold capitalize leading-[22px] text-white lg:mt-[59px] lg:text-[28px] lg:leading-7">Search 100s Of Deals Now</p>
         @if (! empty($c['trust']))
@@ -50,11 +50,11 @@
 {{-- STAT BAND --}}
 @if (! empty($c['stats']))
 <section class="bg-[#142952] py-8 text-white {{ $full ? '' : 'max-md:hidden' }}">
-    <dl class="m-swipe mx-auto grid max-w-[1140px] grid-cols-2 gap-6 px-4 [--m-w:calc(50%_-_1rem)] [--m-gap:2rem] lg:grid-cols-4" x-data x-dots>
+    <ul class="m-swipe mx-auto grid max-w-[1140px] grid-cols-2 gap-6 px-4 [--m-w:calc(50%_-_1rem)] [--m-gap:2rem] lg:grid-cols-4" x-data x-dots>
         @foreach ($c['stats'] as $i => [$n, $label])
-            <div class="flex items-center justify-center gap-2.5"><x-icon :name="['pin', 'badge', 'users', 'headset'][$i % 4]" class="h-6 w-6 text-[#ff9e0d]" /><div><dd class="text-[20px] font-bold leading-6">{{ $n }}</dd><dt class="font-lead text-[14px] uppercase leading-[21px]">{{ $label }}</dt></div></div>
+            <li class="flex items-center justify-center gap-2.5"><x-icon :name="['pin', 'badge', 'users', 'headset'][$i % 4]" class="h-6 w-6 text-[#ff9e0d]" /><div><p class="text-[20px] font-bold leading-6">{{ $n }}</p><p class="font-lead text-[14px] uppercase leading-[21px]">{{ $label }}</p></div></li>
         @endforeach
-    </dl>
+    </ul>
 </section>
 @endif
 
