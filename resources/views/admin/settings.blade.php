@@ -21,4 +21,16 @@
     </section>
     <button class="a-btn">Save settings</button>
 </form>
-@endsection
+
+<section class="a-card mt-8">
+    <h2 class="text-lg font-semibold">Speed</h2>
+    <p class="mt-1 text-sm text-gray-600">
+        <strong>Speed up the site</strong> stores the site's settings, routes and page templates ready-made, which makes every page load sooner (the same as running <code>php artisan optimize</code>).
+        After that, changes made in the <code>.env</code> file only show once you press <strong>Clear caches</strong>. Settings saved on this page and content edits in the admin are not affected.
+    </p>
+    <form method="POST" action="{{ route('admin.settings.caches') }}" class="mt-4 flex flex-wrap gap-3">
+        @csrf
+        <button name="action" value="build" class="a-btn">Speed up the site</button>
+        <button name="action" value="clear" class="a-btn" style="background:#6b7280">Clear caches</button>
+    </form>
+</section>@endsection

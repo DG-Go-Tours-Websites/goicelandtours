@@ -69,6 +69,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('pages/{page}', [PageController::class, 'update'])->name('pages.update');
         Route::get('settings', [SettingsController::class, 'edit'])->name('settings.edit');
         Route::put('settings', [SettingsController::class, 'update'])->name('settings.update');
+        Route::post('settings/caches', [SettingsController::class, 'caches'])->name('settings.caches');
         Route::get('settings/integrations', [SettingsController::class, 'integrations'])->name('settings.integrations');
         Route::put('settings/integrations', [SettingsController::class, 'updateIntegrations'])->name('settings.integrations.update');
 

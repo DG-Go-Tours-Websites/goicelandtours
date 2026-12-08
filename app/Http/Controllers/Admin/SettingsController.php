@@ -7,6 +7,7 @@ use App\Models\SiteSetting;
 use App\Services\Ghl\GhlClient;
 use App\Services\MediaService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 
 class SettingsController extends Controller
 {
@@ -55,6 +56,24 @@ class SettingsController extends Controller
         }
 
         return back()->with('status', 'Settings saved.');
+    }
+
+    /**
+     * "Speed up the site" / "Clear caches": the same as `php artisan optimize` and `optimize:clear`, for hosting
+     * where the command line is not available.
+     */
+    public function caches(Request $request)
+    {
+        $action = $request->validate(['action' => ['required', 'in:build,clear']])['action'];
+        try {
+            Artisan::call($action === 'build' ? 'optimize' : 'optimize:clear');
+        } catch (\Throwable $e) {
+            report($e);
+
+            return back()->with('status', 'That did not work on this server ('.class_basename($e).'). The site keeps working as before.');
+        }
+
+        return back()->with('status', $action === 'build' ? 'Done: settings, routes and page templates are now cached.' : 'Done: all caches cleared.');
     }
 
     /** reCAPTCHA and GoHighLevel. Secrets are write-only: stored encrypted and never sent back to the browser. */

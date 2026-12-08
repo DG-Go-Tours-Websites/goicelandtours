@@ -138,7 +138,6 @@
         @endforeach
     </div></section>
     @include('partials.blog-list-phone')
-    <div class="max-md:hidden">@include('partials.insider-guide')</div>
     @include('partials.reviews')
     @include('partials.support-icons')
 @break
